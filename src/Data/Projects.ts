@@ -121,7 +121,7 @@ export const PROJECTS: TProject[] = [
       },
     ],
     Tech: ["React", "Node.js", "Express", "MariaDB", "Flutter", "Next.js"],
-    Links: [{ key: "website", url: "https://app.adhamfathallah.com" }],
+    Links: [{ key: "website", url: "https://adhamfathallah.com" }],
     App: {
       Name: "Adham Fathallah",
       Folder: "/Projects/adham-fathallah/App",
@@ -206,7 +206,7 @@ export const PROJECTS: TProject[] = [
       },
     ],
     Tech: ["Next.js", "React", "TypeScript", "GraphQL", "Hono", "PostgreSQL", "Redis", "Stripe"],
-    Links: [{ key: "website", url: "https://imtithal.store" }],
+    Links: [],
     Captions: {
       "01-home.webp": { en: "Home page", ar: "الصفحة الرئيسية" },
       "02-products.webp": { en: "Product catalog filtered by ISO standard", ar: "كتالوج المنتجات حسب معيار ISO" },
