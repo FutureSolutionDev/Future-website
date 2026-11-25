@@ -131,7 +131,7 @@ export const PROJECTS: TProject[] = [
       },
       Stores: [
         { Store: "googleplay", Url: "https://play.google.com/store/apps/details?id=com.adhamfathallah.app" },
-        { Store: "appstore" },
+        { Store: "appstore", Url: "https://apps.apple.com/app/adham-fathallah/id6811444601" },
       ],
       Screens: [
         { File: "01-discover.webp", Caption: { en: "Discover top projects in one place", ar: "اكتشف أهم المشروعات في مكان واحد" } },
