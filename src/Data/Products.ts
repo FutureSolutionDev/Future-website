@@ -356,13 +356,6 @@ export const PRODUCTS: TProduct[] = [
           ar: "نعم. الفروع والفرق وصلاحيات كل دور موجودة في النظام، ولكل فرع مخزون عقارات وصفحات نشر عامة خاصة به.",
         },
       },
-      {
-        Question: { en: "Who uses Est8Core today?", ar: "من يستخدم Est8Core الآن؟" },
-        Answer: {
-          en: "Seven real estate brokerages run their sales on Est8Core today.",
-          ar: "تعمل 7 شركات وساطة عقارية على Est8Core حاليًا.",
-        },
-      },
     ],
     Guide: "real-estate-crm-system",
   },
