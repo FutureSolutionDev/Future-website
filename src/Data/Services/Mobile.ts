@@ -10,8 +10,8 @@ export const MOBILE_SERVICE: TService = {
   },
   MetaTitle: { en: "Mobile App Development Company in Egypt", ar: "تطوير تطبيقات موبايل في مصر: iOS وAndroid" },
   MetaDescription: {
-    en: "iPhone and Android apps from one codebase with Flutter or React Native, with notifications, offline mode and store publishing.",
-    ar: "تطبيقات iPhone وAndroid من كود واحد بـ Flutter أو React Native، بإشعارات وعمل دون إنترنت ونشر على المتاجر.",
+    en: "iPhone and Android apps from one codebase with Flutter, from EGP 50,000, with an admin panel and store publishing in your name. Free consultation.",
+    ar: "تطبيقات iPhone وAndroid من كود واحد بـ Flutter، تبدأ من 50 ألف جنيه، مع لوحة تحكم ونشر على المتاجر باسمك. الاستشارة مجانية.",
   },
   Intro: {
     en: "We build apps for iPhone and Android from one codebase with Flutter or React Native, connect them to your systems and publish them on both stores under your name.",
@@ -110,5 +110,105 @@ export const MOBILE_SERVICE: TService = {
         ar: "نحن ننشره من حسابات المطوّر الخاصة بك، فيبقى التطبيق باسمك دائمًا.",
       },
     },
+    {
+      Question: { en: "How much does a mobile app cost?", ar: "كم تكلفة تطبيق الموبايل؟" },
+      Answer: {
+        en: "EGP 50,000 to 150,000 for a simple app, EGP 150,000 to 400,000 for a mid-size app with online payments and an admin panel, and from EGP 400,000 for complex apps such as delivery apps. The final price is fixed once the scope is written.",
+        ar: "من 50 إلى 150 ألف جنيه للتطبيق البسيط، ومن 150 إلى 400 ألف جنيه للتطبيق المتوسط بدفع إلكتروني ولوحة تحكم، ومن 400 ألف جنيه للتطبيقات المعقدة مثل تطبيقات التوصيل. والسعر النهائي ثابت ويتحدد بعد كتابة السكوب.",
+      },
+    },
+    {
+      Question: { en: "How long does it take to build an app?", ar: "كم يستغرق بناء التطبيق؟" },
+      Answer: {
+        en: "4 to 8 weeks for a simple app, 8 to 16 weeks for a mid-size app, and 16 weeks or more for a complex one. The timeline is written in the scope with the milestones.",
+        ar: "من 4 إلى 8 أسابيع للتطبيق البسيط، ومن 8 إلى 16 أسبوعًا للمتوسط، و16 أسبوعًا أو أكثر للمعقد. والمدة مكتوبة في السكوب مع مراحل التسليم.",
+      },
+    },
+    {
+      Question: { en: "Can I start with a small first version?", ar: "هل أستطيع البدء بنسخة أولى صغيرة؟" },
+      Answer: {
+        en: "Yes, and we recommend it. We launch the features that prove the idea first, then add the rest based on real usage.",
+        ar: "نعم، وننصح بذلك. نطلق أولًا الميزات التي تثبت الفكرة، ثم نضيف الباقي بناءً على الاستخدام الحقيقي.",
+      },
+    },
+    {
+      Question: { en: "Can I launch on Android only first?", ar: "هل يمكن الإطلاق على Android فقط في البداية؟" },
+      Answer: {
+        en: "Yes. If most of your customers use Android, we publish there first and add iPhone later from the same code.",
+        ar: "نعم. إذا كان أغلب عملائك على Android ننشر عليه أولًا، ونضيف iPhone لاحقًا من الكود نفسه.",
+      },
+    },
+    {
+      Question: { en: "What happens after launch?", ar: "ماذا يحدث بعد الإطلاق؟" },
+      Answer: {
+        en: "We track crashes and usage, and a yearly maintenance contract keeps the app compatible with new iOS and Android releases and store requirements.",
+        ar: "نتابع الأعطال والاستخدام، وعقد صيانة سنوي يُبقي التطبيق متوافقًا مع إصدارات iOS وAndroid الجديدة ومتطلبات المتاجر.",
+      },
+    },
   ],
+  Pricing: {
+    Tiers: [
+      {
+        Title: { en: "Simple app", ar: "تطبيق بسيط" },
+        Range: { en: "EGP 50K to 150K", ar: "50 إلى 150 ألف جنيه" },
+        Text: {
+          en: "Sign-in, content or services, a simple booking or order, notifications and a basic admin panel.",
+          ar: "تسجيل دخول، وعرض محتوى أو خدمات، وحجز أو طلب بسيط، وإشعارات، ولوحة تحكم أساسية.",
+        },
+      },
+      {
+        Title: { en: "Mid-size app", ar: "تطبيق متوسط" },
+        Range: { en: "EGP 150K to 400K", ar: "150 إلى 400 ألف جنيه" },
+        Text: {
+          en: "Customer accounts, online payments, booking or a cart, and a full admin panel with reports.",
+          ar: "حسابات للعملاء، ودفع إلكتروني، وحجز أو سلة، ولوحة تحكم كاملة بالتقارير.",
+        },
+      },
+      {
+        Title: { en: "Complex app", ar: "تطبيق معقد" },
+        Range: { en: "From EGP 400K", ar: "من 400 ألف جنيه" },
+        Text: {
+          en: "Several apps working together, such as delivery or a marketplace, with live tracking and payouts.",
+          ar: "أكثر من تطبيق يعملون معًا، مثل التوصيل أو السوق الإلكتروني، بتتبع مباشر وتسويات مالية.",
+        },
+      },
+    ],
+    Note: {
+      en: "One app for Android and iPhone. The final price is fixed in a written scope before you sign.",
+      ar: "السعر لتطبيق واحد يعمل على Android وiPhone، والسعر النهائي ثابت في سكوب مكتوب قبل التوقيع.",
+    },
+    Guide: "mobile-app-cost-egypt",
+  },
+  Steps: [
+    {
+      Title: { en: "Consultation and written scope", ar: "استشارة وسكوب مكتوب" },
+      Text: {
+        en: "We learn your idea and your customers, then write every screen, feature and a fixed price before you sign.",
+        ar: "نفهم فكرتك وعملاءك، ثم نكتب كل شاشة وميزة وسعرًا ثابتًا قبل التوقيع.",
+      },
+    },
+    {
+      Title: { en: "Screen design", ar: "تصميم الشاشات" },
+      Text: {
+        en: "You review and approve the design of every screen before development starts.",
+        ar: "تراجع تصميم كل شاشة وتوافق عليه قبل أن تبدأ البرمجة.",
+      },
+    },
+    {
+      Title: { en: "Development in milestones", ar: "تطوير على مراحل" },
+      Text: {
+        en: "At the end of each milestone you test a build on your own phone, and payments follow the milestones.",
+        ar: "في نهاية كل مرحلة تجرّب نسخة على هاتفك، والدفعات مرتبطة بالمراحل.",
+      },
+    },
+    {
+      Title: { en: "Publishing and upkeep", ar: "النشر والصيانة" },
+      Text: {
+        en: "We publish on Google Play and the App Store from your accounts, then track crashes and updates after launch.",
+        ar: "ننشر التطبيق على Google Play وApp Store من حساباتك، ونتابع الأعطال والتحديثات بعد الإطلاق.",
+      },
+    },
+  ],
+  ShowApp: true,
+  Guides: ["mobile-app-cost-egypt"],
 };
