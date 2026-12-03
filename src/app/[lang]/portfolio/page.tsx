@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { Icon, OutArrow } from "@/Components/Common/Icon";
 import { PageHeader } from "@/Components/Common/PageHeader";
@@ -43,6 +44,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                   <Link href={PathFor(Language, `/portfolio/${Project.Slug}`)} className={Index % 2 === 1 ? "group md:order-2" : "group"}>
                     <figure className="overflow-hidden rounded-lg border border-line shadow-card">
                       {Cover && (
+                        <ViewTransition name={`project-${Project.Slug}`} share="morph" default="none">
                         <Image
                           src={Cover}
                           alt={`${Project.Title}: ${Project.Category[Language]}`}
@@ -50,7 +52,9 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                           height={750}
                           sizes="(min-width: 768px) 50vw, 100vw"
                           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                          data-morph=""
                         />
+                        </ViewTransition>
                       )}
                     </figure>
                   </Link>

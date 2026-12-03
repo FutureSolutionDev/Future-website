@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { OutArrow } from "@/Components/Common/Icon";
 import { Cn } from "@/Lib/Cn";
 
@@ -12,13 +13,15 @@ type TProjectCardProps = {
   Text: string;
   Badge?: string;
   Muted?: boolean;
+  MorphName?: string;
 };
 
-export function ProjectCard({ Href, ImageSrc, ImageAlt, Kicker, Title, Text, Badge, Muted = false }: TProjectCardProps) {
+export function ProjectCard({ Href, ImageSrc, ImageAlt, Kicker, Title, Text, Badge, Muted = false, MorphName }: TProjectCardProps) {
   return (
     <Link href={Href} className="group block">
       <figure className="relative aspect-video overflow-hidden rounded-lg border border-line bg-subtle">
         {ImageSrc ? (
+          <ViewTransition name={MorphName} share={MorphName ? "morph" : undefined} default="none">
           <Image
             src={ImageSrc}
             alt={ImageAlt}
@@ -26,7 +29,9 @@ export function ProjectCard({ Href, ImageSrc, ImageAlt, Kicker, Title, Text, Bad
             height={540}
             sizes="(min-width: 768px) 50vw, 100vw"
             className={Cn("h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]", Muted && "opacity-90")}
+            data-morph={MorphName ? "" : undefined}
           />
+          </ViewTransition>
         ) : (
           <span aria-hidden="true" className="grid h-full place-items-center font-latin text-3xl font-bold text-ink-soft">
             {Title}
