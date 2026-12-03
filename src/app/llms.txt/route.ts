@@ -2,12 +2,17 @@ import { ALL_FAQS, AnswerText } from "@/Data/Faqs";
 import { FEATURED_INDUSTRY, INDUSTRIES } from "@/Data/Industries";
 import { PRODUCTS } from "@/Data/Products";
 import { PROJECTS } from "@/Data/Projects";
-import { SERVICES, TECH_EXPERTISE } from "@/Data/Services/Index";
+import { SERVICES, TECH_EXPERTISE, type TService } from "@/Data/Services/Index";
 import { GetAllArticleMetas } from "@/Lib/Blog";
 import { SITE_NAME, SITE_URL, SeoCopy } from "@/Lib/Seo";
 import { CONTACT } from "@/Lib/Site";
 
 export const dynamic = "force-static";
+
+function Pricing(Service: TService): string {
+  if (!Service.Pricing) return "";
+  return ` Guide prices: ${Service.Pricing.Tiers.map((Tier) => `${Tier.Title.en} ${Tier.Range.en} (${Tier.Duration.en})`).join("; ")}.`;
+}
 
 function Section(Title: string, Lines: string[]): string {
   return [`## ${Title}`, "", ...Lines, ""].join("\n");
@@ -34,7 +39,7 @@ export function GET() {
     ]),
     Section(
       "Services",
-      SERVICES.map((Service) => `- [${Service.Title.en}](${SITE_URL}/en/services/${Service.Id}): ${Service.MetaDescription.en}`),
+      SERVICES.map((Service) => `- [${Service.Title.en}](${SITE_URL}/en/services/${Service.Id}): ${Service.MetaDescription.en}${Pricing(Service)}`),
     ),
     Section(
       "Industries",

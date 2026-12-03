@@ -22,7 +22,7 @@ const FrontmatterSchema = z.object({
   updatedAt: z.string().regex(DATE, "updatedAt must be YYYY-MM-DD").optional(),
   icon: z.enum(ARTICLE_ICONS).default("Layers"),
   coverImage: z.string().optional(),
-  author: z.string().default("Future Solutions Dev"),
+  author: z.string().default("Sabry Dawood"),
   relatedSolutions: z.array(z.string()).default([]),
   cta: z
     .object({

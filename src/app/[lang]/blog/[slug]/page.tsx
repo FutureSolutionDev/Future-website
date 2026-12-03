@@ -3,13 +3,17 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { evaluate } from "@mdx-js/mdx";
 import * as MdxRuntime from "react/jsx-runtime";
-import { CalendarDays, Clock, MessageCircle } from "lucide-react";
+import { CalendarDays, Clock, MessageCircle, User } from "lucide-react";
 import { ButtonLink } from "@/Components/Common/Button";
 import { PanelTraces } from "@/Components/Common/CircuitTraces";
 import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
+import { ArticleCard } from "@/Components/Public/Blog/ArticleCard";
 import { ArticleMdxComponents } from "@/Components/Public/Blog/MdxComponents";
+import { FindMember } from "@/Data/Team";
+import { Cn } from "@/Lib/Cn";
+import { FormatDate } from "@/Lib/Dates";
 import { ExtractFaqs, ExtractHeadings, GetAllArticleMetas, GetArticle, GetArticleSlugs } from "@/Lib/Blog";
 import { GetArticleOgImage } from "@/Lib/Images";
 import { ArticleSchema, QuestionsSchema } from "@/Lib/Schema";
@@ -39,7 +43,7 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
     Images: [{ url: Image, width: 1200, height: 630, alt: Article.Meta.title }],
     PublishedTime: Article.Meta.publishedAt,
     ModifiedTime: Article.Meta.updatedAt,
-    Authors: [Article.Meta.author],
+    Authors: [FindMember(Article.Meta.author)?.Name[Language] ?? Article.Meta.author],
   });
 }
 
@@ -54,8 +58,7 @@ export default async function ArticlePage({ params }: TParams) {
   const Related = GetAllArticleMetas(Language).filter((Item) => Meta.relatedSolutions.includes(Item.slug));
   const { default: MdxContent } = await evaluate(Body, MdxRuntime);
   const Faqs = ExtractFaqs(Body);
-  const DateFormat = new Intl.DateTimeFormat(Language === "ar" ? "ar-EG-u-nu-latn" : "en-US", { dateStyle: "long" });
-  const DateLabel = DateFormat.format(new Date(Meta.publishedAt));
+  const Author = FindMember(Meta.author);
 
   return (
     <article>
@@ -73,27 +76,35 @@ export default async function ArticlePage({ params }: TParams) {
       >
         <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-soft">
           <span className="flex items-center gap-1.5">
+            <User size={15} aria-hidden="true" />
+            {Pages.Blog.By}{" "}
+            {Author ? (
+              <Link href={`${PathFor(Language, "/about")}#team`} className="font-semibold text-ink underline underline-offset-4">
+                {Author.Name[Language]}
+              </Link>
+            ) : (
+              Meta.author
+            )}
+          </span>
+          <span className="flex items-center gap-1.5">
             <Clock size={15} aria-hidden="true" />
             {Meta.readTime}
           </span>
           <span className="flex items-center gap-1.5">
             <CalendarDays size={15} aria-hidden="true" />
-            {Pages.Blog.Published} <time dateTime={Meta.publishedAt}>{DateLabel}</time>
+            {Pages.Blog.Published} <time dateTime={Meta.publishedAt}>{FormatDate(Language, Meta.publishedAt)}</time>
           </span>
           {Meta.updatedAt && (
             <span>
-              {Pages.Blog.Updated} <time dateTime={Meta.updatedAt}>{DateFormat.format(new Date(Meta.updatedAt))}</time>
+              {Pages.Blog.Updated} <time dateTime={Meta.updatedAt}>{FormatDate(Language, Meta.updatedAt)}</time>
             </span>
           )}
         </p>
       </PageHeader>
 
-      <div className="container-page grid gap-12 py-14 lg:grid-cols-[1fr_260px] lg:gap-16 md:py-20">
-        <div className="prose-article min-w-0 max-w-measure text-[17px] leading-[1.9]">
-          <MdxContent components={ArticleMdxComponents(Headings.map((Heading) => Heading.Id))} />
-        </div>
+      <div className={Cn("container-page grid gap-12 py-14 lg:gap-16 md:py-20", Headings.length > 0 && "lg:grid-cols-[260px_1fr]")}>
         {Headings.length > 0 && (
-          <aside className="max-lg:order-first lg:sticky lg:top-[104px] lg:self-start">
+          <aside className="lg:sticky lg:top-[104px] lg:self-start">
             <nav aria-label={Pages.Blog.OnThisPage} className="rounded-lg border border-line p-5">
               <h2 className="text-sm font-semibold text-ink-soft">{Pages.Blog.OnThisPage}</h2>
               <ol className="mt-3 grid gap-2 border-s border-line ps-4">
@@ -108,6 +119,9 @@ export default async function ArticlePage({ params }: TParams) {
             </nav>
           </aside>
         )}
+        <div className="prose-article min-w-0 max-w-measure text-[17px] leading-[1.9]">
+          <MdxContent components={ArticleMdxComponents(Headings.map((Heading) => Heading.Id))} />
+        </div>
       </div>
 
       {Meta.cta && (
@@ -132,11 +146,7 @@ export default async function ArticlePage({ params }: TParams) {
           <ul className="mt-6 grid gap-4 md:grid-cols-2">
             {Related.map((Item) => (
               <li key={Item.slug}>
-                <Link href={PathFor(Language, `/blog/${Item.slug}`)} className="group block rounded-lg border border-line p-6 transition-colors hover:border-accent">
-                  <span className="text-[13px] font-semibold text-accent-ink">{Item.category}</span>
-                  <h3 className="mt-2 text-lg font-bold group-hover:text-accent-ink">{Item.title}</h3>
-                  <p className="mt-2 line-clamp-2 text-[15px] text-ink-muted">{Item.excerpt}</p>
-                </Link>
+                <ArticleCard Href={PathFor(Language, `/blog/${Item.slug}`)} Category={Item.category} Title={Item.title} Excerpt={Item.excerpt} />
               </li>
             ))}
           </ul>

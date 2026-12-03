@@ -93,24 +93,68 @@ export const HOSTING_SERVICE: TService = {
   },
   Faqs: [
     {
-      Question: { en: "VPS or cloud?", ar: "خادم VPS أم سحابة؟" },
+      Question: { en: "Is a VPS or cloud hosting better for my website?", ar: "أيهما أنسب لموقعي: خادم VPS أم الاستضافة السحابية؟" },
       Answer: {
         en: "A well-run VPS covers most projects at a fraction of cloud cost. We move to AWS, Google Cloud or Azure when scale or your company policy requires it.",
         ar: "خادم VPS مُدار جيدًا يكفي معظم المشاريع بجزء من تكلفة السحابة، وننتقل إلى AWS أو Google Cloud أو Azure عندما يتطلب الحجم أو سياسة شركتك ذلك.",
       },
     },
     {
-      Question: { en: "Who owns the servers?", ar: "لمن تعود ملكية الخوادم؟" },
+      Question: { en: "Who owns the servers and the domain when you manage hosting?", ar: "لمن تعود ملكية الخوادم والنطاق عندما تديرون الاستضافة؟" },
       Answer: {
         en: "You do. Hosting and domain are registered in your name, and we manage them for you.",
         ar: "لك. تُسجَّل الاستضافة والنطاق باسمك، ونتولى إدارتها نيابة عنك.",
       },
     },
     {
-      Question: { en: "What happens if the site goes down at night?", ar: "ماذا يحدث إذا توقف الموقع ليلًا؟" },
+      Question: { en: "What happens if my website goes down at night?", ar: "ماذا يحدث إذا توقف موقعي ليلًا؟" },
       Answer: {
         en: "Monitoring alerts us within minutes, and tested backups let us restore service quickly.",
         ar: "تنبهنا المراقبة خلال دقائق، والنسخ الاحتياطية المختبرة تتيح لنا إعادة الخدمة بسرعة.",
+      },
+    },
+    {
+      Question: { en: "How much does website hosting cost per year in Egypt?", ar: "كم تكلفة استضافة موقع في السنة في مصر؟" },
+      Answer: {
+        en: "As a guide, hosting costs EGP 2,000 to 15,000 per year depending on traffic and server needs, and a domain costs EGP 300 to 1,500 per year. Busy online stores on dedicated cloud servers sit at the high end.",
+        ar: "كنطاق استرشادي، تكلفة الاستضافة من 2,000 إلى 15,000 جنيه في السنة حسب حجم الزيارات ومتطلبات الخادم، والنطاق من 300 إلى 1,500 جنيه في السنة. والمتاجر كثيرة الزيارات على خوادم سحابية مخصصة تكون عند الحد الأعلى.",
+      },
+    },
+    {
+      Question: { en: "Can you move my website from another host without losing data?", ar: "هل يمكن نقل موقعي من استضافة أخرى دون فقدان بيانات؟" },
+      Answer: {
+        en: "Yes. We move sites from shared hosting or another provider with no data loss and minimal downtime.",
+        ar: "نعم. ننقل المواقع من الاستضافة المشتركة أو من مزود آخر دون فقدان بيانات وبأقل توقف ممكن.",
+      },
+    },
+  ],
+  Steps: [
+    {
+      Title: { en: "Free consultation", ar: "استشارة مجانية" },
+      Text: {
+        en: "We look at your platform and its traffic, then recommend a VPS or a cloud provider and what it will cost each month.",
+        ar: "نراجع منصتك وحجم زياراتها، ثم نرشّح خادم VPS أو مزودًا سحابيًا ونوضح تكلفته الشهرية.",
+      },
+    },
+    {
+      Title: { en: "Setup in your name", ar: "تجهيز باسمك" },
+      Text: {
+        en: "Hosting and domain are registered in your name, then we set up the servers and automated deployments.",
+        ar: "تُسجَّل الاستضافة والنطاق باسمك، ثم نجهز الخوادم والنشر التلقائي.",
+      },
+    },
+    {
+      Title: { en: "Monitoring and backups", ar: "مراقبة ونسخ احتياطي" },
+      Text: {
+        en: "Monitoring alerts us within minutes, and backups are tested so service can be restored quickly.",
+        ar: "تنبهنا المراقبة خلال دقائق، ونختبر النسخ الاحتياطية لنعيد الخدمة بسرعة.",
+      },
+    },
+    {
+      Title: { en: "Handover and operations", ar: "التسليم والتشغيل" },
+      Text: {
+        en: "You get a runbook and a monitoring dashboard you can open anytime, and we keep running the servers for you.",
+        ar: "تستلم دليل تشغيل ولوحة مراقبة تفتحها في أي وقت، ونواصل إدارة الخوادم نيابة عنك.",
       },
     },
   ],

@@ -9,6 +9,10 @@ export type TTeamMember = {
   Links?: TLinkItem[];
 };
 
+export function FindMember(Name: string): TTeamMember | undefined {
+  return TEAM.find((Member) => Member.Name.en === Name);
+}
+
 export const TEAM: TTeamMember[] = [
   {
     Name: { en: "Ragab Taha", ar: "رجب طه" },

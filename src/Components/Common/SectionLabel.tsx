@@ -6,9 +6,10 @@ type TSectionLabelProps = {
   Index?: string;
   Centered?: boolean;
   ClassName?: string;
+  As?: "span" | "h2";
 };
 
-export function SectionLabel({ children, Index, Centered = false, ClassName }: TSectionLabelProps) {
+export function SectionLabel({ children, Index, Centered = false, ClassName, As: Tag = "span" }: TSectionLabelProps) {
   return (
     <div
       className={Cn(
@@ -19,7 +20,7 @@ export function SectionLabel({ children, Index, Centered = false, ClassName }: T
     >
       <span aria-hidden="true" className="size-[9px] shrink-0 rounded-full border-2 border-node bg-page" />
       {Index && <span className="font-mono text-[13px] font-semibold text-ink-soft">{Index}</span>}
-      <span>{children}</span>
+      <Tag>{children}</Tag>
       {!Centered && (
         <span
           aria-hidden="true"

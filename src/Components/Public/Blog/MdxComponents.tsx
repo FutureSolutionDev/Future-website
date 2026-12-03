@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
+import { DataTable } from "@/Components/Common/DataTable";
 import { Icon } from "@/Components/Common/Icon";
 
 function Box({ children }: { children: React.ReactNode }) {
@@ -82,19 +83,19 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
   );
 }
 
+export function Table({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
+  return <DataTable Caption={caption} Columns={columns} Rows={rows} ClassName="not-prose my-8" />;
+}
+
 export function ArticleMdxComponents(HeadingIds: string[]) {
   let HeadingIndex = 0;
   return {
     h2: ({ children, ...Props }: ComponentPropsWithoutRef<"h2">) => <h2 id={HeadingIds[HeadingIndex++]} {...Props}>{children}</h2>,
-    table: (Props: ComponentPropsWithoutRef<"table">) => (
-      <div className="my-6 overflow-x-auto">
-        <table {...Props} />
-      </div>
-    ),
     Highlights,
     Steps,
     Features,
     Tech,
     Stats,
+    Table,
   };
 }

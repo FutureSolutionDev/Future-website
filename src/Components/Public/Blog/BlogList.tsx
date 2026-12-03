@@ -14,6 +14,7 @@ export type TArticleListItem = {
   Category: string;
   ReadTime: string;
   PublishedAt: string;
+  DateLabel: string;
 };
 
 type TBlogListProps = {
@@ -52,7 +53,12 @@ export function BlogList({ Language, Articles, AllLabel, FilterLabel, ReadLabel 
               href={`/${Language}/blog/${Article.Slug}`}
               className="group flex h-full flex-col rounded-lg border border-line bg-surface p-6 shadow-card transition-colors hover:border-accent"
             >
-              <span className="text-[13px] font-semibold text-accent-ink">{Article.Category}</span>
+              <span className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[13px]">
+                <span className="font-semibold text-accent-ink">{Article.Category}</span>
+                <time dateTime={Article.PublishedAt} className="text-ink-soft">
+                  {Article.DateLabel}
+                </time>
+              </span>
               <h2 className="mt-3 text-[20px] font-bold leading-snug transition-colors group-hover:text-accent-ink">{Article.Title}</h2>
               <p className="mt-3 line-clamp-3 text-[15px] text-ink-muted">{Article.Excerpt}</p>
               <span className="mt-auto flex items-center justify-between gap-3 pt-6 text-sm text-ink-soft">

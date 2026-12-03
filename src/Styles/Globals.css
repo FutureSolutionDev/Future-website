@@ -277,26 +277,6 @@
     color: var(--text-muted);
     margin-block-end: 1.5rem;
   }
-
-  .prose-article table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-block-end: 1.5rem;
-    font-size: 0.95rem;
-  }
-
-  .prose-article th,
-  .prose-article td {
-    border-bottom: 1px solid var(--line);
-    padding: 0.75rem;
-    text-align: start;
-  }
-
-  .prose-article th {
-    color: var(--text);
-    font-weight: 600;
-    background-color: var(--bg-subtle);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,6 +12,7 @@ export const PAGES_EN = {
     FaqTitle: "Questions about this service",
     PricingTitle: "What does it cost?",
     PricingGuide: "The details and what sets the price",
+    PricingColumns: { Type: "Type", Price: "Price range", Duration: "Timeline", Includes: "What it includes" },
     StepsTitle: "How we work with you",
     AppTitle: "An app we built and shipped to the stores",
     GuidesTitle: "Guides to help you decide",
@@ -87,7 +88,7 @@ export const PAGES_EN = {
   },
   Blog: {
     Title: "Articles that help you decide before you build",
-    Lead: "In-depth articles on e-commerce, FinTech, ERP, real estate and healthcare, written from real projects.",
+    Lead: "In-depth articles on mobile apps, websites, e-commerce, FinTech, ERP, real estate and healthcare, written from real projects.",
     All: "All",
     Filter: "Filter articles by category",
     Back: "Back to the blog",
@@ -95,6 +96,7 @@ export const PAGES_EN = {
     OnThisPage: "On this page",
     Published: "Published",
     Updated: "Updated",
+    By: "By",
   },
   Faq: {
     Label: "Help center",

@@ -5,6 +5,7 @@ import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { FaqTimeline } from "@/Components/Public/Faq/FaqTimeline";
 import { ALL_FAQS } from "@/Data/Faqs";
+import { FormatDate } from "@/Lib/Dates";
 import { FaqSchema } from "@/Lib/Schema";
 import { PageMetadata, PathFor, ToLang } from "@/Lib/Seo";
 import { WhatsAppLink } from "@/Lib/Site";
@@ -20,7 +21,7 @@ export default async function FaqPage({ params }: { params: Promise<{ lang: stri
   const Language = ToLang((await params).lang);
   const { Common, Pages } = GetDictionary(Language);
   const Copy = Pages.Faq;
-  const Updated = new Intl.DateTimeFormat(Language === "ar" ? "ar-EG-u-nu-latn" : "en-US", { dateStyle: "long" }).format(new Date(UPDATED_AT));
+  const Updated = FormatDate(Language, UPDATED_AT);
 
   return (
     <>
