@@ -9,7 +9,7 @@ const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 export const ARTICLE_ICONS = ["ShoppingCart", "BarChart", "Server", "Layers"] as const;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const PRICE_NOTE_TAG = "<PriceNote />";
+const PRICE_NOTE_TAG = /^<PriceNote\s*\/>$/;
 const FAQ_HEADING = /^(faq|frequently asked questions|(ال)?أسئلة (ال)?شائعة)/i;
 
 const FrontmatterSchema = z.object({
@@ -108,7 +108,7 @@ export function ExtractFaqs(Body: string, PriceNote = ""): { Question: string; A
     }
     const Last = Faqs.at(-1);
     if (!Last || !Line.trim()) continue;
-    if (Line.trim() === PRICE_NOTE_TAG) Last.Answer = `${Last.Answer} ${PriceNote}`.trim();
+    if (PRICE_NOTE_TAG.test(Line.trim())) Last.Answer = `${Last.Answer} ${PriceNote}`.trim();
     else if (!Line.startsWith("<")) Last.Answer = `${Last.Answer} ${PlainText(Line)}`.trim();
   }
   return Faqs.filter((Faq) => Faq.Answer);
