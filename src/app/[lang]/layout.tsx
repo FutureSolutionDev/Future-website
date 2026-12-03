@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, IBM_Plex_Sans_Arabic, Inter } from "next/font/google";
 import { notFound } from "next/navigation";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Navbar, type TNavItem } from "@/Components/Public/Layout/Navbar";
 import { Footer } from "@/Components/Public/Layout/Footer";
 import { THEME_INIT_SCRIPT } from "@/Components/Public/Layout/ThemeToggle";
@@ -167,6 +167,7 @@ export default async function LangLayout({
       className={Cn(PlexArabic.variable, InterFont.variable, PlexMono.variable)}
       suppressHydrationWarning
     >
+      {SITE_KEYS.GtmId && <GoogleTagManager gtmId={SITE_KEYS.GtmId} />}
       <body className="flex min-h-screen flex-col">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} suppressHydrationWarning />
         <a
