@@ -9,6 +9,7 @@ import { Icon, OutArrow } from "@/Components/Common/Icon";
 import { FaqList } from "@/Components/Common/FaqList";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
+import { PriceNote } from "@/Components/Common/PriceNote";
 import { SectionLabel } from "@/Components/Common/SectionLabel";
 import { ToolChips } from "@/Components/Public/Services/ToolChips";
 import { AppShowcase } from "@/Components/Public/Work/AppShowcase";
@@ -108,6 +109,7 @@ export default async function ServicePage({ params }: TParams) {
               Rows={Service.Pricing.Tiers.map((Tier) => [Tier.Title[Language], Tier.Range[Language], Tier.Duration[Language], Tier.Text[Language]])}
             />
             <p className="mt-6 text-ink-muted">{Service.Pricing.Note[Language]}</p>
+            <PriceNote Language={Language} ClassName="mt-3" />
             {PricingGuide && (
               <Link
                 href={PathFor(Language, `/blog/${PricingGuide.Meta.slug}`)}

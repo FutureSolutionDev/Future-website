@@ -9,6 +9,7 @@ const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 export const ARTICLE_ICONS = ["ShoppingCart", "BarChart", "Server", "Layers"] as const;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const PRICE_NOTE_TAG = "<PriceNote />";
 const FAQ_HEADING = /^(faq|frequently asked questions|(ال)?أسئلة (ال)?شائعة)/i;
 
 const FrontmatterSchema = z.object({
@@ -94,7 +95,7 @@ function PlainText(Markdown: string): string {
   return Markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").replace(/\s+/g, " ").trim();
 }
 
-export function ExtractFaqs(Body: string): { Question: string; Answer: string }[] {
+export function ExtractFaqs(Body: string, PriceNote = ""): { Question: string; Answer: string }[] {
   const Lines = Body.split("\n");
   const Start = Lines.findIndex((Line) => /^##\s+/.test(Line) && FAQ_HEADING.test(Line.replace(/^##\s+/, "")));
   if (Start < 0) return [];
@@ -106,7 +107,9 @@ export function ExtractFaqs(Body: string): { Question: string; Answer: string }[
       continue;
     }
     const Last = Faqs.at(-1);
-    if (Last && Line.trim() && !Line.startsWith("<")) Last.Answer = `${Last.Answer} ${PlainText(Line)}`.trim();
+    if (!Last || !Line.trim()) continue;
+    if (Line.trim() === PRICE_NOTE_TAG) Last.Answer = `${Last.Answer} ${PriceNote}`.trim();
+    else if (!Line.startsWith("<")) Last.Answer = `${Last.Answer} ${PlainText(Line)}`.trim();
   }
   return Faqs.filter((Faq) => Faq.Answer);
 }

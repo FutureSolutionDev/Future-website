@@ -1,6 +1,8 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { DataTable } from "@/Components/Common/DataTable";
 import { Icon } from "@/Components/Common/Icon";
+import { PriceNote } from "@/Components/Common/PriceNote";
+import type { Lang } from "@/Lib/Seo";
 
 function Box({ children }: { children: React.ReactNode }) {
   return <div className="not-prose my-7 rounded-lg border border-line bg-subtle p-6">{children}</div>;
@@ -87,7 +89,7 @@ export function Table({ caption, columns, rows }: { caption: string; columns: st
   return <DataTable Caption={caption} Columns={columns} Rows={rows} ClassName="my-8" />;
 }
 
-export function ArticleMdxComponents(HeadingIds: string[]) {
+export function ArticleMdxComponents(HeadingIds: string[], Language: Lang) {
   let HeadingIndex = 0;
   return {
     h2: ({ children, ...Props }: ComponentPropsWithoutRef<"h2">) => <h2 id={HeadingIds[HeadingIndex++]} {...Props}>{children}</h2>,
@@ -102,5 +104,6 @@ export function ArticleMdxComponents(HeadingIds: string[]) {
     Tech,
     Stats,
     Table,
+    PriceNote: () => <PriceNote Language={Language} ClassName="not-prose my-6" />,
   };
 }

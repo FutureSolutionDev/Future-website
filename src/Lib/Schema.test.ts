@@ -59,7 +59,7 @@ describe("Article tables", () => {
       };
       const Skip = () => null;
       const { default: Content } = await evaluate(Article.Body, MdxRuntime);
-      renderToStaticMarkup(createElement(Content, { components: { Table: Collect, Stats: Skip, Features: Skip, Highlights: Skip, Steps: Skip, Tech: Skip } }));
+      renderToStaticMarkup(createElement(Content, { components: { Table: Collect, Stats: Skip, Features: Skip, Highlights: Skip, Steps: Skip, Tech: Skip, PriceNote: Skip } }));
       for (const Table of Tables) {
         const Name = `${Article.Meta.slug}.${Article.Meta.lang}`;
         expect(Table.caption, Name).toBeTruthy();

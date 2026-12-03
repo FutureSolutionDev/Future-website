@@ -1,3 +1,4 @@
+import { WithPriceNote } from "@/Data/Pricing";
 import type { TService } from "./Types";
 
 export const SAAS_SERVICE: TService = {
@@ -112,10 +113,10 @@ export const SAAS_SERVICE: TService = {
     },
     {
       Question: { en: "How much does it cost to build a SaaS platform in Egypt?", ar: "كم تكلفة بناء منصة SaaS في مصر؟" },
-      Answer: {
+      Answer: WithPriceNote({
         en: "As a guide for 2026, a custom web platform or SaaS costs EGP 120,000 to 600,000 or more, depending on the roles, integrations and reports it needs. The final price is fixed once the scope is written.",
         ar: "كنطاق استرشادي في 2026، تكلفة منصة الويب المخصصة أو منصة SaaS من 120,000 إلى 600,000 جنيه أو أكثر، حسب ما تحتاجه من صلاحيات وتكاملات وتقارير. والسعر النهائي ثابت ويتحدد بعد كتابة السكوب.",
-      },
+      }),
     },
     {
       Question: { en: "Who owns the code of the platform you build?", ar: "لمن تعود ملكية كود المنصة التي تبنونها؟" },

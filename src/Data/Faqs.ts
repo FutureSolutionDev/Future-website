@@ -1,3 +1,4 @@
+import { PRICE_NOTE } from "@/Data/Pricing";
 import type { TBilingual } from "@/Lib/Seo";
 
 export type TFaqLink = {
@@ -38,11 +39,13 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
             "It depends on the scope. As a guide for Egypt in 2026: a company website costs EGP 15,000 to 60,000, an online store EGP 40,000 to 200,000, a custom platform EGP 120,000 to 600,000 or more, and a mobile app from EGP 50,000 for a simple app to EGP 400,000 or more for a complex one. After one ",
             { Text: "free consultation", Href: "/contact" },
             " you get a fixed quote with a clear scope. The price you approve is the price you pay.",
+            ` ${PRICE_NOTE.en}`,
           ],
           ar: [
             "تعتمد التكلفة على النطاق. وكنطاق استرشادي في مصر في 2026: الموقع التعريفي من 15,000 إلى 60,000 جنيه، والمتجر الإلكتروني من 40,000 إلى 200,000 جنيه، والمنصة المخصصة من 120,000 إلى 600,000 جنيه أو أكثر، وتطبيق الموبايل من 50,000 جنيه للتطبيق البسيط إلى 400,000 جنيه أو أكثر للتطبيق المعقد. بعد ",
             { Text: "استشارة مجانية", Href: "/contact" },
             " واحدة تستلم عرض سعر ثابتًا بنطاق واضح، والسعر الذي توافق عليه هو ما تدفعه.",
+            ` ${PRICE_NOTE.ar}`,
           ],
         },
         Links: [

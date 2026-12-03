@@ -1,5 +1,6 @@
 import { ALL_FAQS, AnswerText } from "@/Data/Faqs";
 import { FEATURED_INDUSTRY, INDUSTRIES } from "@/Data/Industries";
+import { PRICE_NOTE } from "@/Data/Pricing";
 import { PRODUCTS } from "@/Data/Products";
 import { PROJECTS } from "@/Data/Projects";
 import { SERVICES, TECH_EXPERTISE, type TService } from "@/Data/Services/Index";
@@ -39,7 +40,11 @@ export function GET() {
     ]),
     Section(
       "Services",
-      SERVICES.map((Service) => `- [${Service.Title.en}](${SITE_URL}/en/services/${Service.Id}): ${Service.MetaDescription.en}${Pricing(Service)}`),
+      [
+        ...SERVICES.map((Service) => `- [${Service.Title.en}](${SITE_URL}/en/services/${Service.Id}): ${Service.MetaDescription.en}${Pricing(Service)}`),
+        "",
+        PRICE_NOTE.en,
+      ],
     ),
     Section(
       "Industries we build software for",
