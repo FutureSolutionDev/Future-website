@@ -1,0 +1,110 @@
+---
+title: "Mobile App Security: How to Protect Your App and Your Customers' Data"
+excerpt: "How to protect your app and customer data: business risks, controls that matter, OWASP, store privacy rules and pre-launch penetration testing."
+seoTitle: "Mobile App Security: Protect Your Customers' Data"
+keywords:
+  - "mobile app security"
+  - "protect customer data in an app"
+  - "mobile app penetration testing"
+  - "OWASP Mobile Top 10"
+  - "Egypt personal data protection law"
+category: "Business"
+readTime: "9 min read"
+publishedAt: "2026-12-03"
+icon: Layers
+author: "Future Solutions Dev"
+cta:
+  title: "Is Your App Secure Before Launch?"
+  description: "We build apps with security controls from the start, and we test existing ones with vulnerability scanning and penetration testing. Free consultation, and you own 100% of the code."
+  buttonText: "Book Free Consultation"
+---
+
+To protect your app and your customers' data, make the server check everything instead of the app, use HTTPS on every connection, keep login tokens in the device's secure storage, put no secrets inside the app file, collect as little data as you can, and run a penetration test before launch. This is not a technical luxury: one breach can cost you customers, reputation and even your store listing.
+
+Here we explain the risks in a business owner's terms, the controls that make a real difference, what the stores require, and how to ask your software company the right questions.
+
+<Highlights items={["An attacker does not use your app's screens, they talk to your API, so real protection is on the server","Any secret inside the app can be extracted, so keep secret keys out of it","The less data you collect, the less data can leak","A penetration test before launch is cheaper than handling an incident after it"]} />
+
+## The risks to your business
+
+<Features items={[{"name":"Customer data leak","description":"Names, phone numbers, addresses and orders shown to someone who should not see them. The impact: lost trust, legal exposure and public complaints."},{"name":"Account takeover","description":"Weak passwords or a guessable verification code let someone else into your customer's account to see their data and orders."},{"name":"Payment fraud","description":"Changing a price, discount or voucher in the request, if the server trusts what the app sends. You lose money directly."},{"name":"API abuse","description":"Scripts that pull all your data or send thousands of verification messages on your account, so you pay for them and the service slows or stops."},{"name":"Losing your store listing","description":"Breaking privacy or security policies can lead to rejected updates or removal of the app."}]} />
+
+## The controls that matter
+
+The app runs on a device you do not control. It can be unpacked, modified, and its outgoing traffic inspected. So the first rule is: **do not trust the app**. These are the controls we apply and ask about on every project:
+
+1. **HTTPS everywhere:** every connection between app and server is encrypted, with no exception for a test environment that reaches real data.
+2. **Server-side checks:** price, discount, permissions and ownership are calculated and verified on the server, which accepts from the app only what the user is asking for.
+3. **Secure token storage:** tokens are kept in the Keychain on iPhone and the Keystore on Android, not in plain files or ordinary local storage.
+4. **No secrets in the app bundle:** database keys and secret payment keys stay on the server, because anything in the app file can be extracted.
+5. **Rate limiting and OTP:** they stop repeated guessing of passwords and codes and limit bulk message sending.
+6. **Least data collected:** do not collect an ID number or precise location unless the service really needs it. What you do not collect cannot leak.
+7. **Encryption and backups:** sensitive data encrypted, and regular backups whose restore is tested.
+8. **Logs without personal data:** error logs record what happened, not passwords, card numbers or phone numbers.
+9. **Dependency updates:** most vulnerabilities come from outdated libraries. This is part of [mobile app maintenance](/en/blog/mobile-app-maintenance), which does not stop after launch.
+
+<Stats items={[{"value":"10","label":"Risks in the 2024 OWASP Mobile Top 10"},{"value":"HTTPS","label":"The minimum for every server connection"},{"value":"Server","label":"Where sensitive decisions must be made"}]} />
+
+## OWASP: the reference checklist
+
+OWASP is a non-profit that publishes a list of the top mobile app security risks. The latest release on the [official project page](https://owasp.org/www-project-mobile-top-10/) is the 2024 edition, and its ten items are:
+
+- **M1:** Improper Credential Usage
+- **M2:** Inadequate Supply Chain Security
+- **M3:** Insecure Authentication/Authorization
+- **M4:** Insufficient Input/Output Validation
+- **M5:** Insecure Communication
+- **M6:** Inadequate Privacy Controls
+- **M7:** Insufficient Binary Protections
+- **M8:** Security Misconfiguration
+- **M9:** Insecure Data Storage
+- **M10:** Insufficient Cryptography
+
+The nine controls above cover most of these items. Ask any software company to explain how your project handles each one.
+
+## Store privacy requirements
+
+- **Google Play:** every developer with a published app must complete the Data safety form, even if the app collects no data, and provide a link to a privacy policy. Source: [Play Console Help](https://support.google.com/googleplay/android-developer/answer/10787469).
+- **App Store:** an app that lets people create an account must also let them start deleting that account inside the app, deleting the account record along with the associated personal data. Only offering to deactivate temporarily is not enough. Source: [Apple's official page](https://developer.apple.com/support/offering-account-deletion-in-your-app/).
+
+Design these from the start, because adding them after launch is harder and can delay store approval. For the full process, read [how to publish your app on Google Play and the App Store](/en/blog/publish-app-google-play-app-store).
+
+## Egypt's Personal Data Protection Law
+
+Personal Data Protection Law No. 151 of 2020 regulates the collection and processing of personal data, and is overseen by the Personal Data Protection Center. Its executive regulations were issued in November 2025 according to a [legal summary by Clyde & Co](https://www.clydeco.com/en/insights/2026/01/egypt-regulatory-update-on-data-privacy), and include conditions on consent, transfers of data outside Egypt and electronic marketing. This is a general overview, not legal advice. If your app collects sensitive data or serves many individuals, consult a lawyer who specializes in the subject about your obligations.
+
+## Penetration testing before launch
+
+A penetration test is when a specialist tries to attack your app and server with the same methods an attacker would use, then hands you a report of the weaknesses and how to fix them, before someone else finds them. It is best done before the first launch and after any major change to payments or accounts.
+
+<Steps items={[{"title":"Define what is tested","description":"The app, the API, the database and admin accounts, and what is out of bounds."},{"title":"Scan for vulnerabilities","description":"An automated scan to find known vulnerabilities, outdated libraries and weak configuration."},{"title":"Test manually","description":"Trying to bypass permissions, modify requests and steal sessions, which tools alone do not find."},{"title":"Fix, then retest","description":"You receive a prioritized report, and after the fixes the test is repeated to confirm."}]} />
+
+We offer a [cybersecurity service](/en/services/security) with vulnerability scanning and penetration testing, and we have a product, [BunXRay](/en/products/bunxray), for AI-assisted web penetration testing. We do not claim security certifications; we show what we do on each project in detail.
+
+## How we work at Future Solutions Dev
+
+We build apps with Flutter or React Native from one codebase, a Node.js and PostgreSQL backend, and we track crashes with Crashlytics. The consultation is free, the scope is written, the price is fixed in milestones, and the code and store accounts are in your name. App prices start at EGP 50,000 for a simple app, EGP 150,000 to 400,000 for mid-size, and from EGP 400,000 for complex ones, detailed in [mobile app development cost in Egypt](/en/blog/mobile-app-cost-egypt). One example is the [Adham Fathallah](/en/portfolio/adham-fathallah) real estate app built with Flutter.
+
+See our [mobile app development service](/en/services/mobile), and when you are ready, [book a free consultation](/en/contact).
+
+## Frequently asked questions
+
+### How do I protect my customers' data in my app?
+
+Collect as little data as possible, use HTTPS, check everything on the server, keep tokens in the Keychain or Keystore, encrypt sensitive data, update your libraries, and test the app before launch.
+
+### Is being on the store enough to be secure?
+
+No. Store review checks compliance with its policies. It is not a full test of the vulnerabilities in your app and server.
+
+### What is app penetration testing and when do I need it?
+
+It is an authorized attempt to attack the app and server to find weaknesses before attackers do. You need it before launch, especially if the app has accounts and payments, and after any major change.
+
+### Do I have to delete a customer's account if they ask?
+
+On the App Store, yes: an app that allows account creation must let people start deletion from inside the app. For Egyptian law, consult a lawyer.
+
+### How much does securing an app cost?
+
+The basic controls are part of building the app at the price agreed in the scope. Vulnerability scanning and penetration testing are scoped and priced in the proposal after we understand your app.
