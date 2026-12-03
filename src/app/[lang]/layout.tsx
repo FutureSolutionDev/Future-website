@@ -162,6 +162,7 @@ export default async function LangLayout({
     <html
       lang={lang}
       dir={lang === "ar" ? "rtl" : "ltr"}
+      data-scroll-behavior="smooth"
       className={Cn(PlexArabic.variable, InterFont.variable, PlexMono.variable)}
       suppressHydrationWarning
     >

@@ -315,6 +315,25 @@
   inset: 0;
   z-index: 300;
   pointer-events: auto;
+  view-transition-name: page-curtain;
+}
+
+html[data-navigated] [data-entrance] {
+  animation: none;
+}
+
+::view-transition-group(page-curtain),
+::view-transition-new(page-curtain) {
+  animation: none;
+}
+
+::view-transition-old(page-curtain) {
+  display: none;
+}
+
+::view-transition {
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .page-curtain[hidden] {
@@ -353,8 +372,9 @@
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 650ms;
-  animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: 1;
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

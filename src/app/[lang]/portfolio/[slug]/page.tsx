@@ -10,6 +10,7 @@ import { MetricRail } from "@/Components/Public/Home/MetricRail";
 import { ProjectCard } from "@/Components/Public/Work/ProjectCard";
 import { StoreBadge } from "@/Components/Common/StoreBadge";
 import { AppShowcase } from "@/Components/Public/Work/AppShowcase";
+import { MORPH_COVER_SIZES } from "@/Components/Common/PageTransition/Routes";
 import { FactsGrid, FeatureList, Screens, TechList } from "@/Components/Public/Work/DetailLayout";
 import { GetProjectBySlug, PROJECTS } from "@/Data/Projects";
 import { Versioned } from "@/Lib/AssetVersion";
@@ -81,7 +82,7 @@ export default async function ProjectPage({ params }: TParams) {
               width={1600}
               height={1000}
               priority
-              sizes="(min-width: 1280px) 1200px, 100vw"
+              sizes={MORPH_COVER_SIZES}
               className="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top shadow-card"
               data-morph=""
             />
