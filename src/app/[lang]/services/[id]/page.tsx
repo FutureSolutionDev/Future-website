@@ -9,7 +9,11 @@ import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { SectionLabel } from "@/Components/Common/SectionLabel";
 import { ToolChips } from "@/Components/Public/Services/ToolChips";
+import { AppShowcase } from "@/Components/Public/Work/AppShowcase";
 import { GetServiceById, SERVICES, SHARED_DELIVERABLES, ServiceStack } from "@/Data/Services/Index";
+import { GetProjectBySlug } from "@/Data/Projects";
+import { Versioned } from "@/Lib/AssetVersion";
+import { GetArticle } from "@/Lib/Blog";
 import { GetWorkOgImage } from "@/Lib/Images";
 import { ResolveWork } from "@/Lib/Resolve";
 import { QuestionsSchema, ServiceSchema } from "@/Lib/Schema";
@@ -49,6 +53,11 @@ export default async function ServicePage({ params }: TParams) {
   const Copy = Pages.Services;
   const Proof = ResolveWork(Service.Proof.Kind, Service.Proof.Slug, Language);
   const Faqs = Service.Faqs.map((Faq) => ({ Question: Faq.Question[Language], Answer: Faq.Answer[Language] }));
+  const App = Service.ShowApp && Service.Proof.Kind === "project" ? GetProjectBySlug(Service.Proof.Slug)?.App : undefined;
+  const PricingGuide = Service.Pricing ? GetArticle(Service.Pricing.Guide, Language) : null;
+  const Guides = (Service.Guides ?? []).flatMap((Slug) => GetArticle(Slug, Language) ?? []);
+  let SectionCount = 0;
+  const NextIndex = () => String(++SectionCount).padStart(2, "0");
 
   return (
     <>
@@ -67,7 +76,7 @@ export default async function ServicePage({ params }: TParams) {
 
       <section className="py-20 md:py-[104px]">
         <div className="container-page">
-          <SectionLabel Index="01">{Copy.WhatWeBuild}</SectionLabel>
+          <SectionLabel Index={NextIndex()}>{Copy.WhatWeBuild}</SectionLabel>
           <ul className="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
             {Service.SubServices.map((Sub, Index) => (
               <li key={Sub.Title.en} className="bg-page p-7">
@@ -82,9 +91,72 @@ export default async function ServicePage({ params }: TParams) {
         </div>
       </section>
 
+      {Service.Pricing && (
+        <section className="bg-subtle py-20 md:py-[104px]">
+          <div className="container-page">
+            <SectionLabel Index={NextIndex()}>{Copy.PricingTitle}</SectionLabel>
+            <ul className="mt-10 grid gap-4 md:grid-cols-3">
+              {Service.Pricing.Tiers.map((Tier) => (
+                <li key={Tier.Title.en} className="rounded-lg border border-line bg-surface p-7 shadow-card">
+                  <h2 className="text-lg font-bold">{Tier.Title[Language]}</h2>
+                  <p className="mt-3 text-2xl font-bold text-accent-ink">{Tier.Range[Language]}</p>
+                  <p className="mt-3 text-[15px] text-ink-muted">{Tier.Text[Language]}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-ink-muted">{Service.Pricing.Note[Language]}</p>
+            {PricingGuide && (
+              <Link
+                href={PathFor(Language, `/blog/${PricingGuide.Meta.slug}`)}
+                className="mt-4 inline-flex items-center gap-2 font-semibold text-accent-ink underline underline-offset-4"
+              >
+                {Copy.PricingGuide}
+                <OutArrow Size={18} />
+              </Link>
+            )}
+          </div>
+        </section>
+      )}
+
+      {Service.Steps && (
+        <section className="py-20 md:py-[104px]">
+          <div className="container-page">
+            <SectionLabel Index={NextIndex()}>{Copy.StepsTitle}</SectionLabel>
+            <ol className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {Service.Steps.map((Step, Index) => (
+                <li key={Step.Title.en} className="rounded-lg border border-line bg-surface p-6">
+                  <span className="font-mono text-xs text-accent-ink">
+                    <bdi dir="ltr">{String(Index + 1).padStart(2, "0")}</bdi>
+                  </span>
+                  <h2 className="mt-3 text-lg font-bold">{Step.Title[Language]}</h2>
+                  <p className="mt-2 text-[15px] text-ink-muted">{Step.Text[Language]}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
+
+      {App && (
+        <section className="pb-20 md:pb-[104px]">
+          <div className="container-page">
+            <AppShowcase
+              App={App}
+              IconSrc={Versioned(`${App.Folder}/icon.webp`)}
+              ScreenSrcs={App.Screens.map((Screen) => Versioned(`${App.Folder}/${Screen.File}`))}
+              Language={Language}
+              Label={Pages.Project.AppLabel}
+              Title={Copy.AppTitle}
+              StoreCopy={Common.Stores}
+              GalleryCopy={Common.Gallery}
+            />
+          </div>
+        </section>
+      )}
+
       <section className="bg-subtle py-20 md:py-[104px]">
         <div className="container-page">
-          <SectionLabel Index="02">{Copy.StackTitle}</SectionLabel>
+          <SectionLabel Index={NextIndex()}>{Copy.StackTitle}</SectionLabel>
           <dl className="mt-10 grid gap-8 md:grid-cols-2">
             {Service.StackGroups.map((Group) => (
               <div key={Group.Label.en}>
@@ -101,7 +173,7 @@ export default async function ServicePage({ params }: TParams) {
       <section className="py-20 md:py-[104px]">
         <div className="container-page grid gap-12 md:grid-cols-2 md:gap-16">
           <div>
-            <SectionLabel Index="03">{Copy.DeliverablesTitle}</SectionLabel>
+            <SectionLabel Index={NextIndex()}>{Copy.DeliverablesTitle}</SectionLabel>
             <ul className="mt-8 grid gap-3.5">
               {[...Service.Deliverables, ...SHARED_DELIVERABLES].map((Item) => (
                 <li key={Item.en} className="flex gap-3 text-ink-muted">
@@ -113,7 +185,7 @@ export default async function ServicePage({ params }: TParams) {
           </div>
           {Proof && (
             <div>
-              <SectionLabel Index="04">{Copy.ProofTitle}</SectionLabel>
+              <SectionLabel Index={NextIndex()}>{Copy.ProofTitle}</SectionLabel>
               <Link href={Proof.Path} className="group mt-8 block overflow-hidden rounded-lg border border-line bg-surface shadow-card">
                 {Proof.Cover && (
                   <Image
@@ -141,8 +213,26 @@ export default async function ServicePage({ params }: TParams) {
 
       <section className="bg-subtle py-20 md:py-[104px]">
         <div className="container-page max-w-4xl">
-          <SectionLabel Index="05">{Copy.FaqTitle}</SectionLabel>
+          <SectionLabel Index={NextIndex()}>{Copy.FaqTitle}</SectionLabel>
           <FaqList Items={Faqs} />
+          {Guides.length > 0 && (
+            <div className="mt-12">
+              <h2 className="text-xl font-bold">{Copy.GuidesTitle}</h2>
+              <ul className="mt-4 grid gap-3">
+                {Guides.map((Guide) => (
+                  <li key={Guide.Meta.slug}>
+                    <Link
+                      href={PathFor(Language, `/blog/${Guide.Meta.slug}`)}
+                      className="inline-flex items-center gap-2 font-semibold text-accent-ink underline underline-offset-4"
+                    >
+                      {Guide.Meta.title}
+                      <OutArrow Size={18} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 
