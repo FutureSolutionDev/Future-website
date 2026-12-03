@@ -39,7 +39,7 @@ export const PROJECTS: TProject[] = [
     },
     Description: {
       en: "A real estate data platform for brokers in Egypt's new cities. It gives agents a daily-updated database of compounds, units, prices and full payment plans, with one-tap WhatsApp sending, an investment ROI calculator and commission tracking with tax breakdowns. Mobile apps are on their way to the stores.",
-      ar: "منصة بيانات عقارية للوسطاء في المدن الجديدة بمصر. تمنح الوسيط قاعدة بيانات محدّثة يوميًا للكمبوندات والوحدات والأسعار وخطط السداد الكاملة، مع إرسال عبر واتساب بضغطة واحدة، وحاسبة للعائد الاستثماري، وتتبع للعمولات مع احتساب الضرائب. وتطبيقات الجوال في طريقها إلى المتاجر.",
+      ar: "منصة بيانات عقارية للوسطاء في المدن الجديدة بمصر. تمنح الوسيط قاعدة بيانات محدّثة يوميًا للكمبوندات والوحدات والأسعار وخطط السداد الكاملة، مع إرسال عبر واتساب بضغطة واحدة، وحاسبة للعائد الاستثماري، وتتبع للعمولات مع احتساب الضرائب. وتطبيقات الموبايل في طريقها إلى المتاجر.",
     },
     Result: {
       en: "10K+ brokers active on the platform across 1K+ compounds and 15K+ live-priced units, with data refreshed every day.",

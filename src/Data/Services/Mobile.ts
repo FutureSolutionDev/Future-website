@@ -3,7 +3,7 @@ import type { TService } from "./Types";
 export const MOBILE_SERVICE: TService = {
   Id: "mobile",
   Icon: "Smartphone",
-  Title: { en: "Mobile Apps", ar: "تطبيقات الجوال" },
+  Title: { en: "Mobile Apps", ar: "تطبيقات الموبايل" },
   Description: {
     en: "Apps your customers keep coming back to, on iPhone and Android alike.",
     ar: "تطبيقات يعود إليها عملاؤك يوميًا على iPhone وAndroid معًا.",
@@ -14,8 +14,8 @@ export const MOBILE_SERVICE: TService = {
     ar: "تطبيقات iPhone وAndroid من كود واحد بـ Flutter، تبدأ من 50 ألف جنيه، مع لوحة تحكم ونشر على المتاجر باسمك. الاستشارة مجانية.",
   },
   Intro: {
-    en: "We build apps for iPhone and Android from one codebase with Flutter or React Native, connect them to your systems and publish them on both stores under your name.",
-    ar: "نبني تطبيقات iPhone وAndroid من كود واحد بـ Flutter أو React Native، ونربطها بأنظمتك، وننشرها على المتجرين باسمك.",
+    en: "A mobile app development company in Cairo. We build apps for iPhone and Android from one codebase with Flutter or React Native, connect them to your systems and publish them on both stores under your name.",
+    ar: "شركة تطوير تطبيقات موبايل في القاهرة. نبني تطبيقات الجوال لـ iPhone وAndroid من كود واحد بـ Flutter أو React Native، ونربطها بأنظمتك، وننشرها على المتجرين باسمك.",
   },
   Features: [
     { en: "One app for iOS and Android", ar: "تطبيق واحد لنظامي iOS وAndroid" },
@@ -210,5 +210,17 @@ export const MOBILE_SERVICE: TService = {
     },
   ],
   ShowApp: true,
-  Guides: ["mobile-app-cost-egypt"],
+  Guides: [
+    "mobile-app-cost-egypt",
+    "how-long-to-build-a-mobile-app",
+    "mobile-app-or-website",
+    "choose-mobile-app-development-company",
+    "flutter-vs-react-native",
+    "publish-app-google-play-app-store",
+    "mobile-app-payment-gateway-egypt",
+    "delivery-app-cost-egypt",
+    "business-app-features-by-industry",
+    "mobile-app-maintenance",
+    "mobile-app-security",
+  ],
 };

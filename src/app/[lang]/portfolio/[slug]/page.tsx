@@ -81,7 +81,8 @@ export default async function ProjectPage({ params }: TParams) {
               alt={`${Project.Title}: ${Project.Category[Language]}`}
               width={1600}
               height={1000}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes={MORPH_COVER_SIZES}
               className="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top shadow-card"
               data-morph=""

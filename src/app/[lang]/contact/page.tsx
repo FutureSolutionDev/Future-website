@@ -56,7 +56,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
                 </div>
               ))}
             </dl>
-            <ButtonLink Href={WhatsAppLink()} External ClassName="mt-6 w-full">
+            <ButtonLink Href={WhatsAppLink()} External ClassName="mt-6 h-auto min-h-[50px] w-full whitespace-normal py-2 text-center">
               <MessageCircle size={18} aria-hidden="true" />
               {Copy.WhatsAppFast}
             </ButtonLink>

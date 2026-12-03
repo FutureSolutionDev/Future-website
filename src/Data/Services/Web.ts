@@ -20,7 +20,7 @@ export const WEB_SERVICE: TService = {
   Features: [
     { en: "Loads in under a second", ar: "تحميل في أقل من ثانية" },
     { en: "Built to rank on Google", ar: "مهيأ لتصدّر نتائج Google" },
-    { en: "Flawless on mobile", ar: "مثالي على الجوال" },
+    { en: "Flawless on mobile", ar: "مثالي على الموبايل" },
     { en: "Designed to convert visitors", ar: "مصمم لتحويل الزوار إلى عملاء" },
   ],
   SubServices: [

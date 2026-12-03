@@ -136,7 +136,7 @@ export function ArticleSchema(Meta: TArticleMeta, Image: string) {
     headline: Meta.title,
     description: Meta.excerpt,
     datePublished: Meta.publishedAt,
-    dateModified: Meta.publishedAt,
+    dateModified: Meta.updatedAt ?? Meta.publishedAt,
     inLanguage: Meta.lang,
     articleSection: Meta.category,
     image: Absolute(Image),
@@ -210,6 +210,6 @@ export function TeamSchema(Language: Lang) {
     jobTitle: Member.Role[Language],
     description: Member.Bio?.[Language],
     worksFor: { "@id": ORGANIZATION_ID },
-    sameAs: (Member.Links ?? []).filter((Link) => Link.url.startsWith("http")).map((Link) => Link.url),
+    sameAs: (Member.Links ?? []).filter((Link) => Link.key !== "whatsapp" && Link.url.startsWith("http")).map((Link) => Link.url),
   }));
 }

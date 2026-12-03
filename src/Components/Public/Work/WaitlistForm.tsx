@@ -53,7 +53,7 @@ export function WaitlistForm({ Product, Copy, Title }: { Product: string; Copy: 
           placeholder={Copy.Placeholder}
           aria-invalid={Status === "Error" || undefined}
           aria-describedby={Status === "Error" ? ErrorId : undefined}
-          className="h-[50px] flex-1 rounded-md border border-control bg-page px-4 text-base text-ink placeholder:text-ink-soft focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus/30"
+          className="h-[50px] w-full min-w-0 flex-1 rounded-md border border-control bg-page px-4 text-base text-ink placeholder:text-ink-soft focus:border-focus focus:outline-none focus:ring-2 focus:ring-focus/30"
         />
         <button type="submit" disabled={Status === "Sending"} className={ButtonClass("Primary", "Md", "disabled:opacity-60")}>
           {Status === "Sending" ? Copy.Sending : Copy.Submit}

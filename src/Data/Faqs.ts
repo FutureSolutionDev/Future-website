@@ -35,12 +35,12 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
         Question: { en: "How much does a project cost?", ar: "كم تبلغ تكلفة المشروع؟" },
         Answer: {
           en: [
-            "It depends on the scope: a landing site is not an e-commerce platform. After one ",
+            "It depends on the scope. As a guide for Egypt in 2026: a company website costs EGP 15,000 to 60,000, an online store EGP 40,000 to 200,000, a custom platform EGP 120,000 to 600,000 or more, and a mobile app from EGP 50,000 for a simple app to EGP 400,000 or more for a complex one. After one ",
             { Text: "free consultation", Href: "/contact" },
             " you get a fixed quote with a clear scope. The price you approve is the price you pay.",
           ],
           ar: [
-            "تعتمد التكلفة على النطاق؛ فالموقع التعريفي يختلف عن منصة التجارة الإلكترونية. بعد ",
+            "تعتمد التكلفة على النطاق. وكنطاق استرشادي في مصر في 2026: الموقع التعريفي من 15,000 إلى 60,000 جنيه، والمتجر الإلكتروني من 40,000 إلى 200,000 جنيه، والمنصة المخصصة من 120,000 إلى 600,000 جنيه أو أكثر، وتطبيق الموبايل من 50,000 جنيه للتطبيق البسيط إلى 400,000 جنيه أو أكثر للتطبيق المعقد. بعد ",
             { Text: "استشارة مجانية", Href: "/contact" },
             " واحدة تستلم عرض سعر ثابتًا بنطاق واضح، والسعر الذي توافق عليه هو ما تدفعه.",
           ],
@@ -49,6 +49,11 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
           {
             Label: { en: "Article: Website development cost in Egypt 2026", ar: "مقال: تكلفة تصميم موقع إلكتروني في مصر 2026" },
             Href: "/blog/website-development-cost-egypt",
+            Kind: "article",
+          },
+          {
+            Label: { en: "Article: Mobile app development cost in Egypt 2026", ar: "مقال: تكلفة تطبيق موبايل في مصر 2026" },
+            Href: "/blog/mobile-app-cost-egypt",
             Kind: "article",
           },
         ],
@@ -68,6 +73,13 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
             ".",
           ],
         },
+        Links: [
+          {
+            Label: { en: "Article: How long does it take to build a mobile app?", ar: "مقال: كم يستغرق برمجة تطبيق موبايل؟" },
+            Href: "/blog/how-long-to-build-a-mobile-app",
+            Kind: "article",
+          },
+        ],
       },
       {
         Id: "not-technical",

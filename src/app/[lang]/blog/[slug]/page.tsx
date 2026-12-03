@@ -10,9 +10,9 @@ import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { ArticleMdxComponents } from "@/Components/Public/Blog/MdxComponents";
-import { ExtractHeadings, GetAllArticleMetas, GetArticle, GetArticleSlugs } from "@/Lib/Blog";
+import { ExtractFaqs, ExtractHeadings, GetAllArticleMetas, GetArticle, GetArticleSlugs } from "@/Lib/Blog";
 import { GetArticleOgImage } from "@/Lib/Images";
-import { ArticleSchema } from "@/Lib/Schema";
+import { ArticleSchema, QuestionsSchema } from "@/Lib/Schema";
 import { BuildMetadata, LANGS, PathFor, ToLang } from "@/Lib/Seo";
 import { WhatsAppLink } from "@/Lib/Site";
 import { GetDictionary } from "@/I18n/Index";
@@ -38,6 +38,7 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
     OgType: "article",
     Images: [{ url: Image, width: 1200, height: 630, alt: Article.Meta.title }],
     PublishedTime: Article.Meta.publishedAt,
+    ModifiedTime: Article.Meta.updatedAt,
     Authors: [Article.Meta.author],
   });
 }
@@ -52,11 +53,13 @@ export default async function ArticlePage({ params }: TParams) {
   const Headings = ExtractHeadings(Body);
   const Related = GetAllArticleMetas(Language).filter((Item) => Meta.relatedSolutions.includes(Item.slug));
   const { default: MdxContent } = await evaluate(Body, MdxRuntime);
-  const DateLabel = new Intl.DateTimeFormat(Language === "ar" ? "ar-EG-u-nu-latn" : "en-US", { dateStyle: "long" }).format(new Date(Meta.publishedAt));
+  const Faqs = ExtractFaqs(Body);
+  const DateFormat = new Intl.DateTimeFormat(Language === "ar" ? "ar-EG-u-nu-latn" : "en-US", { dateStyle: "long" });
+  const DateLabel = DateFormat.format(new Date(Meta.publishedAt));
 
   return (
     <article>
-      <JsonLd Data={ArticleSchema(Meta, GetArticleOgImage(slug, Language, Meta.coverImage))} />
+      <JsonLd Data={[ArticleSchema(Meta, GetArticleOgImage(slug, Language, Meta.coverImage)), ...(Faqs.length > 0 ? [QuestionsSchema(Faqs)] : [])]} />
       <PageHeader
         Language={Language}
         Common={Common}
@@ -77,6 +80,11 @@ export default async function ArticlePage({ params }: TParams) {
             <CalendarDays size={15} aria-hidden="true" />
             {Pages.Blog.Published} <time dateTime={Meta.publishedAt}>{DateLabel}</time>
           </span>
+          {Meta.updatedAt && (
+            <span>
+              {Pages.Blog.Updated} <time dateTime={Meta.updatedAt}>{DateFormat.format(new Date(Meta.updatedAt))}</time>
+            </span>
+          )}
         </p>
       </PageHeader>
 

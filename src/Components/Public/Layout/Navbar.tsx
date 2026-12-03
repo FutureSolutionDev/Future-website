@@ -117,7 +117,7 @@ export function Navbar({
             alt="Future Solutions Dev"
             width={126}
             height={80}
-            priority
+            loading="eager"
             className={Cn("h-10 w-auto", IsHome && "brightness-0 invert")}
           />
         </Link>

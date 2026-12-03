@@ -66,7 +66,12 @@ export default async function ProductPage({ params }: TParams) {
           { Name, Path: PathFor(Language, `/products/${Product.Slug}`) },
         ]}
         Label={Product.Category[Language]}
-        Title={<span className={Name === Product.Name ? "font-latin" : undefined}>{Name}</span>}
+        Title={
+          <>
+            <span className={Name === Product.Name ? "font-latin" : undefined}>{Name}</span>
+            {Product.Heading && `: ${Product.Heading[Language]}`}
+          </>
+        }
         Lead={Product.Tagline[Language]}
       >
         <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-sm font-semibold text-accent-ink">

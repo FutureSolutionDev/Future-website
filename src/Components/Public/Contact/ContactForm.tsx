@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, Send } from "lucide-react";
 import { ButtonClass } from "@/Components/Common/Button";
 import { Honeypot, ReadHoneypot } from "@/Components/Common/Honeypot";
-import { SubmitContactMessage } from "@/Lib/ContactApi";
-import { CONTACT } from "@/Lib/Site";
+import { ENDPOINT, SubmitContactMessage } from "@/Lib/ContactApi";
+import { CONTACT, SITE_KEYS } from "@/Lib/Site";
 import { Cn } from "@/Lib/Cn";
 import type { TDictionary } from "@/I18n/Index";
 
@@ -130,8 +130,9 @@ export function ContactForm({ Copy, WhatsAppLabel }: { Copy: TFormCopy; WhatsApp
   }
 
   return (
-    <form onSubmit={OnSubmit} noValidate className="relative grid gap-5">
+    <form onSubmit={OnSubmit} action={ENDPOINT} method="POST" noValidate className="relative grid gap-5">
       <h2 className="text-xl font-bold">{Copy.Title}</h2>
+      <input type="hidden" name="access_key" value={SITE_KEYS.Web3FormsKey} />
       <Honeypot />
       <div className="grid items-start gap-5 sm:grid-cols-2">
         <Field Id="contact-name" Label={Copy.Name} Hint={Copy.NameHint} Error={Errors.name ? Copy.NameError : undefined} Required RequiredLabel={Copy.Required}>

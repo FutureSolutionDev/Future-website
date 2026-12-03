@@ -8,6 +8,9 @@ const BLOG_DIR = path.join(process.cwd(), "content", "blog");
 
 export const ARTICLE_ICONS = ["ShoppingCart", "BarChart", "Server", "Layers"] as const;
 
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const FAQ_HEADING = /^(faq|frequently asked questions|(ال)?أسئلة (ال)?شائعة)/i;
+
 const FrontmatterSchema = z.object({
   title: z.string().min(1),
   excerpt: z.string().min(1),
@@ -15,7 +18,8 @@ const FrontmatterSchema = z.object({
   keywords: z.array(z.string()).default([]),
   category: z.string().min(1),
   readTime: z.string().min(1),
-  publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "publishedAt must be YYYY-MM-DD"),
+  publishedAt: z.string().regex(DATE, "publishedAt must be YYYY-MM-DD"),
+  updatedAt: z.string().regex(DATE, "updatedAt must be YYYY-MM-DD").optional(),
   icon: z.enum(ARTICLE_ICONS).default("Layers"),
   coverImage: z.string().optional(),
   author: z.string().default("Future Solutions Dev"),
@@ -84,4 +88,25 @@ export function ExtractHeadings(Body: string): { Id: string; Text: string }[] {
       const Text = Line.replace(/^##\s+/, "").replace(/[*_`]/g, "").trim();
       return { Id: `section-${Index + 1}`, Text };
     });
+}
+
+function PlainText(Markdown: string): string {
+  return Markdown.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`]/g, "").replace(/\s+/g, " ").trim();
+}
+
+export function ExtractFaqs(Body: string): { Question: string; Answer: string }[] {
+  const Lines = Body.split("\n");
+  const Start = Lines.findIndex((Line) => /^##\s+/.test(Line) && FAQ_HEADING.test(Line.replace(/^##\s+/, "")));
+  if (Start < 0) return [];
+  const Faqs: { Question: string; Answer: string }[] = [];
+  for (const Line of Lines.slice(Start + 1)) {
+    if (/^##\s+/.test(Line)) break;
+    if (/^###\s+/.test(Line)) {
+      Faqs.push({ Question: PlainText(Line.replace(/^###\s+/, "")), Answer: "" });
+      continue;
+    }
+    const Last = Faqs.at(-1);
+    if (Last && Line.trim() && !Line.startsWith("<")) Last.Answer = `${Last.Answer} ${PlainText(Line)}`.trim();
+  }
+  return Faqs.filter((Faq) => Faq.Answer);
 }

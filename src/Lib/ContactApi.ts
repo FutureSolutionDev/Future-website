@@ -1,6 +1,6 @@
 import { SITE_KEYS } from "@/Lib/Site";
 
-const ENDPOINT = "https://api.web3forms.com/submit";
+export const ENDPOINT = "https://api.web3forms.com/submit";
 
 export const HONEYPOT_FIELD = "botcheck";
 
