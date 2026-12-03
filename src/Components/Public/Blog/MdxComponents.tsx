@@ -84,7 +84,7 @@ export function Stats({ items }: { items: { value: string; label: string }[] }) 
 }
 
 export function Table({ caption, columns, rows }: { caption: string; columns: string[]; rows: string[][] }) {
-  return <DataTable Caption={caption} Columns={columns} Rows={rows} ClassName="not-prose my-8" />;
+  return <DataTable Caption={caption} Columns={columns} Rows={rows} ClassName="my-8" />;
 }
 
 export function ArticleMdxComponents(HeadingIds: string[]) {

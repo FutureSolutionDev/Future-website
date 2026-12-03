@@ -13,7 +13,7 @@ const STACKED_LABEL =
   "max-sm:before:w-24 max-sm:before:shrink-0 max-sm:before:font-semibold max-sm:before:text-ink-soft max-sm:before:content-[attr(data-label)]";
 
 function Fit(Text: string): string | false {
-  return Text.length <= SHORT_CELL && "sm:whitespace-nowrap";
+  return Text.length <= SHORT_CELL && "md:whitespace-nowrap";
 }
 
 export function DataTable({ Caption, Columns, Rows, ClassName }: TDataTableProps) {
@@ -28,16 +28,16 @@ export function DataTable({ Caption, Columns, Rows, ClassName }: TDataTableProps
         <caption className="px-4 py-3.5 text-start text-sm font-semibold text-ink-soft max-sm:block">{Caption}</caption>
         <thead role="rowgroup" className="max-sm:sr-only">
           <tr role="row">
-            {Columns.map((Column) => (
-              <th key={Column} role="columnheader" scope="col" className={Cn(CELL, "bg-subtle font-semibold text-ink sm:whitespace-nowrap")}>
+            {Columns.map((Column, Index) => (
+              <th key={Index} role="columnheader" scope="col" className={Cn(CELL, "bg-subtle font-semibold text-ink md:whitespace-nowrap")}>
                 {Column}
               </th>
             ))}
           </tr>
         </thead>
         <tbody role="rowgroup" className="max-sm:block">
-          {Rows.map((Row) => (
-            <tr key={Row[0]} role="row" className="max-sm:block max-sm:border-t max-sm:border-line max-sm:py-4">
+          {Rows.map((Row, RowIndex) => (
+            <tr key={RowIndex} role="row" className="max-sm:block max-sm:border-t max-sm:border-line max-sm:py-4">
               {Row.map((Cell, Index) =>
                 Index === 0 ? (
                   <th key={Index} role="rowheader" scope="row" className={Cn(CELL, "font-semibold text-ink max-sm:block max-sm:pb-1.5 max-sm:text-base", Fit(Cell))}>

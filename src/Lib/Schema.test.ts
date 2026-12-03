@@ -22,7 +22,7 @@ describe("Article author", () => {
   test("a team member becomes a Person in the article language, anyone else the organization", () => {
     const { Meta } = Articles.find((Article) => Article.Meta.lang === "ar")!;
     expect(ArticleSchema(Meta, "/og.png").author).toMatchObject({ "@type": "Person", name: FindMember(Meta.author)!.Name.ar });
-    expect(ArticleSchema({ ...Meta, author: "Guest Writer" }, "/og.png").author).toMatchObject({ "@type": "Organization", name: "Guest Writer" });
+    expect(ArticleSchema({ ...Meta, author: "Guest Writer" }, "/og.png").author).toEqual({ "@type": "Organization", name: "Guest Writer" });
   });
 });
 
@@ -35,6 +35,10 @@ describe("Service offers", () => {
         continue;
       }
       expect(Offers).toHaveLength(Service.Pricing.Tiers.length);
+      for (const Tier of Service.Pricing.Tiers) {
+        expect(Tier.Range.en).toContain(`${Tier.Min / 1000}K`);
+        if (Tier.Max) expect(Tier.Range.en).toContain(`${Tier.Max / 1000}K`);
+      }
       for (const Offer of Offers!) {
         const { minPrice, maxPrice } = Offer.priceSpecification;
         expect(minPrice).toBeGreaterThan(0);

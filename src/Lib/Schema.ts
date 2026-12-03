@@ -51,7 +51,7 @@ export function OrganizationSchema(Language: Lang) {
     knowsLanguage: ["ar", "en"],
     knowsAbout: [...SERVICES.map((Service) => Service.Title.en), ...TECH_EXPERTISE],
     sameAs: [CONTACT.Facebook, CONTACT.LinkedIn],
-    founder: TEAM.map((Member) => ({ "@type": "Person", "@id": PersonId(Member), name: Member.Name.en, jobTitle: Member.Role.en })),
+    founder: TEAM.map((Member) => ({ "@type": "Person", "@id": PersonId(Member), name: Member.Name[Language], jobTitle: Member.Role[Language] })),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -174,7 +174,7 @@ export function ArticleSchema(Meta: TArticleMeta, Image: string) {
     inLanguage: Meta.lang,
     articleSection: Meta.category,
     image: Absolute(Image),
-    author: Author ? PersonNode(Author, Meta.lang) : { "@type": "Organization", "@id": ORGANIZATION_ID, name: Meta.author },
+    author: Author ? PersonNode(Author, Meta.lang) : { "@type": "Organization", name: Meta.author },
     publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: Url,
     url: Url,
