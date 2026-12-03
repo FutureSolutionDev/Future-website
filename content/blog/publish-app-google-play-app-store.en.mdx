@@ -1,0 +1,116 @@
+---
+title: "How to Publish Your App on Google Play and the App Store Under Your Company's Name"
+excerpt: "How to publish your app on Google Play and the App Store under your company's name: account types, what each store requires, review, and what to prepare."
+seoTitle: "Publish Your App on Google Play and App Store"
+keywords:
+  - "publish app on Google Play and App Store"
+  - "Google Play developer account for a company"
+  - "Apple Developer account for a company"
+  - "publish app under company name"
+  - "app store rejection reasons"
+category: "Business"
+readTime: "8 min read"
+publishedAt: "2026-12-03"
+icon: Layers
+author: "Future Solutions Dev"
+cta:
+  title: "Publish Your App From Your Own Accounts"
+  description: "We open the store accounts in your company's name, prepare the listings and handle review and releases. The app stays yours, and the consultation is free."
+  buttonText: "Book Free Consultation"
+---
+
+To publish an app under your company's name, you open a developer account for the company on each store: an Apple Developer Program membership for the App Store and a Google Play Console organization account for Google Play. The agency then uploads the app to your accounts, so the app, its reviews and its users belong to you and not to the company that built it.
+
+Most owners hear "we'll publish it for you" and never ask whose account it goes on. That question decides who controls your app for years, so this guide covers what each store requires, how review works, and what you need to prepare.
+
+<Highlights items={["Publish from your own developer accounts, never from the agency's account","An organization account needs a D-U-N-S number on both Apple and Google, and getting one takes time, so start early","Both stores require a privacy policy link on a public web page","Give the reviewers a working test account, because a missing login is a common reason for rejection"]} />
+
+## Why the app must be on your accounts, not the agency's
+
+The developer account is the owner of the app on the store. It holds the app listing, the ratings and reviews, the download history, the signing identity and the payout details. If the app sits on the agency's account, you depend on that agency for every update, and moving later is painful.
+
+Apple does support app transfer between accounts, but it is an extra process with conditions you do not want to meet in the middle of a dispute. The simple rule is to avoid it: open the accounts in your company's name before the first upload.
+
+This is how we work at Future Solutions Dev. We build with Flutter or React Native and publish from the client's own accounts, so the app is always in the client's name.
+
+## Individual account or organization account?
+
+Both stores let you choose a type when you register.
+
+<Features items={[{"name":"Individual or personal account","description":"Registered to a person. Fine for a hobby project or a personal app. For a business, it ties the app to one person's identity, and if that person leaves, the app goes with them."},{"name":"Organization account","description":"Registered to a legal entity, with your company name and details. Google describes it as the account type for businesses and organizations, and Apple requires a legal entity for it."},{"name":"When an organization account is mandatory","description":"Google requires an organization account for some app types, such as financial products and services, health apps and government apps."},{"name":"Our recommendation","description":"If the app serves a business, use an organization account on both stores. It protects ownership and builds trust with customers who see your company name as the publisher."}]} />
+
+## What each store requires
+
+<Stats items={[{"value":"USD 99 per year","label":"Apple Developer Program membership"},{"value":"USD 25 once","label":"Google Play Console registration fee"},{"value":"12 testers, 14 days","label":"closed test for new personal Google accounts"}]} />
+
+### Apple Developer Program
+
+The membership costs USD 99 per membership year, and the price may vary by region. To enroll as an organization you need:
+
+- **A D-U-N-S number.** Apple uses it to verify identity and legal status. The business must be a recognized legal entity. Trade names and branches are not accepted. If you do not have a number, you can request one from Dun & Bradstreet for free, and Apple says a new number can take up to 5 business days.
+- **Signing authority.** The person enrolling must be able to bind the company to legal agreements.
+- **A working website and a work email** tied to the company's domain, plus an Apple Account with two-factor authentication.
+
+### Google Play Console
+
+Registration costs a one-time USD 25. For an organization account you need:
+
+- **A D-U-N-S number**, which Google uses to verify the organization. Applying through Dun & Bradstreet is free, and Google warns that it can take up to 30 days.
+- **Matching details.** The legal name and address on your Google payments profile must match your D-U-N-S record.
+- **Identity verification** for the account, plus a verified contact email and phone number, a company website and a developer email.
+
+One more rule applies to personal accounts only. Personal accounts created after November 13, 2023 must run a closed test with at least 12 testers who stay opted in for 14 consecutive days before they can apply for production access. Google's rule is written for personal accounts, which is one more reason to register the company properly from the start.
+
+## What the business must prepare
+
+Most delays come from missing material, not from code. Prepare this while the app is being built:
+
+<Steps items={[{"title":"Company documents and a D-U-N-S number","description":"Your legal company name, address, phone, website and an authorized person. Check whether the company already has a D-U-N-S number and request one early if not."},{"title":"A privacy policy on a public URL","description":"Both stores require a link to it. Google asks for an active public page with a valid SSL certificate, not a PDF and not behind a login. Apple requires the link in the store listing and inside the app."},{"title":"Store listing text and screenshots","description":"App name, a short and a full description in Arabic and English, an icon and screenshots of the real app. Apple and Google each have their own size and format rules for these."},{"title":"A test account for the reviewers","description":"If the app has a login, give both stores a working account. Apple asks for demo account details and for your back-end service to be turned on. Google has a Sign-in details section in Play Console for this."},{"title":"Privacy answers for each store","description":"Google asks you to complete the Data safety form, and Apple asks for app privacy details in App Store Connect. You must state accurately what data the app and its third-party tools collect."}]} />
+
+## How the review process works
+
+After you submit, each store reviews the app before it goes live. Apple reviews against its App Review Guidelines. Google reviews against its Developer Program Policies. We do not promise a review time, because both stores can take longer on a first submission, so plan your launch date with a buffer.
+
+The common reasons for rejection are practical ones:
+
+- **A broken or incomplete build.** Apple rejects binaries that crash or show obvious technical problems, and apps with missing metadata or links that do not work.
+- **No way into the app.** The reviewers cannot sign in because no test account was given.
+- **Privacy gaps.** No privacy policy link, or privacy answers that do not match what the app does. If the app lets users create an account, Apple also requires a way to delete the account from inside the app.
+- **An app that is only a website.** Apple expects an app to offer more than a repackaged website.
+- **Payment rules.** Apple requires in-app purchase when you unlock digital features or content inside the app.
+
+When an app is rejected, the store explains the reason. We fix the issue and resubmit.
+
+## How we handle it for you
+
+You prepare the company documents and approve the content. We do the technical work:
+
+1. **Open the accounts** in your company's name, guided step by step, with you as the account owner.
+2. **Prepare the listings:** text, screenshots, categories and the privacy forms.
+3. **Build the release files** and upload them to your accounts.
+4. **Answer review feedback** and resubmit until the app is approved.
+5. **Handle updates** for every new version afterwards.
+
+If you want to know what the app itself will cost, read [mobile app development cost in Egypt](/en/blog/mobile-app-cost-egypt). See our [mobile app development service](/en/services/mobile), or look at the [Adham Fathallah](/en/portfolio/adham-fathallah) real estate app we built with Flutter and published on Google Play. When you are ready, [book a free consultation](/en/contact).
+
+## Frequently asked questions
+
+### Can the agency publish the app on its own account for now and transfer it later?
+
+We advise against it. Moving an app between accounts adds steps and conditions, and until then the agency controls your app. Opening your accounts first is simpler and keeps ownership clear from day one.
+
+### Do I need a D-U-N-S number to publish under my company name?
+
+Yes, for an organization account on both Apple and Google. Applying through Dun & Bradstreet is free. Apple says a new number can take up to 5 business days, and Google says it can take up to 30 days, so request it early.
+
+### How much do the developer accounts cost?
+
+Apple charges USD 99 per membership year, and Google charges a one-time USD 25. Prices on Apple may vary by region and are shown in local currency during enrollment.
+
+### Why was my app rejected?
+
+The usual causes are a crash or incomplete build, no working test account for the reviewers, a missing or inaccurate privacy policy, or an app that offers too little beyond a website. The store tells you the reason, and you fix it and resubmit.
+
+### Is the app really mine if you publish it?
+
+Yes. The app lives on your developer accounts, and we upload to it. You own the accounts, the code and the listing, and you can add or remove who has access at any time.
