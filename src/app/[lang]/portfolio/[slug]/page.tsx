@@ -12,6 +12,7 @@ import { StoreBadge } from "@/Components/Common/StoreBadge";
 import { AppShowcase } from "@/Components/Public/Work/AppShowcase";
 import { MORPH_COVER_SIZES } from "@/Components/Common/PageTransition/Routes";
 import { FactsGrid, FeatureList, Screens, TechList } from "@/Components/Public/Work/DetailLayout";
+import { UpcomingList } from "@/Components/Public/Work/UpcomingList";
 import { GetProjectBySlug, PROJECTS } from "@/Data/Projects";
 import { Versioned } from "@/Lib/AssetVersion";
 import { GetProjectImages, GetWorkOgImage } from "@/Lib/Images";
@@ -102,16 +103,7 @@ export default async function ProjectPage({ params }: TParams) {
                 <p className="mt-1 text-lg font-medium">{Project.Result[Language]}</p>
               </div>
             )}
-            {Project.Upcoming && (
-              <ul className="mt-6 flex flex-wrap gap-3">
-                {Project.Upcoming.map((Item) => (
-                  <li key={Item.en} className="inline-flex items-center gap-2 rounded-full border border-line bg-surface py-2 ps-4 pe-2 text-sm font-semibold">
-                    {Item[Language]}
-                    <span className="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs text-accent-ink">{Common.Stores.Soon}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {Project.Upcoming && <UpcomingList Items={Project.Upcoming} Language={Language} SoonLabel={Common.Stores.Soon} ClassName="mt-6" />}
           </div>
           <FactsGrid
             Facts={[

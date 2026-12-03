@@ -7,6 +7,7 @@ import { Icon, OutArrow } from "@/Components/Common/Icon";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { SectionLabel } from "@/Components/Common/SectionLabel";
 import { ProjectCard } from "@/Components/Public/Work/ProjectCard";
+import { UpcomingList } from "@/Components/Public/Work/UpcomingList";
 import { PROJECTS } from "@/Data/Projects";
 import { PRODUCTS, ProductName, StatusLabel } from "@/Data/Products";
 import { PHONE_LIGHT_SIZES } from "@/Lib/ImageLoader";
@@ -68,6 +69,7 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                     {Project.Result && (
                       <p className="mt-5 border-s-2 border-accent ps-4 font-medium">{Project.Result[Language]}</p>
                     )}
+                    {Project.Upcoming && <UpcomingList Items={Project.Upcoming} Language={Language} SoonLabel={Common.Stores.Soon} ClassName="mt-5" />}
                     <ul className="mt-5 grid gap-2">
                       {Project.Features.slice(0, 3).map((Feature) => (
                         <li key={Feature.en} className="flex gap-2.5 text-[15px] text-ink-muted">
