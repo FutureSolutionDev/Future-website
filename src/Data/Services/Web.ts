@@ -1,3 +1,4 @@
+import { WithPriceNote } from "@/Data/Pricing";
 import type { TService } from "./Types";
 
 export const WEB_SERVICE: TService = {
@@ -121,10 +122,10 @@ export const WEB_SERVICE: TService = {
     },
     {
       Question: { en: "How much does a website cost in Egypt?", ar: "كم تكلفة تصميم موقع إلكتروني في مصر؟" },
-      Answer: {
+      Answer: WithPriceNote({
         en: "As a guide for 2026: EGP 15,000 to 60,000 for a company website, EGP 40,000 to 200,000 for an online store, and EGP 120,000 to 600,000 or more for a custom platform. The final price is fixed once the scope is written.",
         ar: "كنطاق استرشادي في 2026: من 15,000 إلى 60,000 جنيه للموقع التعريفي، ومن 40,000 إلى 200,000 جنيه للمتجر الإلكتروني، ومن 120,000 إلى 600,000 جنيه أو أكثر للمنصة المخصصة. والسعر النهائي ثابت ويتحدد بعد كتابة السكوب.",
-      },
+      }),
     },
     {
       Question: { en: "How long does it take to build a website?", ar: "كم يستغرق تصميم وبرمجة موقع إلكتروني؟" },

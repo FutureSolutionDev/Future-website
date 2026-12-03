@@ -11,6 +11,7 @@ import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { ArticleCard } from "@/Components/Public/Blog/ArticleCard";
 import { ArticleMdxComponents } from "@/Components/Public/Blog/MdxComponents";
+import { PRICE_NOTE } from "@/Data/Pricing";
 import { FindMember } from "@/Data/Team";
 import { Cn } from "@/Lib/Cn";
 import { FormatDate } from "@/Lib/Dates";
@@ -57,7 +58,7 @@ export default async function ArticlePage({ params }: TParams) {
   const Headings = ExtractHeadings(Body);
   const Related = GetAllArticleMetas(Language).filter((Item) => Meta.relatedSolutions.includes(Item.slug));
   const { default: MdxContent } = await evaluate(Body, MdxRuntime);
-  const Faqs = ExtractFaqs(Body);
+  const Faqs = ExtractFaqs(Body, PRICE_NOTE[Language]);
   const Author = FindMember(Meta.author);
 
   return (
@@ -120,7 +121,7 @@ export default async function ArticlePage({ params }: TParams) {
           </aside>
         )}
         <div className="prose-article min-w-0 max-w-measure text-[17px] leading-[1.9]">
-          <MdxContent components={ArticleMdxComponents(Headings.map((Heading) => Heading.Id))} />
+          <MdxContent components={ArticleMdxComponents(Headings.map((Heading) => Heading.Id), Language)} />
         </div>
       </div>
 

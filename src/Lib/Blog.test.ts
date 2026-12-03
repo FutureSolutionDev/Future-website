@@ -34,6 +34,12 @@ describe("ExtractFaqs", () => {
     ]);
   });
 
+  test("adds the price note to an answer that carries the tag", () => {
+    expect(ExtractFaqs("## FAQ\n\n### Cost?\n\nFrom EGP 50,000.\n\n<PriceNote/>\n", "Updated 2026.")).toEqual([
+      { Question: "Cost?", Answer: "From EGP 50,000. Updated 2026." },
+    ]);
+  });
+
   test("matches the Arabic heading", () => {
     expect(ExtractFaqs("## الأسئلة الشائعة\n\n### سؤال؟\n\nإجابة.\n")).toEqual([{ Question: "سؤال؟", Answer: "إجابة." }]);
   });

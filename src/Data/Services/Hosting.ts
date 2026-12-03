@@ -1,3 +1,4 @@
+import { WithPriceNote } from "@/Data/Pricing";
 import type { TService } from "./Types";
 
 export const HOSTING_SERVICE: TService = {
@@ -115,10 +116,10 @@ export const HOSTING_SERVICE: TService = {
     },
     {
       Question: { en: "How much does website hosting cost per year in Egypt?", ar: "كم تكلفة استضافة موقع في السنة في مصر؟" },
-      Answer: {
+      Answer: WithPriceNote({
         en: "As a guide, hosting costs EGP 2,000 to 15,000 per year depending on traffic and server needs, and a domain costs EGP 300 to 1,500 per year. Busy online stores on dedicated cloud servers sit at the high end.",
         ar: "كنطاق استرشادي، تكلفة الاستضافة من 2,000 إلى 15,000 جنيه في السنة حسب حجم الزيارات ومتطلبات الخادم، والنطاق من 300 إلى 1,500 جنيه في السنة. والمتاجر كثيرة الزيارات على خوادم سحابية مخصصة تكون عند الحد الأعلى.",
-      },
+      }),
     },
     {
       Question: { en: "Can you move my website from another host without losing data?", ar: "هل يمكن نقل موقعي من استضافة أخرى دون فقدان بيانات؟" },

@@ -1,3 +1,4 @@
+import { WithPriceNote } from "@/Data/Pricing";
 import type { TService } from "./Types";
 
 export const MOBILE_SERVICE: TService = {
@@ -112,10 +113,10 @@ export const MOBILE_SERVICE: TService = {
     },
     {
       Question: { en: "How much does a mobile app cost?", ar: "كم تكلفة تطبيق الموبايل؟" },
-      Answer: {
+      Answer: WithPriceNote({
         en: "EGP 50,000 to 150,000 for a simple app, EGP 150,000 to 400,000 for a mid-size app with online payments and an admin panel, and from EGP 400,000 for complex apps such as delivery apps. The final price is fixed once the scope is written.",
         ar: "من 50 إلى 150 ألف جنيه للتطبيق البسيط، ومن 150 إلى 400 ألف جنيه للتطبيق المتوسط بدفع إلكتروني ولوحة تحكم، ومن 400 ألف جنيه للتطبيقات المعقدة مثل تطبيقات التوصيل. والسعر النهائي ثابت ويتحدد بعد كتابة السكوب.",
-      },
+      }),
     },
     {
       Question: { en: "How long does it take to build an app?", ar: "كم يستغرق بناء التطبيق؟" },
