@@ -24,12 +24,12 @@
 
 ## مجموعة nginx
 
-- [ ] N1 HSTS في كل location
-- [ ] N2 cache سنة للخطوط المتشفرة
-- [ ] N3 `/.well-known/` مسموح
-- [ ] N4 noindex لملفات `.txt` بتاعة React
-- [ ] N5 تحويل `.html` للرابط النظيف
-- [ ] N6 redirect loop على المجلدات
+- [x] N1 HSTS في كل location
+- [x] N2 cache سنة للخطوط المتشفرة
+- [x] N3 `/.well-known/` مسموح
+- [x] N4 noindex لملفات `.txt` بتاعة React
+- [x] N5 تحويل `.html` للرابط النظيف
+- [x] N6 redirect loop على المجلدات
 
 ## بعدها (مستنية اختيار Sabry)
 

@@ -7,6 +7,7 @@ const BUILT = "out/sitemap.xml";
 const SNAPSHOT = `${process.env.RUNNER_TEMP ?? "."}/indexnow-live-sitemap.xml`;
 const WAIT_MS = 20_000;
 const MAX_WAITS = 30;
+const TIMEOUT_MS = 30_000;
 
 export function ParseSitemap(Xml) {
   const Entries = new Map();
@@ -19,12 +20,13 @@ export function ParseSitemap(Xml) {
 
 export function ChangedUrls(OldXml, NewXml) {
   const Old = ParseSitemap(OldXml);
+  if (Old.size === 0) return [];
   return [...ParseSitemap(NewXml)].filter(([Loc, LastMod]) => Old.get(Loc) !== LastMod).map(([Loc]) => Loc);
 }
 
 async function FetchText(Url) {
   try {
-    const Response = await fetch(Url, { cache: "no-store" });
+    const Response = await fetch(Url, { cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) });
     return Response.ok ? await Response.text() : "";
   } catch {
     return "";
@@ -49,6 +51,7 @@ async function Submit(Built, LiveUrl, Host) {
 
   const Response = await fetch(ENDPOINT, {
     method: "POST",
+    signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "Content-Type": "application/json; charset=utf-8" },
     body: JSON.stringify({ host: Host, key: KEY, keyLocation: `https://${Host}/${KEY}.txt`, urlList: Urls }),
   });

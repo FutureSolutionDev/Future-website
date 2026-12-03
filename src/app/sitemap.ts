@@ -11,7 +11,7 @@ export const dynamic = "force-static";
 const APP = "src/app/[lang]";
 
 const STATIC_PATHS: { Path: string; Priority: number; Sources: string[] }[] = [
-  { Path: "", Priority: 1, Sources: [`${APP}/page.tsx`, "src/Components/Public/Home", "src/Data/Projects.ts"] },
+  { Path: "", Priority: 1, Sources: [`${APP}/page.tsx`, "src/Components/Public/Home", "src/I18n/Home", "src/Data/Projects.ts"] },
   { Path: "/services", Priority: 0.9, Sources: [`${APP}/services/page.tsx`, "src/Data/Services"] },
   { Path: "/portfolio", Priority: 0.9, Sources: [`${APP}/portfolio/page.tsx`, "src/Data/Projects.ts", "src/Data/Products.ts"] },
   { Path: "/solutions", Priority: 0.8, Sources: [`${APP}/solutions`, "src/Data/Industries.ts"] },

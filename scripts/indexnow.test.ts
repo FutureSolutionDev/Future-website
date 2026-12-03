@@ -12,8 +12,8 @@ describe("IndexNow", () => {
     expect(ChangedUrls(Old, New)).toEqual(["https://x.test/b", "https://x.test/c"]);
   });
 
-  test("submits everything when the live sitemap could not be read", () => {
-    expect(ChangedUrls("", Sitemap([["https://x.test/a", "2026-01-01"]]))).toEqual(["https://x.test/a"]);
+  test("submits nothing when the live sitemap could not be read", () => {
+    expect(ChangedUrls("", Sitemap([["https://x.test/a", "2026-01-01"]]))).toEqual([]);
   });
 
   test("the key file served to search engines holds the key", () => {
