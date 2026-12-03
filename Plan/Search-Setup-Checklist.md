@@ -22,8 +22,8 @@
 
 | # | الخطوة | الوقت | ليه بالترتيب ده |
 |---|---|---|---|
-| 1 | Cloudflare | 5 دقايق | وضع SSL لازم يكون صح قبل nginx، وإلا هيحصل redirect loop |
-| 2 | nginx | 15 دقيقة | بيقفل المحتوى المكرر قبل ما Google يزحف |
+| 1 | Cloudflare | 5 دقايق | تقفل Email Obfuscation، وتتأكد إن الـ SSL على Full (strict) |
+| 2 | nginx من aaPanel | 15 دقيقة | بيقفل المحتوى المكرر قبل ما Google يزحف، وبيرجّع تجديد الشهادة |
 | 3 | Search Console | 15 دقيقة | sitemap، وطلب أرشفة المقالات الجديدة |
 | 4 | Bing | 5 دقايق | استيراد من Search Console |
 | 5 | GA4 | 10 دقايق | محتاج rebuild |
@@ -34,77 +34,64 @@
 
 ## 1. Cloudflare
 
-1. **SSL/TLS → Overview:** خلي الوضع **Full (strict)**.
-   - ⚠️ ملف nginx الجديد بيعمل redirect من 80 لـ 443. لو Cloudflare على **Flexible**، الموقع هيدخل في redirect loop ويقع.
-   - Full (strict) محتاج شهادة صالحة على السيرفر، وده بنتأكد منه في الخطوة 2.3.
-2. **Scrape Shield → Email Address Obfuscation:** اقفله. الإيميل في الصفحة بيتحول لرابط `/cdn-cgi/l/email-protection` اللي الـ crawlers وAI search مش بيقروه.
-3. بعد ما تخلص nginx: **Caching → Configuration → Purge Everything**.
+1. **SSL/TLS → Overview:** خليه **Full (strict)**. الموقع شغال دلوقتي، يعني Cloudflare مش على Flexible. اتأكد بس إنه مش على Full من غير strict.
+2. **Scrape Shield → Email Address Obfuscation:** اقفله. الإيميل في الصفحة بيتحول لرابط `/cdn-cgi/l/email-protection`، والـ crawlers وAI search مش بيقروه.
+3. بعد ما تخلص الخطوة 2: **Caching → Configuration → Purge Everything**.
 
-## 2. nginx على السيرفر
+## 2. nginx من aaPanel
 
-1. اعرف اسم الملف الحالي:
+> السيرفر بيتدار من aaPanel، فمتحطش `deploy/nginx.conf` مكان الـ config كله. الملف ده بيتحط في تاب **URL rewrite** بس، وتاب **Config** بيتعدل فيه سطور معدودة. اتجرب على nginx 1.24 محلي بنفس ترتيب الـ config بتاعك.
 
-```bash
-ls -l /etc/nginx/sites-enabled/
+### 2.1 قبل أي تعديل
+
+1. **SSL tab:** بص على تاريخ انتهاء الشهادة. لو فاضل أقل من 30 يوم، جدّدها بعد ما تخلص 2.3. السبب إن `/.well-known/` بيرجع 403 دلوقتي، فالتجديد التلقائي ممكن يكون واقف.
+2. **نسخة احتياطية:** انسخ محتوى تاب **Config** ومحتوى تاب **URL rewrite** في ملف نصي على جهازك. ده هو الـ rollback.
+
+### 2.2 تاب Config (3 تعديلات)
+
+1. امسح البلوك ده كله. التعديل ده إجباري، لأن البلوك بيقفل `/.well-known/`، والـ rewrite الجديد بيقفل باقي الملفات اللي بتبدأ بنقطة:
+
+```nginx
+    # Never serve dotfiles
+    location ~ /\. {
+        deny all;
+    }
 ```
 
-2. خد نسخة احتياطية (غيّر الاسم لو مختلف):
+2. سيب بلوك `map $arg_v $fs_image_cache { ... }` اللي في أول الملف زي ما هو. الـ rewrite بيعتمد عليه، ومن غيره الحفظ هيفشل.
+3. اختياري، بس مستحسن: في سطر `ssl_protocols` امسح `TLSv1.1`، وفي سطر `ssl_ciphers` امسح `:EECDH+3DES:RSA+3DES`.
+4. **Save**. aaPanel بيعمل `nginx -t` قبل الحفظ، فلو فيه غلط هيظهرلك error ومش هيطبّق.
+
+### 2.3 تاب URL rewrite
+
+1. امسح كل اللي فيه، والصق محتوى `deploy/nginx.conf` من الـ repo كله.
+2. **Save**.
+
+### 2.4 تاب PHP version
+
+غيّره لـ **Static**. الموقع مفيهوش PHP، و`include enable-php-83.conf` بيفتح طريق لـ php-fpm من غير ما يكون فيه لازمة.
+
+### 2.5 Rollback
+
+الصق النسختين اللي حفظتهم في 2.1، كل واحدة في التاب بتاعها، وبعدها **Save**.
+
+## 3. التحقق (بعد Purge في Cloudflare)
 
 ```bash
-sudo cp /etc/nginx/sites-available/futuresolutionsdev.com /root/nginx-futuresolutions.bak.$(date +%F)
+for u in / /en /en.html /en/ /404 /og /services/ /en.txt /llms.txt /robots.txt /sitemap.xml /google71c5d0bb23f845f3.html /7eb8d7c186c65ea4a909925cf485e063.txt /.env /.well-known/acme-challenge/test; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "https://futuresolutionsdev.com$u"; done
 ```
 
-3. اتأكد إن الشهادة موجودة:
-
-```bash
-sudo ls /etc/letsencrypt/live/futuresolutionsdev.com/
-```
-
-   لو مش موجودة، اعملها قبل أي خطوة تانية:
-
-```bash
-sudo certbot certonly --nginx -d futuresolutionsdev.com -d www.futuresolutionsdev.com
-```
-
-4. اتأكد إن مسار الموقع مطابق لسطر `root` في الملف:
-
-```bash
-ls /var/www/futuresolutions/out/en.html
-```
-
-   لو فرع `build` بيتسحب في مسار تاني، عدّل سطر `root /var/www/futuresolutions/out;` في الملف قبل ما ترفعه.
-
-5. ارفع الملف من جهازك (من جوه الـ repo):
-
-```bash
-scp deploy/nginx.conf USER@SERVER:/tmp/futuresolutionsdev.com
-```
-
-6. طبّقه، ولو `nginx -t` فشل مفيش حاجة هتتغير:
-
-```bash
-sudo cp /tmp/futuresolutionsdev.com /etc/nginx/sites-available/futuresolutionsdev.com && sudo nginx -t && sudo systemctl reload nginx
-```
-
-7. **Rollback** لو حصلت أي مشكلة:
-
-```bash
-sudo cp /root/nginx-futuresolutions.bak.$(date +%F) /etc/nginx/sites-available/futuresolutionsdev.com && sudo systemctl reload nginx
-```
-
-## 3. التحقق بعد nginx (بعد Purge في Cloudflare)
-
-```bash
-for u in / /en.html /404 /en.txt /llms.txt /robots.txt /sitemap.xml /google71c5d0bb23f845f3.html /7eb8d7c186c65ea4a909925cf485e063.txt; do printf "%-40s " "$u"; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "https://futuresolutionsdev.com$u"; done
-```
-
-| الرابط | المتوقع |
-|---|---|
-| `/` | `301 https://futuresolutionsdev.com/en` |
-| `/en.html` | `301 https://futuresolutionsdev.com/en` |
-| `/404` | `404` |
-| `/en.txt` | `200`، ومعاه header `x-robots-tag: noindex` |
-| `llms.txt` و`robots.txt` و`sitemap.xml` وملف Google وملف IndexNow | `200` من غير redirect |
+| الرابط | المتوقع | دلوقتي |
+|---|---|---|
+| `/` | `301 https://futuresolutionsdev.com/en` | 200 |
+| `/en` | `200` | 200 |
+| `/en.html` و`/en/` | `301 https://futuresolutionsdev.com/en` | 200 و301 |
+| `/404` و`/og` | `404` | 200 وredirect loop |
+| `/services/` | `301 https://futuresolutionsdev.com/en/services` (خطوة واحدة) | خطوتين |
+| `/en.txt` | `200` | 200 |
+| `llms.txt` و`robots.txt` و`sitemap.xml` وملف Google وملف IndexNow | `200` | 200 |
+| `/.env` | `403` | 403 |
+| `/.well-known/acme-challenge/test` | `404` (الملف مش موجود، بس مش مقفول) | 403 |
 
 ```bash
 curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.futuresolutionsdev.com/en
@@ -113,10 +100,14 @@ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://www.futuresolut
 المتوقع: `301 https://futuresolutionsdev.com/en`.
 
 ```bash
+curl -sI https://futuresolutionsdev.com/en | grep -i strict-transport
+```
+
+```bash
 curl -sI https://futuresolutionsdev.com/en.txt | grep -i x-robots
 ```
 
-افتح كمان صفحة مشروع فيها معرض صور (`/en/portfolio/...`) واتأكد إن الصور ظاهرة. الـ autoindex للفولدرات `Projects/` و`Products/` موجود في نفس الملف.
+الأمرين دول المفروض كل واحد فيهم يطلع سطر. وافتح صفحة مشروع فيها معرض صور (`/en/portfolio/master-v`) واتأكد إن الصور ظاهرة.
 
 ## 4. Google Search Console
 
