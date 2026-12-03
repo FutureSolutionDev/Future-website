@@ -8,6 +8,7 @@ export const MOBILE_SERVICE: TService = {
     en: "Apps your customers keep coming back to, on iPhone and Android alike.",
     ar: "تطبيقات يعود إليها عملاؤك يوميًا على iPhone وAndroid معًا.",
   },
+  MetaTitle: { en: "Mobile App Development Company in Egypt", ar: "تطوير تطبيقات موبايل في مصر: iOS وAndroid" },
   MetaDescription: {
     en: "iPhone and Android apps from one codebase with Flutter or React Native, with notifications, offline mode and store publishing.",
     ar: "تطبيقات iPhone وAndroid من كود واحد بـ Flutter أو React Native، بإشعارات وعمل دون إنترنت ونشر على المتاجر.",

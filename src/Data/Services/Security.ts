@@ -8,6 +8,7 @@ export const SECURITY_SERVICE: TService = {
     en: "Protect your customers' data and your reputation before incidents happen.",
     ar: "احمِ بيانات عملائك وسمعتك قبل وقوع الحوادث، لا بعدها.",
   },
+  MetaTitle: { en: "Cybersecurity and Penetration Testing", ar: "الأمن السيبراني واختبار اختراق المواقع" },
   MetaDescription: {
     en: "Penetration testing, AI security testing, server hardening, dependency audits and Cloudflare protection, with a clear report of every fix.",
     ar: "اختبارات اختراق واختبار أمان بالذكاء الاصطناعي وتأمين الخوادم وفحص المكتبات وحماية Cloudflare، مع تقرير واضح بكل إصلاح.",

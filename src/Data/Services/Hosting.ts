@@ -8,6 +8,7 @@ export const HOSTING_SERVICE: TService = {
     en: "Your platform online around the clock, with updates shipped in minutes.",
     ar: "منصتك تعمل على مدار الساعة، والتحديثات تُنشر في دقائق.",
   },
+  MetaTitle: { en: "Managed Hosting and DevOps Services", ar: "استضافة وإدارة سيرفرات وDevOps" },
   MetaDescription: {
     en: "Server setup, automated deployments, monitoring and backups on VPS or AWS, Google Cloud and Azure, with costs you can predict.",
     ar: "تجهيز الخوادم والنشر التلقائي والمراقبة والنسخ الاحتياطي على VPS أو AWS وGoogle Cloud وAzure، بتكلفة معروفة مسبقًا.",

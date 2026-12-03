@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { Versioned } from "@/Lib/AssetVersion";
-import { DEFAULT_OG_IMAGE, type Lang } from "@/Lib/Seo";
+import { DefaultOgImage, type Lang } from "@/Lib/Seo";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 const OG_BLOG_DIR = path.join(PUBLIC_DIR, "og", "blog");
@@ -56,7 +56,7 @@ export function GetArticleOgImage(Slug: string, Language: Lang, CoverImage?: str
     if (fs.existsSync(OnDisk)) return Versioned(CoverImage);
   }
 
-  return DEFAULT_OG_IMAGE;
+  return DefaultOgImage(Language);
 }
 
 export function FileLabel(Src: string): string {

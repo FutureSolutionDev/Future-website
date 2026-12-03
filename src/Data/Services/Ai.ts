@@ -8,6 +8,7 @@ export const AI_SERVICE: TService = {
     en: "Automate the busywork and unlock the insights hiding in your data.",
     ar: "أتمتة المهام المتكررة واستخراج الرؤى المخفية في بياناتك.",
   },
+  MetaTitle: { en: "AI Solutions for Business: Assistants and Automation", ar: "حلول ذكاء اصطناعي للشركات: مساعدات وأتمتة" },
   MetaDescription: {
     en: "AI assistants on your own data, document and voice processing and workflow automation with Claude, GPT, Gemini and open models.",
     ar: "مساعدات ذكية تعمل على بياناتك، ومعالجة المستندات والصوت، وأتمتة سير العمل بـ Claude وGPT وGemini والنماذج المفتوحة.",

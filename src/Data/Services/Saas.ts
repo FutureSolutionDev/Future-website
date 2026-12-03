@@ -8,6 +8,7 @@ export const SAAS_SERVICE: TService = {
     en: "Launch a subscription product that scales smoothly from 10 users to 10K.",
     ar: "أطلق منتجك بنظام الاشتراك ليتوسع بسلاسة من 10 مستخدمين إلى 10 آلاف.",
   },
+  MetaTitle: { en: "SaaS and Custom Software Development", ar: "برمجة منصات SaaS وأنظمة مخصصة للشركات" },
   MetaDescription: {
     en: "Multi-tenant SaaS platforms with subscriptions, Stripe, Paymob and Fawry billing, roles, APIs and reports, from MVP to scale.",
     ar: "منصات SaaS متعددة المستأجرين باشتراكات ودفع عبر Stripe وPaymob وFawry، وصلاحيات وتكاملات وتقارير، من أول نسخة حتى التوسع.",
