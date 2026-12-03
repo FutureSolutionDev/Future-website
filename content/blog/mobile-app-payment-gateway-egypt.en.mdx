@@ -1,0 +1,119 @@
+---
+title: "Payment Gateway for a Mobile App in Egypt: Paymob Integration and Online Payments"
+excerpt: "How to add online payments to a mobile app in Egypt: cards, wallets, Fawry, Paymob integration, server confirmation, refunds and store rules."
+seoTitle: "Payment Gateway for a Mobile App in Egypt"
+keywords:
+  - "payment gateway for mobile app Egypt"
+  - "Paymob integration app"
+  - "online payments in mobile apps Egypt"
+  - "mobile wallet payments in an app"
+  - "Fawry payment in an app"
+category: "Business"
+readTime: "9 min read"
+publishedAt: "2026-12-03"
+icon: Server
+author: "Future Solutions Dev"
+cta:
+  title: "Add Online Payments to Your App"
+  description: "Tell us what you sell and we'll send a written scope that includes the payment integration and admin panel at a fixed price. Free consultation, and you own 100% of the code."
+  buttonText: "Book Free Consultation"
+---
+
+To add online payments to an app in Egypt, you need a merchant account with a payment gateway such as Paymob or Fawry, then you connect the app so the payment happens on the gateway's secure page or through its SDK, and your server confirms the result through a direct notification from the gateway. You should never rely on the app alone to confirm that a customer paid.
+
+This article explains the payment methods available, what your business needs to register, how the integration works at a high level, how to handle refunds and failed payments, and the Apple and Google rules that decide when you may use an external gateway.
+
+<Highlights items={["Payment happens on the gateway's secure page or SDK, so card details never pass through your server","Your server confirms payment from the gateway's notification after verifying its signature, not the app alone","Plan for failed payments, refunds and reconciliation from the start","Physical goods and services consumed outside the app use a gateway, while digital content inside the app needs in-app purchase"]} />
+
+## Payment methods available in Egyptian apps
+
+The methods differ by gateway and by what is enabled on your account, so always confirm the current list with the gateway. According to Paymob's official documentation for Egypt, the methods include:
+
+<Features items={[{"name":"Bank cards","description":"Visa, Mastercard and Amex, with Amex enabled through your account manager at Paymob. This is the most requested method in most markets."},{"name":"Mobile wallets","description":"Such as Vodafone Cash, Orange Cash, e& money and WE Pay. The customer enters their wallet number and approves the payment from the wallet app."},{"name":"Reference payment at outlets","description":"The customer gets a reference number and pays cash at an outlet. Paymob supports a kiosk method, and Fawry offers paying by reference number at its outlets."},{"name":"Installments","description":"Through partner banks or installment companies such as valU and Souhoola. This raises basket size on expensive products, but it must be enabled by the gateway."},{"name":"Cash on delivery","description":"Not a payment gateway but a method managed in your app and admin panel: the driver collects cash and the transaction is recorded. It is still important to many customers in Egypt."}]} />
+
+We do not list InstaPay as a ready method in a particular gateway, because we found nothing in the gateways' official documentation confirming it is available to merchants. Ask the gateway directly if it matters to your customers.
+
+## The gateways: Paymob and Fawry
+
+Both are gateways that operate in Egypt, with APIs and SDKs for apps. The choice depends on the payment methods your customers need, the commercial terms, approval speed, and what fits your existing systems. We integrate Paymob in our apps and in Nova CRM, which supports Paymob, bank transfer and cards.
+
+**Fees:** commission rates and setup fees vary by business type, transaction volume and the agreement with the gateway, so we do not print a number here. Ask the gateway for its current offer and compare fees before you decide.
+
+## What your business needs to open a merchant account
+
+Paymob reviews the business and legal paperwork before activation, then signs a contract with the merchant. The document list depends on your legal entity type, so ask the gateway for the current list rather than relying on a generic one. What matters:
+
+1. **Apply early:** approval is outside the development team's control and can take time, so apply in the first week of the project.
+2. **Open the account in your company's name:** so the money reaches your bank account and you control the settings.
+3. **Start in test mode:** the gateway offers a test environment that our team integrates against before the live account is activated.
+
+## How payment integration works at a high level
+
+<Steps items={[{"title":"The app asks your server to start a payment","description":"The app sends the cart or order number to your server. The server calculates the amount itself from the database, not from the app, so nobody can alter the price."},{"title":"Your server creates the payment with the gateway","description":"The server calls the gateway with its secret keys and gets a link or token to complete the payment. Secret keys are never placed inside the app."},{"title":"The customer pays on the gateway's secure page","description":"The gateway page or SDK opens inside the app, and the customer enters card details or approves from a wallet there. Card data therefore never passes through your server."},{"title":"The gateway sends a notification to your server","description":"After the payment succeeds or fails, the gateway sends the final result to a URL on your server. Paymob's documentation says to treat this callback as the source of truth rather than a browser redirect."},{"title":"Your server verifies, then confirms the order","description":"The server verifies the notification's signature with a secret key before trusting it, then updates the order status and tells the app the result."}]} />
+
+### Why we do not trust the app alone
+
+The app runs on the customer's device, and what it sends can be altered. If the app sends "paid" and your server believes it, someone can get an order without paying. So the decision always belongs to the server, after a signed notification from the gateway. This is part of [security for apps and systems](/en/services/security).
+
+## Failed payments, refunds and reconciliation
+
+These parts do not show up in a demo, but they decide the experience after launch:
+
+**Failed payments:** the bank declines, the network drops, or the customer closes the app halfway. The order should stay in a "waiting for payment" state until the notification arrives, and the customer should be able to retry without creating a duplicate order.
+
+**Duplicate or late notifications:** the gateway may resend the same notification, so handling it must be safe to repeat and must not record the payment twice.
+
+**Refunds:** Paymob supports full and partial refunds for cards, wallets and most installment providers, and some providers support full refunds only. We put a refund button in the admin panel tied to the order status.
+
+**Reconciliation:** the admin panel compares, daily or weekly, the paid orders in your system against the gateway's settlement statement, so any difference is found early.
+
+## Apple and Google rules: when can you use an external gateway?
+
+This is where app owners most often go wrong, because it can get the app rejected by the store.
+
+**Digital content inside the app:** Apple's guideline 3.1.1 says that if you want to unlock features or functionality within your app, such as subscriptions, in-game currencies or premium content, you must use in-app purchase. Google Play likewise requires its own billing system for digital features and services bought inside the app.
+
+**Physical goods and services consumed outside the app:** Apple's guideline 3.1.3(e) says that if your app enables people to purchase physical goods or services that will be consumed outside of the app, you must use purchase methods other than in-app purchase, such as Apple Pay or traditional credit card entry. Google Play's Payments policy says its billing system must not be used when payment is primarily for physical goods, and the exclusion covers physical services such as food delivery.
+
+In practice: a store app, a delivery app or a clinic booking app pays through a gateway. A course app or a content subscription unlocked inside the app is most likely under in-app purchase. If your app mixes both, read the official rules before designing.
+
+Sources: [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/) and [Google Play Payments policy](https://support.google.com/googleplay/android-developer/answer/9858738).
+
+## What does payment integration cost?
+
+A payment gateway integration and an admin panel to manage orders and refunds are part of a mid-size app, which costs EGP 150,000 to 400,000 (about USD 3,000 to 8,000). The gateway's own fees are separate and paid to it directly. Delivery apps and marketplaces add commissions and payouts, which raises the scope: they start at EGP 400,000, and the details are in [delivery app development cost in Egypt](/en/blog/delivery-app-cost-egypt). For the full ranges, read [mobile app development cost in Egypt](/en/blog/mobile-app-cost-egypt).
+
+## An example from our work
+
+We built the [Adham Fathallah](/en/portfolio/adham-fathallah) app with Flutter as part of a system with a website, an admin panel and a shared server, published on Google Play. An app connected to a server and an admin panel is the base that online payments are built on.
+
+## How we work at Future Solutions Dev
+
+1. **Free consultation:** we settle what you sell and which payment methods your customers need.
+2. **A written scope:** it covers payments, refunds, the admin panel and failure cases.
+3. **A fixed price in stages:** the gateway integration is a stage tested in a test environment before going live.
+4. **Everything in your name:** the code, the store accounts and the merchant account.
+
+We build with Flutter or React Native, one codebase for Android and iPhone, with a Node.js server and a PostgreSQL database. See our [mobile app development service](/en/services/mobile), or [how to publish your app on Google Play and the App Store](/en/blog/publish-app-google-play-app-store). When you're ready, [book a free consultation](/en/contact).
+
+## Frequently asked questions
+
+### What is the best payment gateway for an app in Egypt?
+
+No gateway is best for everyone. The choice depends on the payment methods your customers use, the fees the gateway offers your business, and approval speed. We compare them with you in the consultation, and we integrate Paymob in most of our projects.
+
+### Do card details pass through my server?
+
+In the usual integration, no. The customer enters card details on the gateway's secure page or SDK, and only the result of the transaction reaches your server.
+
+### Do I need online payments if my customers prefer cash?
+
+You can start with cash on delivery plus one online method and expand later. That is a sound route for a first version of an app.
+
+### Do Apple and Google accept an external payment gateway?
+
+Yes for physical goods and for services consumed outside the app. Digital content and subscriptions unlocked inside the app fall under in-app purchase. Check the official sources above.
+
+### How long does merchant account approval take?
+
+The gateway controls it and we cannot promise a duration. We recommend applying in the first week and integrating against the test environment while you wait.
