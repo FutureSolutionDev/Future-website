@@ -151,4 +151,5 @@ export const AI_SERVICE: TService = {
       },
     },
   ],
+  Guides: ["ai-for-website-and-app"],
 };

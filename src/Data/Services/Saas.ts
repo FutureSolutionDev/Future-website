@@ -156,5 +156,5 @@ export const SAAS_SERVICE: TService = {
       },
     },
   ],
-  Guides: ["real-estate-crm-system", "erp-solutions", "fintech-solutions", "how-to-choose-software-company"],
+  Guides: ["saas-platform-cost-egypt", "real-estate-crm-system", "erp-solutions", "fintech-solutions", "how-to-choose-software-company"],
 };
