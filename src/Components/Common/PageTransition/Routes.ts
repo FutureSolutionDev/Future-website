@@ -3,6 +3,8 @@ const PROJECT_PAGE = /^\/(en|ar)\/portfolio\/[^/]+$/;
 const PORTFOLIO_OR_HOME = /^\/(en|ar)(\/portfolio)?$/;
 const FILE_PATH = /\.[a-z0-9]+$/i;
 
+export const MORPH_COVER_SIZES = "(min-width: 1280px) 1200px, 100vw";
+
 export type TTransitionTarget = { Href: string; Path: string };
 
 export function TrimPath(Path: string): string {

@@ -20,7 +20,7 @@ export function Hero({ Language, Copy, ShotSrc }: THeroProps) {
     <section data-theme="inverse" className="relative overflow-hidden">
       <HeroTraces />
       <div className="container-page relative grid items-center gap-10 pt-11 md:grid-cols-2 md:gap-14 md:pt-20">
-        <div className="animate-rise">
+        <div className="animate-rise" data-entrance>
           <SectionLabel>{Hero.Eyebrow}</SectionLabel>
           <h1 className="mt-5 text-[38px] font-bold md:text-[54px] lg:text-[58px]">
             {Hero.TitleStart} <span className="text-accent">{Hero.TitleAccent}</span> {Hero.TitleEnd}
@@ -37,7 +37,7 @@ export function Hero({ Language, Copy, ShotSrc }: THeroProps) {
           </div>
         </div>
         {ShotSrc && (
-          <figure className="relative overflow-hidden rounded-lg border border-line-strong shadow-shot animate-rise [animation-delay:120ms]">
+          <figure className="relative overflow-hidden rounded-lg border border-line-strong shadow-shot animate-rise [animation-delay:120ms]" data-entrance>
             <Image src={ShotSrc} alt={Hero.ShotCaption} width={1400} height={750} priority sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full" />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-brand-950/90 to-transparent px-4 pt-8 pb-3 text-[13px] text-white">
               <span>{Hero.ShotCaption}</span>
