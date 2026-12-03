@@ -84,6 +84,89 @@ export const PRODUCTS: TProduct[] = [
       { Value: "271", Label: { en: "Automated endpoint tests passing", ar: "اختبارًا آليًا ناجحًا للنظام" } },
     ],
     ImagesFolder: "/Products/nova-crm",
+    MetaTitle: { en: "CRM for Service Companies, White-Label | Nova CRM", ar: "نظام CRM لشركات الخدمات بهوية شركتك | Nova CRM" },
+    MetaDescription: {
+      en: "Arabic and English CRM for service companies in Egypt and Saudi Arabia: sales, contracts, accounts, delivery and a branded client portal. Request a demo.",
+      ar: "نظام CRM بالعربية والإنجليزية لشركات الخدمات في مصر والسعودية: مبيعات وعقود وحسابات وتسليم، وبوابة عملاء بهوية شركتك. اطلب عرضًا تجريبيًا.",
+    },
+    Problem: {
+      en: "Many service companies on recurring contracts run the cycle across scattered tools: sales in a spreadsheet, contracts somewhere else, accounts in the accounting system, and clients asking about invoices on WhatsApp. Nobody sees the whole picture, and renewals slip.",
+      ar: "في كثير من شركات الخدمات التي تعمل بعقود دورية تتوزع الدورة على أدوات متفرقة: المبيعات في ملف، والعقود في مكان آخر، والحسابات في نظام المحاسبة، ويسأل العميل عن فاتورته على واتساب. فلا يرى أحد الصورة كاملة، وتضيع التجديدات.",
+    },
+    Steps: [
+      {
+        Title: { en: "Telesales and sales", ar: "المبيعات الهاتفية والمبيعات" },
+        Text: {
+          en: "A client starts in telesales and moves to sales in one pipeline. Bring your existing clients in from Excel.",
+          ar: "يبدأ العميل من المبيعات الهاتفية ثم ينتقل إلى المبيعات في خط واحد، وتستورد عملاءك الحاليين من ملفات Excel.",
+        },
+      },
+      {
+        Title: { en: "Contracts and accounts", ar: "العقود والحسابات" },
+        Text: {
+          en: "An accepted deal becomes a contract, and accounts track payments through Paymob, bank transfer or card gateways.",
+          ar: "تتحول الصفقة المقبولة إلى عقد، وتتابع الحسابات المدفوعات عبر Paymob أو التحويل البنكي أو بوابات البطاقات.",
+        },
+      },
+      {
+        Title: { en: "Delivery", ar: "التسليم" },
+        Text: {
+          en: "The technical team takes over delivery, with real-time internal chat and file sharing.",
+          ar: "يستلم الفريق التقني التنفيذ، مع محادثة داخلية فورية بمشاركة الملفات.",
+        },
+      },
+      {
+        Title: { en: "Client portal", ar: "بوابة العميل" },
+        Text: {
+          en: "Your client signs in to a portal under your brand to see subscriptions, documents and live financial reports, and to chat with support.",
+          ar: "يدخل عميلك بوابة بهوية شركتك يرى فيها اشتراكاته ومستنداته وتقاريره المالية المباشرة، ويتواصل مع الدعم فورًا.",
+        },
+      },
+    ],
+    Faqs: [
+      {
+        Question: { en: "Is Nova CRM available in Arabic?", ar: "هل Nova CRM متاح بالعربي؟" },
+        Answer: {
+          en: "Yes. The interface is available in Arabic and English.",
+          ar: "نعم. الواجهة متاحة بالعربية والإنجليزية.",
+        },
+      },
+      {
+        Question: { en: "Can I try it first?", ar: "هل يمكن تجربته قبل الاشتراك؟" },
+        Answer: {
+          en: "Yes, there is a demo. Request it from the demo button on this page.",
+          ar: "نعم، يوجد عرض تجريبي، اطلبه من زر «اطلب عرضًا تجريبيًا» في هذه الصفحة.",
+        },
+      },
+      {
+        Question: { en: "Can I move my clients from Excel?", ar: "هل يمكن نقل بيانات العملاء من Excel؟" },
+        Answer: {
+          en: "Yes. You can import your existing clients from Excel files instead of entering them by hand.",
+          ar: "نعم. يمكنك استيراد عملائك الحاليين من ملفات Excel بدل إدخالهم يدويًا.",
+        },
+      },
+      {
+        Question: { en: "Will my clients see my brand?", ar: "هل يظهر النظام بهوية شركتي؟" },
+        Answer: {
+          en: "Yes. Nova is white-label: the client portal carries your brand, and one platform can serve several branches and brands.",
+          ar: "نعم. Nova نظام White-Label: بوابة العملاء بهوية شركتك، ومنصة واحدة يمكن أن تخدم أكثر من فرع وأكثر من هوية.",
+        },
+      },
+      {
+        Question: { en: "Does each department see everyone's numbers?", ar: "هل يرى كل قسم أرقام الأقسام الأخرى؟" },
+        Answer: {
+          en: "No. Reports are isolated by role, so each department sees only its own numbers.",
+          ar: "لا. التقارير معزولة حسب الدور، فيرى كل قسم أرقامه فقط.",
+        },
+      },
+      {
+        Question: { en: "Does it work for companies in Saudi Arabia?", ar: "هل يناسب الشركات في السعودية؟" },
+        Answer: {
+          en: "Nova serves service companies in Egypt and Saudi Arabia today.",
+          ar: "يخدم Nova شركات الخدمات في مصر والسعودية حاليًا.",
+        },
+      },
+    ],
     DemoOnRequest: true,
     Captions: {
       "01-dashboard.webp": { en: "Command dashboard: what needs attention today", ar: "لوحة القيادة: ما يحتاج انتباهك اليوم" },
