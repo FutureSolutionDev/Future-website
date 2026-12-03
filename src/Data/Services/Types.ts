@@ -10,6 +10,10 @@ export type TServiceProof = { Kind: "project" | "product"; Slug: string; Note: T
 
 export type TServiceFaq = { Question: TBilingual; Answer: TBilingual };
 
+export type TServicePriceTier = { Title: TBilingual; Range: TBilingual; Text: TBilingual };
+
+export type TServicePricing = { Tiers: TServicePriceTier[]; Note: TBilingual; Guide: string };
+
 export type TService = {
   Id: string;
   Icon: TServiceIcon;
@@ -24,6 +28,10 @@ export type TService = {
   Deliverables: TBilingual[];
   Proof: TServiceProof;
   Faqs: TServiceFaq[];
+  Pricing?: TServicePricing;
+  Steps?: TSubService[];
+  ShowApp?: boolean;
+  Guides?: string[];
 };
 
 export const SHARED_DELIVERABLES: TBilingual[] = [
