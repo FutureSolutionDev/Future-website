@@ -8,6 +8,10 @@ import { THEME_INIT_SCRIPT } from "@/Components/Public/Layout/ThemeToggle";
 import SeasonalGreetings from "@/Components/Public/Seasonal/SeasonalGreetings";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { ServiceWorker } from "@/Components/Common/ServiceWorker";
+import { PageTransition } from "@/Components/Common/PageTransition/PageTransition";
+import { PRODUCTS, ProductName } from "@/Data/Products";
+import { PROJECTS } from "@/Data/Projects";
+import { SERVICES } from "@/Data/Services/Index";
 import { GetDictionary } from "@/I18n/Index";
 import { ACTIVE_GREETING, SITE_KEYS, SITE_TITLE } from "@/Lib/Site";
 import {
@@ -124,6 +128,24 @@ function NavItems(Language: Lang): TNavItem[] {
   ];
 }
 
+function TransitionLabels(Language: Lang): Record<string, string> {
+  const Nav = GetDictionary(Language).Common.Nav;
+  return {
+    "": Nav.Home,
+    "/services": Nav.Services,
+    "/solutions": Nav.Industries,
+    "/portfolio": Nav.Work,
+    "/products": Nav.Work,
+    "/blog": Nav.Blog,
+    "/faq": Nav.Faq,
+    "/about": Nav.About,
+    "/contact": Nav.Contact,
+    ...Object.fromEntries(SERVICES.map((Service) => [`/services/${Service.Id}`, Service.Title[Language]])),
+    ...Object.fromEntries(PROJECTS.map((Project) => [`/portfolio/${Project.Slug}`, Project.Title])),
+    ...Object.fromEntries(PRODUCTS.map((Product) => [`/products/${Product.Slug}`, ProductName(Product, Language)])),
+  };
+}
+
 export default async function LangLayout({
   children,
   params,
@@ -169,6 +191,7 @@ export default async function LangLayout({
           Items={Items}
           LogoSrc={ACTIVE_GREETING.Logo}
         />
+        <PageTransition Labels={TransitionLabels(lang)} Fallback={SITE_NAME} />
         <ServiceWorker />
         {SITE_KEYS.GaId && <GoogleAnalytics gaId={SITE_KEYS.GaId} />}
       </body>

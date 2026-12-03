@@ -60,6 +60,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <ProjectCard
                 key={Project.Slug}
                 Href={PathFor(Language, `/portfolio/${Project.Slug}`)}
+                MorphName={`project-${Project.Slug}`}
                 ImageSrc={GetProjectImages(Project.ImagesFolder)[0]}
                 ImageAlt={Project.Title}
                 Kicker={Project.Category[Language]}

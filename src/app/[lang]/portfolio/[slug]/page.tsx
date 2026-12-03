@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { JsonLd } from "@/Components/Common/JsonLd";
@@ -70,6 +72,23 @@ export default async function ProjectPage({ params }: TParams) {
         </div>
       </PageHeader>
 
+      {Images[0] && (
+        <div className="container-page pt-12 md:pt-16">
+          <ViewTransition name={`project-${Project.Slug}`} share="morph" default="none">
+            <Image
+              src={Images[0]}
+              alt={`${Project.Title}: ${Project.Category[Language]}`}
+              width={1600}
+              height={1000}
+              priority
+              sizes="(min-width: 1280px) 1200px, 100vw"
+              className="aspect-[16/10] w-full rounded-lg border border-line object-cover object-top shadow-card"
+              data-morph=""
+            />
+          </ViewTransition>
+        </div>
+      )}
+
       <div className="container-page grid gap-16 py-16 md:gap-20 md:py-20">
         <section className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-14">
           <div>
@@ -121,6 +140,7 @@ export default async function ProjectPage({ params }: TParams) {
               <ProjectCard
                 key={Item.Slug}
                 Href={PathFor(Language, `/portfolio/${Item.Slug}`)}
+                MorphName={`project-${Item.Slug}`}
                 ImageSrc={GetProjectImages(Item.ImagesFolder)[0]}
                 ImageAlt={Item.Title}
                 Kicker={Item.Category[Language]}
