@@ -230,6 +230,7 @@ export const MOBILE_SERVICE: TService = {
     "mobile-app-payment-gateway-egypt",
     "delivery-app-cost-egypt",
     "business-app-features-by-industry",
+    "real-estate-app-development",
     "mobile-app-maintenance",
     "mobile-app-security",
   ],

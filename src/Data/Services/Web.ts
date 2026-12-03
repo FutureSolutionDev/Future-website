@@ -207,5 +207,5 @@ export const WEB_SERVICE: TService = {
       },
     },
   ],
-  Guides: ["website-development-cost-egypt", "custom-website-vs-website-builders", "how-to-choose-software-company", "e-commerce-solutions", "real-estate-website-development"],
+  Guides: ["website-development-cost-egypt", "ecommerce-store-cost-egypt", "custom-website-vs-website-builders", "how-to-choose-software-company", "e-commerce-solutions", "real-estate-website-development"],
 };
