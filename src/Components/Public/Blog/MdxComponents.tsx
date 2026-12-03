@@ -91,6 +91,11 @@ export function ArticleMdxComponents(HeadingIds: string[]) {
   let HeadingIndex = 0;
   return {
     h2: ({ children, ...Props }: ComponentPropsWithoutRef<"h2">) => <h2 id={HeadingIds[HeadingIndex++]} {...Props}>{children}</h2>,
+    a: ({ children, ...Props }: ComponentPropsWithoutRef<"a">) => (
+      <a {...Props} {...(/^https?:\/\//.test(Props.href ?? "") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {children}
+      </a>
+    ),
     Highlights,
     Steps,
     Features,
