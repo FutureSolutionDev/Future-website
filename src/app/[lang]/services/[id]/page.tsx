@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
   return BuildMetadata({
     Language,
     Path: `/services/${Service.Id}`,
-    Title: Service.Title[Language],
+    Title: Service.MetaTitle[Language],
     Description: Service.MetaDescription[Language],
     Keywords: [Service.Title[Language], ...Service.SubServices.map((Sub) => Sub.Title[Language]), ...ServiceStack(Service).slice(0, 4)],
     Images: ShareImage ? [{ ...ShareImage, alt: Service.Title[Language] }] : undefined,

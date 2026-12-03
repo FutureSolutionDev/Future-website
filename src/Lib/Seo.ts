@@ -11,7 +11,9 @@ export const DEFAULT_LANG: Lang = "en";
 
 export const SITE_URL = "https://futuresolutionsdev.com";
 export const SITE_NAME = "Future Solutions Dev";
-export const DEFAULT_OG_IMAGE = "/og/default.png";
+export function DefaultOgImage(Language: Lang): string {
+  return Language === "ar" ? "/og/default-ar.png" : "/og/default.png";
+}
 
 export type TPageKey = keyof typeof SEO_EN.Pages;
 
@@ -77,7 +79,7 @@ export function BuildMetadata({
   Keywords = [],
 }: TBuildMetadataOptions): Metadata {
   const Url = PathFor(Language, Path);
-  const OgImages = Images ?? [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }];
+  const OgImages = Images ?? [{ url: DefaultOgImage(Language), width: 1200, height: 630, alt: SITE_NAME }];
   const PlainTitle = typeof Title === "string" ? Title : Title.absolute;
   const Summary = ClampDescription(Description);
   const AllKeywords = Array.from(new Set([...Keywords, ...SeoCopy(Language).SiteKeywords])).slice(0, KEYWORD_LIMIT);

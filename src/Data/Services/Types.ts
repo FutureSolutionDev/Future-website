@@ -15,6 +15,7 @@ export type TService = {
   Icon: TServiceIcon;
   Title: TBilingual;
   Description: TBilingual;
+  MetaTitle: TBilingual;
   MetaDescription: TBilingual;
   Intro: TBilingual;
   Features: TBilingual[];

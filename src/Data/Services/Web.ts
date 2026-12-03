@@ -8,6 +8,7 @@ export const WEB_SERVICE: TService = {
     en: "Websites that load fast, rank on Google and turn visitors into paying customers.",
     ar: "مواقع سريعة تتصدر نتائج البحث وتحوّل الزوار إلى عملاء.",
   },
+  MetaTitle: { en: "Web Development Company in Egypt", ar: "تصميم وبرمجة مواقع في مصر" },
   MetaDescription: {
     en: "Fast bilingual websites, custom stores and web apps built with Next.js and React, made to rank on Google and convert visitors.",
     ar: "مواقع ومتاجر وتطبيقات ويب ثنائية اللغة بـ Next.js وReact، سريعة ومهيأة لتصدر Google وتحويل الزوار إلى عملاء.",
