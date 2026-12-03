@@ -42,8 +42,8 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "ShoppingCart",
     Title: { en: "E-Commerce", ar: "التجارة الإلكترونية" },
     Content: {
-      en: "A store that sells while you sleep: it takes payments, manages stock and wins back abandoned carts.",
-      ar: "متجر يبيع وأنت نائم: يستقبل المدفوعات، ويدير المخزون، ويعيد العميل الذي ترك السلة.",
+      en: "We build an online store that sells while you sleep: it takes payments, manages stock and wins back abandoned carts.",
+      ar: "نبني لك متجرًا إلكترونيًا يبيع وأنت نائم: يستقبل المدفوعات، ويدير المخزون، ويعيد العميل الذي ترك السلة.",
     },
     Points: [
       { en: "Secure checkout with cards and wallets", ar: "دفع آمن بالبطاقات والمحافظ" },
@@ -57,12 +57,12 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "Wallet",
     Title: { en: "FinTech", ar: "التقنية المالية" },
     Content: {
-      en: "Financial systems where every transaction is recorded, encrypted and auditable.",
-      ar: "أنظمة مالية تُسجَّل فيها كل عملية وتُشفَّر وتكون قابلة للتدقيق.",
+      en: "We build financial software where every transaction is recorded, encrypted and auditable.",
+      ar: "نبرمج أنظمة مالية تُسجَّل فيها كل عملية وتُشفَّر وتكون قابلة للتدقيق.",
     },
     Points: [
       { en: "Encrypted transactions and two-factor login", ar: "عمليات مشفرة وتحقق ثنائي" },
-      { en: "Installments, wallets and payment gateways", ar: "أقساط ومحافظ وبوابات دفع" },
+      { en: "Installment, wallet and payment gateway integration", ar: "ربط أنظمة الأقساط والمحافظ وبوابات الدفع" },
       { en: "Complete audit logs for every action", ar: "سجلات تدقيق كاملة لكل حركة" },
     ],
     Link: { Kind: "article", Slug: "fintech-solutions" },
@@ -70,15 +70,15 @@ export const INDUSTRIES: TIndustry[] = [
   {
     Slug: "healthcare-solutions",
     Icon: "Stethoscope",
-    Title: { en: "Healthcare", ar: "الرعاية الصحية" },
+    Title: { en: "Clinics and Medical Centers", ar: "العيادات والمراكز الطبية" },
     Content: {
-      en: "Clinics and medical centers that respect patients' time and the privacy of their records.",
-      ar: "عيادات ومراكز طبية تحترم وقت المريض وخصوصية ملفه.",
+      en: "Booking and patient record software for clinics and medical centers, built to respect patients' time and the privacy of their records.",
+      ar: "أنظمة حجز وملفات مرضى للعيادات والمراكز الطبية، تحترم وقت المريض وخصوصية ملفه.",
     },
     Points: [
       { en: "Online booking with reminders", ar: "حجز إلكتروني مع تذكيرات" },
-      { en: "Secure patient records", ar: "ملفات مرضى آمنة" },
-      { en: "Video consultations", ar: "استشارات بالفيديو" },
+      { en: "Secure electronic patient records", ar: "ملفات مرضى إلكترونية آمنة" },
+      { en: "Built-in video consultation feature", ar: "خاصية الاستشارة بالفيديو داخل النظام" },
     ],
     Link: { Kind: "article", Slug: "healthcare-solutions" },
   },
@@ -87,13 +87,13 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "GraduationCap",
     Title: { en: "Education", ar: "التعليم" },
     Content: {
-      en: "Learning platforms for schools, centers and course creators, with content, exams and payments in one place.",
-      ar: "منصات تعليمية للمدارس والمراكز وصناع الكورسات، تجمع المحتوى والاختبارات والمدفوعات في مكان واحد.",
+      en: "We build learning platforms for schools, centers and course creators, with content, exams and payments in one place.",
+      ar: "نبني منصات تعليمية للمدارس والمراكز وصناع الكورسات، تجمع المحتوى والاختبارات والمدفوعات في مكان واحد.",
     },
     Points: [
-      { en: "Courses, live classes and recorded lessons", ar: "كورسات وحصص مباشرة ودروس مسجلة" },
-      { en: "Exams, grades and certificates", ar: "اختبارات ودرجات وشهادات" },
-      { en: "Subscriptions and protected content", ar: "اشتراكات ومحتوى محمي" },
+      { en: "Course, live class and recorded lesson management", ar: "إدارة الكورسات والحصص المباشرة والدروس المسجلة" },
+      { en: "Online exams, grades and certificates", ar: "اختبارات ودرجات وشهادات إلكترونية" },
+      { en: "Paid subscriptions and content protection", ar: "اشتراكات مدفوعة وحماية للمحتوى" },
     ],
   },
   {
@@ -101,50 +101,50 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "UtensilsCrossed",
     Title: { en: "Restaurants and Cafes", ar: "المطاعم والكافيهات" },
     Content: {
-      en: "Your own ordering channel and digital menu, so you keep the margin that delivery apps take.",
-      ar: "قناة طلب خاصة بك ومنيو رقمي، فتحتفظ بالهامش الذي تأخذه تطبيقات التوصيل.",
+      en: "We build your own ordering channel and digital menu, so you keep the margin that delivery apps take.",
+      ar: "نبني لمطعمك قناة طلب خاصة به ومنيو رقميًا، فتحتفظ بالهامش الذي تأخذه تطبيقات التوصيل.",
     },
     Points: [
       { en: "QR menus and direct online ordering", ar: "منيو QR وطلب مباشر أونلاين" },
-      { en: "Kitchen and branch order management", ar: "إدارة الطلبات للمطبخ والفروع" },
-      { en: "Loyalty points and offers", ar: "نقاط ولاء وعروض" },
+      { en: "Order screens for the kitchen and branches", ar: "شاشات طلبات للمطبخ والفروع" },
+      { en: "Built-in loyalty points and offers", ar: "برنامج نقاط ولاء وعروض داخل النظام" },
     ],
   },
   {
     Slug: "logistics",
     Icon: "Truck",
-    Title: { en: "Logistics and Delivery", ar: "اللوجستيات والتوصيل" },
+    Title: { en: "Shipping and Delivery Companies", ar: "شركات الشحن والتوصيل" },
     Content: {
-      en: "Shipments, drivers and warehouses tracked live, with customers informed at every step.",
-      ar: "متابعة الشحنات والمناديب والمخازن لحظة بلحظة، مع إبلاغ العميل في كل خطوة.",
+      en: "Software that tracks shipments, drivers and warehouses live and keeps customers informed at every step.",
+      ar: "نظام يتابع الشحنات والمناديب والمخازن لحظة بلحظة، ويبلغ العميل في كل خطوة.",
     },
     Points: [
       { en: "Live tracking and proof of delivery", ar: "تتبع مباشر وإثبات تسليم" },
       { en: "Driver apps that work offline", ar: "تطبيقات مناديب تعمل دون إنترنت" },
-      { en: "Warehouse and route management", ar: "إدارة المخازن وخطوط السير" },
+      { en: "Warehouse and route management dashboard", ar: "لوحة لإدارة المخازن وخطوط السير" },
     ],
   },
   {
     Slug: "tourism",
     Icon: "Plane",
-    Title: { en: "Tourism and Hotels", ar: "السياحة والفنادق" },
+    Title: { en: "Travel Companies and Hotels", ar: "شركات السياحة والفنادق" },
     Content: {
-      en: "Direct bookings for trips, rooms and experiences, without paying commission on every guest.",
-      ar: "حجوزات مباشرة للرحلات والغرف والتجارب، دون دفع عمولة على كل نزيل.",
+      en: "A direct booking engine for trips, rooms and experiences on your own website, without paying commission on every guest.",
+      ar: "محرك حجز مباشر للرحلات والغرف والتجارب على موقعك، دون دفع عمولة على كل نزيل.",
     },
     Points: [
       { en: "Booking engine with availability and pricing", ar: "محرك حجز بالتوافر والأسعار" },
       { en: "Multi-currency and multi-language", ar: "تعدد العملات واللغات" },
-      { en: "Guest messages and reviews", ar: "رسائل النزلاء والتقييمات" },
+      { en: "Automated guest messages and review collection", ar: "رسائل تلقائية للنزلاء وجمع للتقييمات" },
     ],
   },
   {
     Slug: "hr",
     Icon: "Users",
-    Title: { en: "HR and Recruitment", ar: "الموارد البشرية والتوظيف" },
+    Title: { en: "HR and Recruitment Systems", ar: "أنظمة الموارد البشرية والتوظيف" },
     Content: {
-      en: "Attendance, payroll and hiring handled in one system instead of spreadsheets.",
-      ar: "الحضور والرواتب والتوظيف في نظام واحد بدل الجداول.",
+      en: "One system for attendance, payroll and hiring instead of spreadsheets.",
+      ar: "نظام واحد لإدارة الحضور والرواتب والتوظيف بدل الجداول.",
     },
     Points: [
       { en: "Attendance, leave and payroll", ar: "الحضور والإجازات والرواتب" },
@@ -157,41 +157,41 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "Megaphone",
     Title: { en: "Marketing and Service Agencies", ar: "وكالات التسويق والخدمات" },
     Content: {
-      en: "Clients, projects and approvals in one place, so agreements never get lost in WhatsApp.",
-      ar: "العملاء والمشاريع والموافقات في مكان واحد، فلا تضيع الاتفاقات في واتساب.",
+      en: "One system for clients, projects and approvals, so agreements never get lost in WhatsApp.",
+      ar: "نظام يجمع العملاء والمشاريع والموافقات في مكان واحد، فلا تضيع الاتفاقات في واتساب.",
     },
     Points: [
       { en: "Client CRM and project tracking", ar: "CRM للعملاء ومتابعة المشاريع" },
-      { en: "Client approvals and content calendars", ar: "موافقات العملاء وتقويم المحتوى" },
-      { en: "Time tracking and invoicing", ar: "تتبع الوقت والفواتير" },
+      { en: "Client approval portal and content calendar", ar: "بوابة لموافقات العملاء وتقويم للمحتوى" },
+      { en: "Time tracking and invoice generation", ar: "تسجيل ساعات العمل وإصدار الفواتير" },
     ],
   },
   {
     Slug: "wellness",
     Icon: "Dumbbell",
-    Title: { en: "Beauty, Wellness and Fitness", ar: "التجميل والعناية واللياقة" },
+    Title: { en: "Salons, Beauty Clinics and Gyms", ar: "الصالونات ومراكز التجميل والجيمات" },
     Content: {
-      en: "Bookings, memberships and loyalty for salons, beauty clinics and gyms.",
-      ar: "حجوزات واشتراكات وولاء العملاء للصالونات وعيادات التجميل والجيمات.",
+      en: "Booking, membership and loyalty software for salons, beauty clinics and gyms.",
+      ar: "نظام حجوزات واشتراكات وولاء عملاء للصالونات وعيادات التجميل والجيمات.",
     },
     Points: [
       { en: "Online booking by staff and service", ar: "حجز أونلاين حسب الموظف والخدمة" },
-      { en: "Memberships and packages", ar: "اشتراكات وباقات" },
-      { en: "Reminders that cut no-shows", ar: "تذكيرات تقلل الغياب عن المواعيد" },
+      { en: "Membership and package management", ar: "إدارة الاشتراكات والباقات" },
+      { en: "Automatic appointment reminders", ar: "تذكيرات تلقائية بالمواعيد" },
     ],
   },
   {
     Slug: "manufacturing",
     Icon: "Factory",
-    Title: { en: "Construction and Manufacturing", ar: "المقاولات والمصانع" },
+    Title: { en: "Construction Companies and Factories", ar: "شركات المقاولات والمصانع" },
     Content: {
-      en: "Projects, inventory and production followed from the site or the factory floor.",
-      ar: "متابعة المشاريع والمخزون والإنتاج من الموقع أو من أرض المصنع.",
+      en: "Software for contractors and factories that follows projects, inventory and production from the site or the factory floor.",
+      ar: "نظام لشركات المقاولات والمصانع يتابع المشاريع والمخزون والإنتاج من الموقع أو من أرض المصنع.",
     },
     Points: [
-      { en: "Project progress and site reports", ar: "تقدم المشاريع وتقارير المواقع" },
-      { en: "Materials, inventory and procurement", ar: "الخامات والمخزون والمشتريات" },
-      { en: "Production planning and quality checks", ar: "تخطيط الإنتاج وفحص الجودة" },
+      { en: "Project progress logging and site reports", ar: "تسجيل تقدم المشاريع وتقارير المواقع" },
+      { en: "Materials, inventory and procurement tracking", ar: "متابعة الخامات والمخزون والمشتريات" },
+      { en: "Production planning and quality check screens", ar: "شاشات لتخطيط الإنتاج وتسجيل فحص الجودة" },
     ],
   },
   {
@@ -199,8 +199,8 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "Rocket",
     Title: { en: "Startups", ar: "الشركات الناشئة" },
     Content: {
-      en: "From idea to a first version customers can pay for, usually within 4 to 8 weeks.",
-      ar: "من الفكرة إلى أول نسخة يدفع العملاء مقابلها، غالبًا خلال 4 إلى 8 أسابيع.",
+      en: "We build your product from idea to a first version customers can pay for, usually within 4 to 8 weeks.",
+      ar: "نبرمج منتجك من الفكرة إلى أول نسخة يدفع العملاء مقابلها، غالبًا خلال 4 إلى 8 أسابيع.",
     },
     Points: [
       { en: "MVP focused on one core workflow", ar: "نسخة أولى تركز على سير عمل أساسي واحد" },
@@ -214,27 +214,27 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "Landmark",
     Title: { en: "Government and Nonprofits", ar: "الجهات الحكومية وغير الربحية" },
     Content: {
-      en: "Service portals and donation platforms that are accessible, secure and easy to use.",
-      ar: "بوابات خدمات ومنصات تبرعات سهلة الاستخدام وآمنة ومتاحة للجميع.",
+      en: "We build service portals and donation platforms that are accessible, secure and easy to use.",
+      ar: "نبني بوابات خدمات ومنصات تبرعات سهلة الاستخدام وآمنة ومتاحة للجميع.",
     },
     Points: [
       { en: "Online requests and status tracking", ar: "طلبات إلكترونية ومتابعة حالتها" },
-      { en: "Donations and campaign pages", ar: "التبرعات وصفحات الحملات" },
+      { en: "Online donation collection and campaign pages", ar: "تحصيل التبرعات أونلاين وصفحات للحملات" },
       { en: "Accessibility and data protection", ar: "إتاحة للجميع وحماية للبيانات" },
     ],
   },
   {
     Slug: "legal",
     Icon: "Scale",
-    Title: { en: "Law Firms", ar: "القانون والمحاماة" },
+    Title: { en: "Law Firms", ar: "مكاتب المحاماة" },
     Content: {
-      en: "Cases, deadlines and contracts organized, with documents kept private and searchable.",
-      ar: "تنظيم القضايا والمواعيد والعقود، مع مستندات محمية وسهلة البحث.",
+      en: "Practice management software that organizes a law firm's cases, deadlines and contracts, with documents kept private and searchable.",
+      ar: "نظام إدارة لمكتب المحاماة ينظم القضايا والمواعيد والعقود، مع مستندات محمية وسهلة البحث.",
     },
     Points: [
-      { en: "Case and hearing management", ar: "إدارة القضايا والجلسات" },
-      { en: "Contract drafting and templates", ar: "صياغة العقود والنماذج" },
-      { en: "Client portal and billing", ar: "بوابة للموكلين والفواتير" },
+      { en: "Case and hearing tracking", ar: "متابعة القضايا والجلسات داخل النظام" },
+      { en: "Contract and form template library", ar: "مكتبة قوالب للعقود والنماذج" },
+      { en: "Client portal and invoice generation", ar: "بوابة للموكلين وإصدار للفواتير" },
     ],
   },
   {
@@ -242,8 +242,8 @@ export const INDUSTRIES: TIndustry[] = [
     Icon: "Brain",
     Title: { en: "AI for Any Business", ar: "الذكاء الاصطناعي لأي نشاط" },
     Content: {
-      en: "Whatever your sector, AI can answer customers, read documents and automate busywork.",
-      ar: "أيًا كان قطاعك، يستطيع الذكاء الاصطناعي الرد على العملاء وقراءة المستندات وأتمتة المهام المتكررة.",
+      en: "Whatever your sector, we build AI assistants that answer customers, read documents and automate busywork.",
+      ar: "أيًا كان قطاعك، نبني لك مساعدات ذكاء اصطناعي ترد على العملاء وتقرأ المستندات وتؤتمت المهام المتكررة.",
     },
     Points: [
       { en: "Assistants on your own data", ar: "مساعدات تعمل على بياناتك" },

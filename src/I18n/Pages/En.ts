@@ -21,9 +21,9 @@ export const PAGES_EN = {
     CtaText: "You don't need to know exactly what you need. Describe the problem and we will propose the solution. The first consultation is free, with no commitment.",
   },
   Industries: {
-    Title: "Solutions tailored to your industry",
-    Lead: "We understand the challenges of each industry and build the solution that fits it.",
-    LearnMore: "Read about this solution",
+    Title: "Software built for your industry",
+    Lead: "We are a software company only. We do not offer these industries' services ourselves. We build the websites, apps and systems their owners run their business on.",
+    LearnMore: "Read about this software",
     FeaturedLabel: "Our strongest sector",
     ProofsLabel: "Built by us",
     CtaTitle: "Your industry is not listed?",

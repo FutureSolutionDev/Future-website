@@ -42,7 +42,7 @@ export function GET() {
       SERVICES.map((Service) => `- [${Service.Title.en}](${SITE_URL}/en/services/${Service.Id}): ${Service.MetaDescription.en}${Pricing(Service)}`),
     ),
     Section(
-      "Industries",
+      "Industries we build software for",
       [FEATURED_INDUSTRY, ...INDUSTRIES].map((Industry) => `- [${Industry.Title.en}](${SITE_URL}/en/solutions#${Industry.Slug}): ${Industry.Content.en}`),
     ),
     Section(
