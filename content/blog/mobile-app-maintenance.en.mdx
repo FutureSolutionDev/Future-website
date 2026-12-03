@@ -1,0 +1,98 @@
+---
+title: "Mobile App Maintenance After Launch: What a Contract Covers and What Happens If You Skip It"
+excerpt: "What a mobile app maintenance contract covers after launch, what happens if you skip it, and how to choose a plan and hand over code safely."
+seoTitle: "Mobile App Maintenance: What the Contract Covers"
+keywords:
+  - "mobile app maintenance"
+  - "app maintenance contract"
+  - "app maintenance after launch"
+  - "update app after launch"
+  - "Android and iOS app updates"
+category: "Business"
+readTime: "8 min read"
+publishedAt: "2026-12-03"
+icon: Server
+author: "Future Solutions Dev"
+cta:
+  title: "Find Out What Your App Needs After Launch"
+  description: "Tell us about your current app or the one you are planning, and the proposal will set the yearly maintenance scope clearly. Free consultation, and you own 100% of the code."
+  buttonText: "Book Free Consultation"
+---
+
+Mobile app maintenance is the ongoing work that keeps an app compatible with operating systems and store rules, secure, and free of crashes after launch. If you skip it, the app works today but can break with a new Android or iOS release, have its updates rejected, or disappear for new users on recent phones.
+
+Launch is not the end of a project; it is the start of running it. Here is what a maintenance contract covers, what is billed separately, what happens to an app left without updates, and how to choose a plan.
+
+<Highlights items={["Maintenance protects your app from yearly changes in operating systems and store rules, not only from bugs","New features are usually outside the maintenance contract and are priced separately with a written scope","An app that is not updated can become unavailable to new users on the latest Android versions","The code and store accounts should be in your name, so you can change provider whenever you want"]} />
+
+## What does an app maintenance contract cover?
+
+<Features items={[{"name":"Operating system compatibility","description":"Apple and Google release new versions of iOS and Android every year. We test the app on them and fix what changed before your users complain."},{"name":"Store rules and target API level","description":"The stores raise publishing requirements regularly. We raise the target level and update the build tools so updates stay acceptable."},{"name":"Security updates for libraries","description":"The app and the server depend on third-party libraries in which vulnerabilities are found. We review and update them on a schedule."},{"name":"Crash monitoring and fixes","description":"We track crashes with Crashlytics, so we know which screen and which device fails, and we fix critical bugs first."},{"name":"Server and database upkeep","description":"System updates, performance tuning, and watching storage and load, so the app does not slow down as users grow."},{"name":"Backups","description":"Regular database backups, with restore tests. A backup that was never tested is not a guarantee."},{"name":"Small improvements","description":"Changing a text, reordering a screen or fixing a detail in the user experience, within limits the contract sets."}]} />
+
+The scope, the number of hours or items, and the response time are all set in the written proposal. We do not use one general figure for every app, because a simple app on a small server is different from an app with online payments and several integrations.
+
+## What is usually outside the maintenance contract?
+
+- **New features:** a new module, new screens or an integration with another system. This is new development, priced with a written scope like any project.
+- **A major redesign:** changing the app's identity or the whole user flow.
+- **Third-party costs:** store account fees, hosting and verification messages, which are paid to those providers. See [mobile app development cost in Egypt](/en/blog/mobile-app-cost-egypt) for these items.
+
+A clear line matters: most disputes with software companies start from the question "is this maintenance or a new feature?" Ask for the answer in writing in the contract.
+
+## What happens if you skip maintenance?
+
+<Stats items={[{"value":"API 36","label":"Required for new apps and updates on Google Play"},{"value":"API 35","label":"Minimum for existing apps to stay available to new users"},{"value":"Xcode 26","label":"Minimum to build apps uploaded to the App Store"}]} />
+
+These are documented consequences of not updating:
+
+- **Google Play:** Google requires a recent target API level. According to the [official developer page](https://developer.android.com/google/play/requirements/target-sdk), from August 31, 2026 new apps and app updates must target Android 16 (API level 36). Existing apps must target Android 15 (API level 35) or higher to remain available to new users on devices running a higher Android version than the app targets. Apps below that are available only on devices running the same or an older Android version.
+- **App Store:** Apple requires apps uploaded to App Store Connect to be built with Xcode 26 or later using the iOS 26 SDK, according to its official [upcoming requirements page](https://developer.apple.com/news/upcoming-requirements/). An app that is not rebuilt cannot upload an update.
+- **Breakage on new OS versions:** a change in permissions, notifications or screen behavior in a new system version can break a whole feature without you knowing.
+- **Outdated libraries:** a known vulnerability in a library nobody updated opens the door to a data leak. Read our [mobile app security guide](/en/blog/mobile-app-security).
+
+These rules change every year. The figures above were correct when this article was written, so check the official pages before any decision.
+
+## How do you choose a maintenance plan?
+
+<Steps items={[{"title":"Decide what must never stop","description":"Payment, booking or sign-in. These are the parts the contract should cover first, with a clear response time."},{"title":"Ask exactly what the contract includes","description":"New iOS and Android versions, library updates, crash monitoring, the server and backups. A missing item means a surprise invoice."},{"title":"Get a written response time","description":"How many hours before the team replies to a critical failure, and how long before the fix? A verbal promise is not enough."},{"title":"Understand how changes are billed","description":"Where does a small request become a new feature, and how is it priced?"},{"title":"Review the reports","description":"Ask for a regular report of crashes and the updates made, so you can see what you pay for."}]} />
+
+In our proposal we set the yearly maintenance contract and its scope, and we do not name a figure before we know your app. To compare with build prices, see [mobile app development cost in Egypt](/en/blog/mobile-app-cost-egypt).
+
+## What if you want to change maintenance provider?
+
+Changing company should not be a fight. Require these from day one:
+
+1. **The code in a repository in your name:** on a GitHub or GitLab account you own, not the company's account.
+2. **Store accounts in your name:** Apple Developer and Google Play Console, with you as owner and the team given permissions.
+3. **The server, database and service accounts:** in your name, with login details you hold.
+4. **Written documentation:** how to run the project, the configuration and variables, the database schema and the deployment steps.
+
+This is how we work: the code and store accounts are in your name, so you can move the app to any team without our permission.
+
+## An example from our work
+
+We built the [Adham Fathallah](/en/portfolio/adham-fathallah) app with Flutter for a real estate platform, published on Google Play. It is part of a larger system with a website, an admin panel and a shared server, and a system like that needs regular attention on the app and the server together.
+
+See our [mobile app development service](/en/services/mobile). If your app is already live and you need someone to maintain it, [contact us](/en/contact). To understand the publishing steps themselves, read [how to publish your app on Google Play and the App Store](/en/blog/publish-app-google-play-app-store).
+
+## Frequently asked questions
+
+### Do I need a maintenance contract if the app works well?
+
+In most cases, yes. The app works today because operating systems and stores have not changed yet. Every new release and every raised publishing requirement creates a need for updates, and ignoring it means broken features or rejected updates.
+
+### How much does an app maintenance contract cost?
+
+It depends on the size of the app, the complexity of the server and integrations, and the response time you need. So we set the yearly contract and its scope in the written proposal after understanding your app, and we do not give a general figure.
+
+### What is the difference between maintenance and a new feature?
+
+Maintenance keeps what exists working, compatible and secure. A new feature adds something the app did not have, and is priced with a separate written scope.
+
+### What happens to my app on Google Play if I do not update it?
+
+Under Google's current rules, an existing app that does not meet the required target API level becomes unavailable to new users on devices running a newer Android version than the app targets. Google's rules change, so check the official page.
+
+### Can I move maintenance to another company?
+
+Yes, if the code, store accounts and server are in your name and come with written documentation. That is why we hand over all of it from the start, and you stay free to choose.
