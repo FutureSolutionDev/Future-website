@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MessageCircle, Handshake } from "lucide-react";
+import Link from "next/link";
+import { MessageCircle, Handshake, BookOpen } from "lucide-react";
 import { ButtonLink } from "@/Components/Common/Button";
 import { CtaPanel } from "@/Components/Common/CtaPanel";
+import { FaqList } from "@/Components/Common/FaqList";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { LinkButtons } from "@/Components/Common/LinkButtons";
 import { PageHeader } from "@/Components/Common/PageHeader";
@@ -11,7 +13,8 @@ import { WaitlistForm } from "@/Components/Public/Work/WaitlistForm";
 import { FeatureList, Screens } from "@/Components/Public/Work/DetailLayout";
 import { GetProductBySlug, IsAvailable, PRODUCTS, ProductName, StatusLabel } from "@/Data/Products";
 import { GetProjectImages, GetWorkOgImage } from "@/Lib/Images";
-import { ProductSchema } from "@/Lib/Schema";
+import { ProductSchema, QuestionsSchema } from "@/Lib/Schema";
+import { GetArticle } from "@/Lib/Blog";
 import { BuildMetadata, LANGS, PathFor, ToLang } from "@/Lib/Seo";
 import { WhatsAppLink } from "@/Lib/Site";
 import { GetDictionary } from "@/I18n/Index";
@@ -31,8 +34,8 @@ export async function generateMetadata({ params }: TParams): Promise<Metadata> {
   return BuildMetadata({
     Language,
     Path: `/products/${slug}`,
-    Title: `${ProductName(Product, Language)}: ${Product.Category[Language]}`,
-    Description: `${Product.Tagline[Language]} ${Product.Description[Language]}`,
+    Title: Product.MetaTitle?.[Language] ?? `${ProductName(Product, Language)}: ${Product.Category[Language]}`,
+    Description: Product.MetaDescription?.[Language] ?? `${Product.Tagline[Language]} ${Product.Description[Language]}`,
     Keywords: [Product.Name, ...(Product.NameAr ? [Product.NameAr] : []), Product.Category[Language], Product.Category.en],
     Images: ShareImage ? [{ ...ShareImage, alt: ProductName(Product, Language) }] : undefined,
   });
@@ -49,10 +52,12 @@ export default async function ProductPage({ params }: TParams) {
   const IsLive = IsAvailable(Product);
   const Name = ProductName(Product, Language);
   const Status = Product.Stage?.[Language] ?? StatusLabel(Product, Pages.Work);
+  const Faqs = (Product.Faqs ?? []).map((Faq) => ({ Question: Faq.Question[Language], Answer: Faq.Answer[Language] }));
+  const Guide = Product.Guide ? GetArticle(Product.Guide, Language) : null;
 
   return (
     <>
-      <JsonLd Data={ProductSchema(Product, Language, Images)} />
+      <JsonLd Data={Faqs.length > 0 ? [ProductSchema(Product, Language, Images), QuestionsSchema(Faqs)] : ProductSchema(Product, Language, Images)} />
       <PageHeader
         Language={Language}
         Common={Common}
@@ -83,6 +88,7 @@ export default async function ProductPage({ params }: TParams) {
         <section className="grid gap-10 md:grid-cols-[1.2fr_1fr] md:gap-14">
           <div>
             <h2 className="text-2xl font-bold md:text-[28px]">{Pages.Project.Overview}</h2>
+            {Product.Problem && <p className="mt-4 text-lg">{Product.Problem[Language]}</p>}
             <p className="mt-4 text-lg text-ink-muted">{Product.Description[Language]}</p>
             <p className="mt-6 rounded-md border-s-2 border-accent bg-accent-soft p-5">
               <b className="block text-sm text-accent-ink">{Pages.Product.WhoFor}</b>
@@ -125,7 +131,33 @@ export default async function ProductPage({ params }: TParams) {
         {Images.length > 0 && (
           <Screens Title={Name} ImagesFolder={Product.ImagesFolder} Images={Images} Captions={Product.Captions} Language={Language} Copy={Copy} />
         )}
+        {Product.Steps && (
+          <section>
+            <h2 className="text-2xl font-bold md:text-[28px]">{Pages.Product.HowItWorks}</h2>
+            <ol className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+              {Product.Steps.map((Step, Index) => (
+                <li key={Step.Title.en} className="rounded-lg border border-line bg-surface p-5">
+                  <span className="font-latin text-sm font-semibold text-accent-ink">{String(Index + 1).padStart(2, "0")}</span>
+                  <h3 className="mt-2 text-lg font-bold">{Step.Title[Language]}</h3>
+                  <p className="mt-2 text-ink-muted">{Step.Text[Language]}</p>
+                </li>
+              ))}
+            </ol>
+            {Guide && (
+              <Link href={PathFor(Language, `/blog/${Guide.Meta.slug}`)} className="mt-6 inline-flex items-center gap-2 font-semibold text-accent-ink underline underline-offset-4">
+                <BookOpen size={18} aria-hidden="true" />
+                {Pages.Product.Guide}: {Guide.Meta.title}
+              </Link>
+            )}
+          </section>
+        )}
         <FeatureList Title={Pages.Product.Delivers} Features={Product.Features} Language={Language} />
+        {Faqs.length > 0 && (
+          <section className="max-w-4xl">
+            <h2 className="text-2xl font-bold md:text-[28px]">{Pages.Product.FaqTitle}</h2>
+            <FaqList Items={Faqs} />
+          </section>
+        )}
       </div>
 
       <CtaPanel

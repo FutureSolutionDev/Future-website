@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { Icon, OutArrow } from "@/Components/Common/Icon";
+import { FaqList } from "@/Components/Common/FaqList";
 import { JsonLd } from "@/Components/Common/JsonLd";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { SectionLabel } from "@/Components/Common/SectionLabel";
@@ -141,19 +142,7 @@ export default async function ServicePage({ params }: TParams) {
       <section className="bg-subtle py-20 md:py-[104px]">
         <div className="container-page max-w-4xl">
           <SectionLabel Index="05">{Copy.FaqTitle}</SectionLabel>
-          <div className="mt-8 grid gap-3">
-            {Faqs.map((Faq, Index) => (
-              <details key={Faq.Question} open={Index === 0} className="group rounded-lg border border-line bg-surface p-5 open:shadow-card">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
-                  {Faq.Question}
-                  <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-full border border-line text-accent transition-transform group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="mt-3 text-ink-muted">{Faq.Answer}</p>
-              </details>
-            ))}
-          </div>
+          <FaqList Items={Faqs} />
         </div>
       </section>
 

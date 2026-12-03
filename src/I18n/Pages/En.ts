@@ -67,6 +67,9 @@ export const PAGES_EN = {
     CtaLive: "Want a platform of this caliber for your business?",
     CtaSoon: "Want to know more about",
     CtaText: "Talk to us. A free consultation with no commitment.",
+    HowItWorks: "How it works",
+    FaqTitle: "Frequently asked questions",
+    Guide: "Read the guide",
   },
   Waitlist: {
     Title: "Be the first to know when it launches",
