@@ -18,7 +18,7 @@ const FrontmatterSchema = z.object({
   publishedAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "publishedAt must be YYYY-MM-DD"),
   icon: z.enum(ARTICLE_ICONS).default("Layers"),
   coverImage: z.string().optional(),
-  author: z.string().default("Future Solutions Team"),
+  author: z.string().default("Future Solutions Dev"),
   relatedSolutions: z.array(z.string()).default([]),
   cta: z
     .object({
