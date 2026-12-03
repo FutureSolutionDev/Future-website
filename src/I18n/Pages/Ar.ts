@@ -69,6 +69,9 @@ export const PAGES_AR: TPagesCopy = {
     CtaLive: "تريد منصة بهذا المستوى لمشروعك؟",
     CtaSoon: "تريد أن تعرف المزيد عن",
     CtaText: "تحدث معنا في استشارة مجانية دون أي التزام.",
+    HowItWorks: "كيف يعمل",
+    FaqTitle: "أسئلة شائعة",
+    Guide: "اقرأ الدليل",
   },
   Waitlist: {
     Title: "كن أول من يعرف عند الإطلاق",

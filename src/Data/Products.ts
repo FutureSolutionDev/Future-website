@@ -22,6 +22,12 @@ export type TProduct = {
   DemoOnRequest?: boolean;
   Captions?: TScreenCaptions;
   License?: { Name: string; Url: string };
+  MetaTitle?: TBilingual;
+  MetaDescription?: TBilingual;
+  Problem?: TBilingual;
+  Steps?: { Title: TBilingual; Text: TBilingual }[];
+  Faqs?: { Question: TBilingual; Answer: TBilingual }[];
+  Guide?: string;
 };
 
 export const PRODUCTS: TProduct[] = [
@@ -261,7 +267,7 @@ export const PRODUCTS: TProduct[] = [
       },
     ],
     ImagesFolder: "/Products/est8core",
-    Links: [{ key: "website", url: "https://demo.est8core.com", label: { en: "Start free", ar: "ابدأ مجانًا" } }],
+    Links: [{ key: "website", url: "https://demo.est8core.com", label: { en: "Free 7-day trial", ar: "جرّبه مجانًا 7 أيام" } }],
     DemoOnRequest: false,
     InvestorCta: false,
     Captions: {
@@ -275,6 +281,90 @@ export const PRODUCTS: TProduct[] = [
       "08-my-workspace.webp": { en: "Each agent's workspace", ar: "مساحة عمل كل وكيل" },
       "09-white-label-login.webp": { en: "Login under the brokerage's own brand", ar: "تسجيل الدخول بهوية شركة الوساطة" },
     },
+    MetaTitle: { en: "Real Estate CRM for Brokerages | Est8Core", ar: "برنامج CRM عقاري لشركات الوساطة | Est8Core" },
+    MetaDescription: {
+      en: "Real estate CRM in Arabic and English for brokerages: lead assignment, commission splits, installment schedules and manager approvals. Free 7-day trial.",
+      ar: "برنامج CRM عقاري بالعربية والإنجليزية لشركات الوساطة: توزيع العملاء المحتملين وتقسيم العمولات وجداول الأقساط وموافقات المدير. جرّبه مجانًا 7 أيام.",
+    },
+    Problem: {
+      en: "In most brokerages a lead arrives on WhatsApp, gets copied into an Excel sheet and the commission is worked out by hand at the end of the month. Leads go cold without follow-up, and the agent's numbers never match management's.",
+      ar: "في أغلب شركات الوساطة يصل العميل المحتمل على واتساب، ثم يُنسخ إلى ملف Excel، وتُحسب العمولة يدويًا في آخر الشهر. فيضيع عملاء بلا متابعة، ولا تتطابق أرقام الوكيل مع أرقام الإدارة.",
+    },
+    Steps: [
+      {
+        Title: { en: "Capture and assign", ar: "تسجيل العميل وتوزيعه" },
+        Text: {
+          en: "Every lead is recorded and assigned to an agent automatically. Bring your existing data in from Excel instead of typing it again.",
+          ar: "يُسجَّل كل عميل محتمل ويُوزَّع على وكيل تلقائيًا، وتستورد بياناتك الحالية من ملفات Excel بدل إدخالها من جديد.",
+        },
+      },
+      {
+        Title: { en: "Follow up", ar: "المتابعة" },
+        Text: {
+          en: "A board for every stage, a workspace for each agent and an instant notification the moment a lead or deal moves.",
+          ar: "لوحة لكل مرحلة، ومساحة عمل لكل وكيل، وإشعار فوري بمجرد تحرك عميل محتمل أو صفقة.",
+        },
+      },
+      {
+        Title: { en: "Close the deal", ar: "إقفال الصفقة" },
+        Text: {
+          en: "The commission is split between the agency, the agent and any co-broker automatically on close, with an installment schedule and payment tracking.",
+          ar: "تُقسَّم العمولة بين الشركة والوكيل والوسيط المشارك تلقائيًا عند الإقفال، مع جدول أقساط وتتبع للسداد.",
+        },
+      },
+      {
+        Title: { en: "Approve and report", ar: "الموافقة والتقارير" },
+        Text: {
+          en: "Deals above your threshold wait for a manager's approval, and reports show the conversion funnel and win rate.",
+          ar: "الصفقات التي تتجاوز الحد الذي تحدده تنتظر موافقة المدير، والتقارير توضح مسار تحويل العملاء ومعدل الفوز.",
+        },
+      },
+    ],
+    Faqs: [
+      {
+        Question: { en: "Is Est8Core available in Arabic?", ar: "هل Est8Core برنامج CRM عقاري بالعربي؟" },
+        Answer: {
+          en: "Yes. The interface is available in Arabic and English, so management and agents can each work in the language they prefer.",
+          ar: "نعم. الواجهة متاحة بالعربية والإنجليزية، فيعمل كل من الإدارة والوكلاء باللغة التي يفضلها.",
+        },
+      },
+      {
+        Question: { en: "Is there a free trial?", ar: "هل توجد تجربة مجانية؟" },
+        Answer: {
+          en: "Yes, a free 7-day trial. Start it from the trial button on this page.",
+          ar: "نعم، تجربة مجانية لمدة 7 أيام، تبدأها من زر التجربة في هذه الصفحة.",
+        },
+      },
+      {
+        Question: { en: "Can I move my clients from Excel?", ar: "هل يمكن نقل بيانات العملاء من Excel؟" },
+        Answer: {
+          en: "Yes. You can import your existing data from Excel files instead of entering it by hand.",
+          ar: "نعم. يمكنك استيراد بياناتك الحالية من ملفات Excel بدل إدخالها يدويًا.",
+        },
+      },
+      {
+        Question: { en: "How are broker commissions calculated?", ar: "كيف تُحسب عمولات الوسطاء؟" },
+        Answer: {
+          en: "When a deal closes, the commission is split automatically between the agency, the agent and any co-broker, and deals above your threshold go to a manager for approval first.",
+          ar: "عند إقفال الصفقة تُقسَّم العمولة تلقائيًا بين الشركة والوكيل والوسيط المشارك، والصفقات التي تتجاوز الحد الذي تحدده تمر أولًا على موافقة المدير.",
+        },
+      },
+      {
+        Question: { en: "Does it work for a brokerage with several branches?", ar: "هل يناسب شركة وساطة لها أكثر من فرع؟" },
+        Answer: {
+          en: "Yes. Branches, teams and role permissions are built in, and each branch has its own property inventory and public listing pages.",
+          ar: "نعم. الفروع والفرق وصلاحيات كل دور موجودة في النظام، ولكل فرع مخزون عقارات وصفحات نشر عامة خاصة به.",
+        },
+      },
+      {
+        Question: { en: "Who uses Est8Core today?", ar: "من يستخدم Est8Core الآن؟" },
+        Answer: {
+          en: "Seven real estate brokerages run their sales on Est8Core today.",
+          ar: "تعمل 7 شركات وساطة عقارية على Est8Core حاليًا.",
+        },
+      },
+    ],
+    Guide: "real-estate-crm-system",
   },
   {
     Slug: "smartestprop",
