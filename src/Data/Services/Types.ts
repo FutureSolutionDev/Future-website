@@ -10,9 +10,9 @@ export type TServiceProof = { Kind: "project" | "product"; Slug: string; Note: T
 
 export type TServiceFaq = { Question: TBilingual; Answer: TBilingual };
 
-export type TServicePriceTier = { Title: TBilingual; Range: TBilingual; Text: TBilingual };
+export type TServicePriceTier = { Title: TBilingual; Range: TBilingual; Min: number; Max?: number; Duration: TBilingual; Text: TBilingual };
 
-export type TServicePricing = { Tiers: TServicePriceTier[]; Note: TBilingual; Guide: string };
+export type TServicePricing = { Caption: TBilingual; Tiers: TServicePriceTier[]; Note: TBilingual; Guide: string };
 
 export type TService = {
   Id: string;

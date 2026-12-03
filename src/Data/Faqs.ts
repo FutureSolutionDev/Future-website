@@ -32,7 +32,7 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
     Faqs: [
       {
         Id: "cost",
-        Question: { en: "How much does a project cost?", ar: "كم تبلغ تكلفة المشروع؟" },
+        Question: { en: "How much does a website or a mobile app cost in Egypt?", ar: "كم تكلفة موقع إلكتروني أو تطبيق موبايل في مصر؟" },
         Answer: {
           en: [
             "It depends on the scope. As a guide for Egypt in 2026: a company website costs EGP 15,000 to 60,000, an online store EGP 40,000 to 200,000, a custom platform EGP 120,000 to 600,000 or more, and a mobile app from EGP 50,000 for a simple app to EGP 400,000 or more for a complex one. After one ",
@@ -60,7 +60,7 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
       },
       {
         Id: "timeline",
-        Question: { en: "How long does it take?", ar: "كم يستغرق التنفيذ؟" },
+        Question: { en: "How long does it take to build a website or an app?", ar: "كم يستغرق تنفيذ موقع أو تطبيق؟" },
         Answer: {
           en: [
             "A typical first version ships in 4 to 8 weeks depending on scope, with a working link you can see every week from week one, as described in ",
@@ -132,7 +132,7 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
     Faqs: [
       {
         Id: "code-ownership",
-        Question: { en: "Who owns the code?", ar: "لمن تعود ملكية الكود؟" },
+        Question: { en: "Who owns the source code after the project is delivered?", ar: "لمن تعود ملكية الكود بعد تسليم المشروع؟" },
         Answer: {
           en: [
             "You do, 100%. Code, design and data are yours, delivered with documentation. There is no lock-in: any developer can continue the work after us.",
@@ -179,7 +179,7 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
     Faqs: [
       {
         Id: "upfront",
-        Question: { en: "Do I pay everything upfront?", ar: "هل أدفع المبلغ كاملًا مقدمًا؟" },
+        Question: { en: "Do I pay the full project price upfront?", ar: "هل أدفع قيمة المشروع كاملة مقدمًا؟" },
         Answer: {
           en: [
             "No. Payment is split into installments tied to delivery milestones you can see and test. You pay for progress you have verified, not for promises.",
@@ -214,7 +214,7 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
     Faqs: [
       {
         Id: "after-launch",
-        Question: { en: "What happens after launch?", ar: "ماذا يحدث بعد الإطلاق؟" },
+        Question: { en: "What happens after the project launches?", ar: "ماذا يحدث بعد إطلاق المشروع؟" },
         Answer: {
           en: [
             "We don't disappear. Support and maintenance plans keep your platform fast, secure and up to date, and we are there for the next feature when you are ready.",

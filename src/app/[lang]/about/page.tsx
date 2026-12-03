@@ -74,7 +74,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="py-20 md:py-[104px]">
+      <section id="team" className="scroll-mt-24 py-20 md:py-[104px]">
         <div className="container-page">
           <SectionLabel>{Copy.TeamLabel}</SectionLabel>
           <h2 className="mt-4 text-[30px] font-bold md:text-[42px]">{Copy.TeamTitle}</h2>

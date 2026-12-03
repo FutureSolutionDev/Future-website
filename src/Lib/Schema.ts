@@ -1,7 +1,7 @@
 import { SITE_NAME, SITE_URL, SeoCopy, PathFor, type Lang } from "@/Lib/Seo";
 import { CONTACT } from "@/Lib/Site";
 import { SERVICES, ServiceStack, TECH_EXPERTISE, type TService } from "@/Data/Services/Index";
-import { TEAM } from "@/Data/Team";
+import { FindMember, TEAM, type TTeamMember } from "@/Data/Team";
 import { AnswerText, type TFaq } from "@/Data/Faqs";
 import type { TProject, TProjectApp } from "@/Data/Projects";
 import { ProductName, type TProduct } from "@/Data/Products";
@@ -14,6 +14,23 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 
 function Absolute(Path: string): string {
   return Path.startsWith("http") ? Path : `${SITE_URL}${Path}`;
+}
+
+function PersonId(Member: TTeamMember): string {
+  return `${SITE_URL}/#${Member.PhotoSlug}`;
+}
+
+function PersonNode(Member: TTeamMember, Language: Lang) {
+  return {
+    "@type": "Person",
+    "@id": PersonId(Member),
+    name: Member.Name[Language],
+    jobTitle: Member.Role[Language],
+    description: Member.Bio?.[Language],
+    url: Absolute(`${PathFor(Language, "/about")}#team`),
+    worksFor: { "@id": ORGANIZATION_ID },
+    sameAs: (Member.Links ?? []).filter((Link) => Link.key !== "whatsapp" && Link.url.startsWith("http")).map((Link) => Link.url),
+  };
 }
 
 export function OrganizationSchema(Language: Lang) {
@@ -34,7 +51,7 @@ export function OrganizationSchema(Language: Lang) {
     knowsLanguage: ["ar", "en"],
     knowsAbout: [...SERVICES.map((Service) => Service.Title.en), ...TECH_EXPERTISE],
     sameAs: [CONTACT.Facebook, CONTACT.LinkedIn],
-    founder: TEAM.map((Member) => ({ "@type": "Person", name: Member.Name.en, jobTitle: Member.Role.en })),
+    founder: TEAM.map((Member) => ({ "@type": "Person", "@id": PersonId(Member), name: Member.Name[Language], jobTitle: Member.Role[Language] })),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -109,6 +126,22 @@ export function ServiceSchema(Service: TService, Language: Lang) {
         itemOffered: { "@type": "Service", name: Sub.Title[Language], description: Sub.Text[Language] },
       })),
     },
+    ...(Service.Pricing
+      ? {
+          offers: Service.Pricing.Tiers.map((Tier) => ({
+            "@type": "Offer",
+            name: Tier.Title[Language],
+            description: Tier.Text[Language],
+            priceCurrency: "EGP",
+            priceSpecification: {
+              "@type": "PriceSpecification",
+              priceCurrency: "EGP",
+              minPrice: Tier.Min,
+              ...(Tier.Max ? { maxPrice: Tier.Max } : {}),
+            },
+          })),
+        }
+      : {}),
   };
 }
 
@@ -130,6 +163,7 @@ export function FaqSchema(Faqs: TFaq[], Language: Lang) {
 
 export function ArticleSchema(Meta: TArticleMeta, Image: string) {
   const Url = Absolute(PathFor(Meta.lang, `/blog/${Meta.slug}`));
+  const Author = FindMember(Meta.author);
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -140,7 +174,7 @@ export function ArticleSchema(Meta: TArticleMeta, Image: string) {
     inLanguage: Meta.lang,
     articleSection: Meta.category,
     image: Absolute(Image),
-    author: { "@type": "Organization", name: Meta.author, url: SITE_URL },
+    author: Author ? PersonNode(Author, Meta.lang) : { "@type": "Organization", name: Meta.author },
     publisher: { "@id": ORGANIZATION_ID },
     mainEntityOfPage: Url,
     url: Url,
@@ -203,13 +237,5 @@ export function ProductSchema(Product: TProduct, Language: Lang, Images: string[
 }
 
 export function TeamSchema(Language: Lang) {
-  return TEAM.map((Member) => ({
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: Member.Name[Language],
-    jobTitle: Member.Role[Language],
-    description: Member.Bio?.[Language],
-    worksFor: { "@id": ORGANIZATION_ID },
-    sameAs: (Member.Links ?? []).filter((Link) => Link.key !== "whatsapp" && Link.url.startsWith("http")).map((Link) => Link.url),
-  }));
+  return TEAM.map((Member) => ({ "@context": "https://schema.org", ...PersonNode(Member, Language) }));
 }

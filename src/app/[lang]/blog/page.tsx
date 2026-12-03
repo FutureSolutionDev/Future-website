@@ -3,6 +3,7 @@ import { CtaPanel } from "@/Components/Common/CtaPanel";
 import { PageHeader } from "@/Components/Common/PageHeader";
 import { BlogList, type TArticleListItem } from "@/Components/Public/Blog/BlogList";
 import { GetAllArticleMetas } from "@/Lib/Blog";
+import { FormatDate } from "@/Lib/Dates";
 import { PageMetadata, PathFor, ToLang } from "@/Lib/Seo";
 import { GetDictionary } from "@/I18n/Index";
 
@@ -21,6 +22,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
     Category: Meta.category,
     ReadTime: Meta.readTime,
     PublishedAt: Meta.publishedAt,
+    DateLabel: FormatDate(Language, Meta.publishedAt),
   }));
 
   return (

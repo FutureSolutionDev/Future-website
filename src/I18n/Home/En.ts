@@ -33,6 +33,11 @@ export const HOME_EN = {
     Lead: "The questions every client asks before starting, arranged from the first call to after launch.",
     All: "Browse all questions",
   },
+  Guides: {
+    Title: "Guides to read before you build",
+    Lead: "Prices, timelines and choices in Egypt, written from our own projects.",
+    All: "All articles",
+  },
 };
 
 export type THomeCopy = typeof HOME_EN;

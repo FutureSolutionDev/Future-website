@@ -86,25 +86,63 @@ export const SECURITY_SERVICE: TService = {
   },
   Faqs: [
     {
-      Question: { en: "How often should we run a security test?", ar: "كل كم مرة نختبر أمان الموقع؟" },
+      Question: { en: "How often should a website be penetration tested?", ar: "كل كم مرة يجب إجراء اختبار اختراق للموقع؟" },
       Answer: {
         en: "Before every major launch, and on a schedule that matches your risk, usually every quarter.",
         ar: "قبل كل إطلاق كبير، وعلى جدول يناسب حجم المخاطر لديك، وغالبًا كل ثلاثة أشهر.",
       },
     },
     {
-      Question: { en: "Can testing break my live site?", ar: "هل يمكن أن يتسبب الاختبار في تعطيل موقعي؟" },
+      Question: { en: "Can a penetration test break my live website?", ar: "هل يمكن أن يعطّل اختبار الاختراق موقعي؟" },
       Answer: {
         en: "We agree on scope and timing first, and test on a staging copy whenever possible.",
         ar: "نتفق على النطاق والتوقيت أولًا، ونختبر على نسخة تجريبية كلما أمكن.",
       },
     },
     {
-      Question: { en: "What do I get at the end?", ar: "ماذا أستلم في النهاية؟" },
+      Question: { en: "What do I receive at the end of a penetration test?", ar: "ماذا أستلم في نهاية اختبار الاختراق؟" },
       Answer: {
         en: "A report with each finding, its evidence, its severity and the exact fix, then a retest.",
         ar: "تقرير بكل ثغرة ودليلها ودرجة خطورتها والإصلاح المطلوب بالتحديد، ثم إعادة اختبار.",
       },
     },
+    {
+      Question: { en: "Do you fix the vulnerabilities or only report them?", ar: "هل تصلحون الثغرات أم تكتفون بالتقرير؟" },
+      Answer: {
+        en: "Both. We find the weak points, fix them, then retest to confirm the fixes hold and set up the protection and monitoring that keep them closed.",
+        ar: "الاثنان. نكتشف نقاط الضعف ونصلحها، ثم نعيد الاختبار للتأكد من إغلاقها، ونجهز الحماية والمراقبة التي تُبقيها مغلقة.",
+      },
+    },
   ],
+  Steps: [
+    {
+      Title: { en: "Scope and timing", ar: "النطاق والتوقيت" },
+      Text: {
+        en: "We agree on what will be tested and when, and test on a staging copy whenever possible.",
+        ar: "نتفق على ما سيُختبر ومتى، ونختبر على نسخة تجريبية كلما أمكن.",
+      },
+    },
+    {
+      Title: { en: "Testing", ar: "الاختبار" },
+      Text: {
+        en: "We test the site and servers the way an attacker would, and audit the code and its dependencies.",
+        ar: "نختبر الموقع والخوادم كما يفعل المهاجم، ونفحص الكود والمكتبات التي يعتمد عليها.",
+      },
+    },
+    {
+      Title: { en: "Report", ar: "التقرير" },
+      Text: {
+        en: "You receive every finding with its evidence, its severity and the exact fix.",
+        ar: "تستلم كل ثغرة مع دليلها ودرجة خطورتها والإصلاح المطلوب بالتحديد.",
+      },
+    },
+    {
+      Title: { en: "Fix and retest", ar: "الإصلاح وإعادة الاختبار" },
+      Text: {
+        en: "After the fixes we retest to confirm they hold, then set up protection and monitoring.",
+        ar: "بعد الإصلاح نعيد الاختبار للتأكد من إغلاق الثغرات، ثم نجهز الحماية والمراقبة.",
+      },
+    },
+  ],
+  Guides: ["mobile-app-security"],
 };

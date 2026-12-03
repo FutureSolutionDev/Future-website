@@ -97,7 +97,7 @@ export const MOBILE_SERVICE: TService = {
       },
     },
     {
-      Question: { en: "Do I need two separate apps?", ar: "هل أحتاج إلى تطبيقين منفصلين؟" },
+      Question: { en: "Do I need two separate apps for iPhone and Android?", ar: "هل أحتاج إلى تطبيقين منفصلين لـ iPhone وAndroid؟" },
       Answer: {
         en: "No. One codebase serves both iPhone and Android, which lowers cost and keeps both versions in sync.",
         ar: "لا. كود واحد يخدم iPhone وAndroid معًا، وهذا يقلل التكلفة ويُبقي النسختين متطابقتين.",
@@ -125,7 +125,7 @@ export const MOBILE_SERVICE: TService = {
       },
     },
     {
-      Question: { en: "Can I start with a small first version?", ar: "هل أستطيع البدء بنسخة أولى صغيرة؟" },
+      Question: { en: "Can I start with a small first version of the app?", ar: "هل أستطيع البدء بنسخة أولى صغيرة من التطبيق؟" },
       Answer: {
         en: "Yes, and we recommend it. We launch the features that prove the idea first, then add the rest based on real usage.",
         ar: "نعم، وننصح بذلك. نطلق أولًا الميزات التي تثبت الفكرة، ثم نضيف الباقي بناءً على الاستخدام الحقيقي.",
@@ -139,7 +139,7 @@ export const MOBILE_SERVICE: TService = {
       },
     },
     {
-      Question: { en: "What happens after launch?", ar: "ماذا يحدث بعد الإطلاق؟" },
+      Question: { en: "What happens after the app launches?", ar: "ماذا يحدث بعد إطلاق التطبيق؟" },
       Answer: {
         en: "We track crashes and usage, and a yearly maintenance contract keeps the app compatible with new iOS and Android releases and store requirements.",
         ar: "نتابع الأعطال والاستخدام، وعقد صيانة سنوي يُبقي التطبيق متوافقًا مع إصدارات iOS وAndroid الجديدة ومتطلبات المتاجر.",
@@ -147,10 +147,14 @@ export const MOBILE_SERVICE: TService = {
     },
   ],
   Pricing: {
+    Caption: { en: "Mobile app prices and timelines in Egypt by app type", ar: "أسعار ومدد تنفيذ تطبيقات الموبايل في مصر حسب نوع التطبيق" },
     Tiers: [
       {
         Title: { en: "Simple app", ar: "تطبيق بسيط" },
         Range: { en: "EGP 50K to 150K", ar: "50 إلى 150 ألف جنيه" },
+        Min: 50000,
+        Max: 150000,
+        Duration: { en: "4 to 8 weeks", ar: "4 إلى 8 أسابيع" },
         Text: {
           en: "Sign-in, content or services, a simple booking or order, notifications and a basic admin panel.",
           ar: "تسجيل دخول، وعرض محتوى أو خدمات، وحجز أو طلب بسيط، وإشعارات، ولوحة تحكم أساسية.",
@@ -159,6 +163,9 @@ export const MOBILE_SERVICE: TService = {
       {
         Title: { en: "Mid-size app", ar: "تطبيق متوسط" },
         Range: { en: "EGP 150K to 400K", ar: "150 إلى 400 ألف جنيه" },
+        Min: 150000,
+        Max: 400000,
+        Duration: { en: "8 to 16 weeks", ar: "8 إلى 16 أسبوعًا" },
         Text: {
           en: "Customer accounts, online payments, booking or a cart, and a full admin panel with reports.",
           ar: "حسابات للعملاء، ودفع إلكتروني، وحجز أو سلة، ولوحة تحكم كاملة بالتقارير.",
@@ -167,6 +174,8 @@ export const MOBILE_SERVICE: TService = {
       {
         Title: { en: "Complex app", ar: "تطبيق معقد" },
         Range: { en: "From EGP 400K", ar: "من 400 ألف جنيه" },
+        Min: 400000,
+        Duration: { en: "16 weeks or more", ar: "16 أسبوعًا أو أكثر" },
         Text: {
           en: "Several apps working together, such as delivery or a marketplace, with live tracking and payouts.",
           ar: "أكثر من تطبيق يعملون معًا، مثل التوصيل أو السوق الإلكتروني، بتتبع مباشر وتسويات مالية.",

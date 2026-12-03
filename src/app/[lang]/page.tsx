@@ -9,11 +9,16 @@ import { Testimonial } from "@/Components/Public/Home/Testimonial";
 import { FaqPreview } from "@/Components/Public/Home/FaqPreview";
 import { FeaturedCase } from "@/Components/Public/Work/FeaturedCase";
 import { ProjectCard } from "@/Components/Public/Work/ProjectCard";
+import { ArticleCard } from "@/Components/Public/Blog/ArticleCard";
 import { PROJECTS } from "@/Data/Projects";
 import { PRODUCTS, ProductName } from "@/Data/Products";
+import { GetArticle } from "@/Lib/Blog";
+import { FormatDate } from "@/Lib/Dates";
 import { GetProjectImages } from "@/Lib/Images";
 import { PageMetadata, PathFor, ToLang } from "@/Lib/Seo";
 import { GetDictionary } from "@/I18n/Index";
+
+const GUIDE_SLUGS = ["mobile-app-cost-egypt", "website-development-cost-egypt", "mobile-app-or-website"];
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   return PageMetadata(ToLang((await params).lang), "home", "");
@@ -25,6 +30,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const [Featured, ...Others] = PROJECTS;
   const FeaturedImages = GetProjectImages(Featured.ImagesFolder);
   const LiveProduct = PRODUCTS.find((Product) => Product.Status === "live");
+  const Guides = GUIDE_SLUGS.flatMap((Slug) => GetArticle(Slug, Language)?.Meta ?? []);
 
   return (
     <>
@@ -94,6 +100,33 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
       <Testimonial Language={Language} Label={Copy.Home.Testimonials.Label} LinkLabel={Copy.Home.Testimonials.SeePlatform} />
       <FaqPreview Language={Language} Copy={Copy} />
+
+      <section className="bg-subtle py-20 md:py-[104px]">
+        <div className="container-page">
+          <div className="mb-10 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <SectionLabel Index="06">{Copy.Common.Nav.Blog}</SectionLabel>
+              <h2 className="mt-4 text-[30px] font-bold md:text-[42px]">{Copy.Home.Guides.Title}</h2>
+              <p className="mt-3 text-lg text-ink-muted">{Copy.Home.Guides.Lead}</p>
+            </div>
+            <TextLink Href={PathFor(Language, "/blog")}>{Copy.Home.Guides.All}</TextLink>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-3">
+            {Guides.map((Guide) => (
+              <li key={Guide.slug}>
+                <ArticleCard
+                  Href={PathFor(Language, `/blog/${Guide.slug}`)}
+                  Category={Guide.category}
+                  Title={Guide.title}
+                  Excerpt={Guide.excerpt}
+                  PublishedAt={Guide.publishedAt}
+                  DateLabel={FormatDate(Language, Guide.publishedAt)}
+                />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <CtaPanel Language={Language} Common={Copy.Common} />
     </>
   );

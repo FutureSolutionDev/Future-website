@@ -90,25 +90,70 @@ export const SAAS_SERVICE: TService = {
   },
   Faqs: [
     {
-      Question: { en: "How long until my first version is live?", ar: "متى تكون النسخة الأولى جاهزة؟" },
+      Question: { en: "How long does it take to launch the first version of a SaaS platform?", ar: "كم يستغرق إطلاق النسخة الأولى من منصة SaaS؟" },
       Answer: {
         en: "Usually 4 to 8 weeks depending on scope, with a working link you can test every week.",
         ar: "عادةً خلال 4 إلى 8 أسابيع حسب النطاق، مع رابط يعمل تختبره كل أسبوع.",
       },
     },
     {
-      Question: { en: "Which payment gateways do you support?", ar: "ما بوابات الدفع التي تدعمونها؟" },
+      Question: { en: "Which payment gateways do you integrate for subscriptions?", ar: "ما بوابات الدفع التي تربطونها لتحصيل الاشتراكات؟" },
       Answer: {
         en: "Stripe for international customers, Paymob and Fawry for Egypt, and others your market needs.",
         ar: "Stripe للعملاء الدوليين، وPaymob وFawry لمصر، وأي بوابة أخرى يحتاجها سوقك.",
       },
     },
     {
-      Question: { en: "Can each customer have their own branding?", ar: "هل يمكن أن تكون لكل عميل هويته الخاصة؟" },
+      Question: { en: "Can each customer of a SaaS platform have their own branding and domain?", ar: "هل يمكن أن يكون لكل عميل في منصة SaaS هويته ونطاقه الخاص؟" },
       Answer: {
         en: "Yes. Each tenant can get its own subdomain, logo and colors, as in Est8Core.",
         ar: "نعم. يمكن أن يحصل كل عميل على نطاق فرعي وشعار وألوان خاصة، كما في Est8Core.",
       },
     },
+    {
+      Question: { en: "How much does it cost to build a SaaS platform in Egypt?", ar: "كم تكلفة بناء منصة SaaS في مصر؟" },
+      Answer: {
+        en: "As a guide for 2026, a custom web platform or SaaS costs EGP 120,000 to 600,000 or more, depending on the roles, integrations and reports it needs. The final price is fixed once the scope is written.",
+        ar: "كنطاق استرشادي في 2026، تكلفة منصة الويب المخصصة أو منصة SaaS من 120,000 إلى 600,000 جنيه أو أكثر، حسب ما تحتاجه من صلاحيات وتكاملات وتقارير. والسعر النهائي ثابت ويتحدد بعد كتابة السكوب.",
+      },
+    },
+    {
+      Question: { en: "Who owns the code of the platform you build?", ar: "لمن تعود ملكية كود المنصة التي تبنونها؟" },
+      Answer: {
+        en: "You do, 100%. The code, design and data are yours, delivered with documentation, and any developer can continue the work after us.",
+        ar: "لك بالكامل. يُسلَّم إليك الكود والتصميم والبيانات مع التوثيق، ويستطيع أي مطوّر استكمال العمل بعدنا.",
+      },
+    },
   ],
+  Steps: [
+    {
+      Title: { en: "Free consultation", ar: "استشارة مجانية" },
+      Text: {
+        en: "We listen to the idea and agree on the smallest first version your customers would pay for.",
+        ar: "نستمع إلى الفكرة ونتفق على أصغر نسخة أولى يدفع عملاؤك مقابلها.",
+      },
+    },
+    {
+      Title: { en: "Written scope and fixed price", ar: "سكوب مكتوب وسعر ثابت" },
+      Text: {
+        en: "Tenancy, roles, payment gateways and integrations are written down with a timeline and one known price.",
+        ar: "نكتب بنية المستأجرين والصلاحيات وبوابات الدفع والتكاملات، مع جدول زمني وسعر واحد معروف.",
+      },
+    },
+    {
+      Title: { en: "A working link every week", ar: "رابط يعمل كل أسبوع" },
+      Text: {
+        en: "You test a working link every week. A typical first version ships in 4 to 8 weeks.",
+        ar: "تختبر رابطًا يعمل كل أسبوع، وتُسلَّم النسخة الأولى عادةً خلال 4 إلى 8 أسابيع.",
+      },
+    },
+    {
+      Title: { en: "Launch and growth", ar: "الإطلاق والتوسع" },
+      Text: {
+        en: "We launch, hand over the admin dashboard and the API documentation, and stay with you for maintenance and the next features.",
+        ar: "نطلق المنصة ونسلّمك لوحة الإدارة وتوثيق الـ API، ونبقى معك للصيانة والميزات التالية.",
+      },
+    },
+  ],
+  Guides: ["real-estate-crm-system", "erp-solutions", "fintech-solutions", "how-to-choose-software-company"],
 };

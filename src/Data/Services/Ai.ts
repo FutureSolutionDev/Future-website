@@ -86,24 +86,68 @@ export const AI_SERVICE: TService = {
   },
   Faqs: [
     {
-      Question: { en: "Which AI model will you use?", ar: "أي نموذج ذكاء اصطناعي ستستخدمون؟" },
+      Question: { en: "Which AI model is best for my business: Claude, GPT, Gemini or an open model?", ar: "أي نموذج ذكاء اصطناعي أنسب لشركتي: Claude أم GPT أم Gemini أم نموذج مفتوح؟" },
       Answer: {
         en: "The one that fits the task and budget. We test several, and can run open models on your own server when data must stay in-house.",
         ar: "الذي يناسب المهمة والميزانية. نختبر أكثر من نموذج، ويمكننا تشغيل نماذج مفتوحة على خادمك إذا كان يجب أن تبقى البيانات داخليًا.",
       },
     },
     {
-      Question: { en: "Will my data be used to train the models?", ar: "هل تُستخدم بياناتي في تدريب النماذج؟" },
+      Question: { en: "Will my company data be used to train AI models?", ar: "هل تُستخدم بيانات شركتي في تدريب نماذج الذكاء الاصطناعي؟" },
       Answer: {
         en: "No. We use API terms that exclude training, or open models hosted privately for you.",
         ar: "لا. نستخدم واجهات لا تدرّب على بياناتك، أو نماذج مفتوحة مستضافة لك بشكل خاص.",
       },
     },
     {
-      Question: { en: "What if the assistant gives a wrong answer?", ar: "ماذا لو أعطى المساعد إجابة خاطئة؟" },
+      Question: { en: "What happens if the AI assistant gives a wrong answer?", ar: "ماذا لو أعطى المساعد الذكي إجابة خاطئة؟" },
       Answer: {
         en: "We ground answers in your own content, show the source and add human review for sensitive steps.",
         ar: "نبني الإجابات على محتواك أنت، ونعرض المصدر، ونضيف مراجعة بشرية للخطوات الحساسة.",
+      },
+    },
+    {
+      Question: { en: "How do you check the accuracy of an AI assistant before launch?", ar: "كيف تتأكدون من دقة المساعد الذكي قبل الإطلاق؟" },
+      Answer: {
+        en: "We run an accuracy test on your real data before launch, and compare several models on the same questions before choosing one.",
+        ar: "نجري اختبار دقة على بياناتك الحقيقية قبل الإطلاق، ونقارن أكثر من نموذج على الأسئلة نفسها قبل الاختيار.",
+      },
+    },
+    {
+      Question: { en: "How much does an AI solution cost to build and run?", ar: "كم تكلفة بناء حل ذكاء اصطناعي وتشغيله؟" },
+      Answer: {
+        en: "It depends on the task, the model and how much it is used. After a free consultation you get a fixed quote for the build, and usage and cost tracking per model shows what it costs to run.",
+        ar: "تتوقف على المهمة والنموذج وحجم الاستخدام. بعد استشارة مجانية تستلم عرض سعر ثابتًا للبناء، ومتابعة الاستخدام والتكلفة لكل نموذج توضح لك تكلفة التشغيل.",
+      },
+    },
+  ],
+  Steps: [
+    {
+      Title: { en: "Free consultation", ar: "استشارة مجانية" },
+      Text: {
+        en: "We look for the task where AI saves real time or money, and tell you honestly where it is not worth it.",
+        ar: "نبحث عن المهمة التي يوفر فيها الذكاء الاصطناعي وقتًا أو مالًا فعلًا، ونخبرك بصراحة أين لا يستحق.",
+      },
+    },
+    {
+      Title: { en: "Model choice and accuracy test", ar: "اختيار النموذج واختبار الدقة" },
+      Text: {
+        en: "We test several models on your real data and choose the one that fits the task and the budget.",
+        ar: "نختبر أكثر من نموذج على بياناتك الحقيقية ونختار ما يناسب المهمة والميزانية.",
+      },
+    },
+    {
+      Title: { en: "Build with sources and review", ar: "بناء بمصادر ومراجعة" },
+      Text: {
+        en: "Answers are grounded in your own content and show their source, and sensitive steps get a human review.",
+        ar: "نبني الإجابات على محتواك ونعرض مصدرها، ونضيف مراجعة بشرية للخطوات الحساسة.",
+      },
+    },
+    {
+      Title: { en: "Launch and cost tracking", ar: "الإطلاق ومتابعة التكلفة" },
+      Text: {
+        en: "After launch you see usage and cost per model, and we adjust as real usage grows.",
+        ar: "بعد الإطلاق ترى الاستخدام والتكلفة لكل نموذج، ونعدّل مع نمو الاستخدام الفعلي.",
       },
     },
   ],
