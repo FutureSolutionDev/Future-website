@@ -63,12 +63,12 @@ export const FAQ_CHAPTERS: TFaqChapter[] = [
         Question: { en: "How long does it take to build a website or an app?", ar: "كم يستغرق تنفيذ موقع أو تطبيق؟" },
         Answer: {
           en: [
-            "A typical first version ships in 4 to 8 weeks depending on scope, with a working link you can see every week from week one, as described in ",
+            "A small first version (MVP) typically ships in 4 to 8 weeks depending on scope, and a full custom platform takes 3 to 6 months or more. You see a working link every week from week one, as described in ",
             { Text: "how we work", Href: "/#process" },
             ".",
           ],
           ar: [
-            "تُسلَّم النسخة الأولى عادةً خلال 4 إلى 8 أسابيع حسب النطاق، وترى رابطًا يعمل ويتحدث كل أسبوع منذ الأسبوع الأول، كما نشرح في ",
+            "تُسلَّم نسخة أولى صغيرة عادةً خلال 4 إلى 8 أسابيع حسب النطاق، أما المنصة المخصصة الكاملة فتستغرق من 3 إلى 6 أشهر أو أكثر. وترى رابطًا يعمل ويتحدث كل أسبوع منذ الأسبوع الأول، كما نشرح في ",
             { Text: "طريقة عملنا", Href: "/#process" },
             ".",
           ],

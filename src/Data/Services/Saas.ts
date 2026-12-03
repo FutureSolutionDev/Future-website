@@ -14,8 +14,8 @@ export const SAAS_SERVICE: TService = {
     ar: "منصات SaaS متعددة المستأجرين باشتراكات ودفع عبر Stripe وPaymob وFawry، وصلاحيات وتكاملات وتقارير، من أول نسخة حتى التوسع.",
   },
   Intro: {
-    en: "We build subscription platforms end to end: multi-tenant architecture, billing, roles, integrations and the reporting your customers pay for. A typical first version ships in 4 to 8 weeks.",
-    ar: "نبني منصات الاشتراك من البداية إلى النهاية: بنية متعددة المستأجرين، والفوترة، والصلاحيات، والتكاملات، والتقارير التي يدفع عملاؤك مقابلها. وتُسلَّم النسخة الأولى عادةً خلال 4 إلى 8 أسابيع.",
+    en: "We build subscription platforms end to end: multi-tenant architecture, billing, roles, integrations and the reporting your customers pay for. A small first version (MVP) built around one core workflow typically ships in 4 to 8 weeks, and the full platform takes 3 to 6 months or more.",
+    ar: "نبني منصات الاشتراك من البداية إلى النهاية: بنية متعددة المستأجرين، والفوترة، والصلاحيات، والتكاملات، والتقارير التي يدفع عملاؤك مقابلها. وتُسلَّم نسخة أولى صغيرة تركز على سير عمل أساسي واحد عادةً خلال 4 إلى 8 أسابيع، أما المنصة الكاملة فتستغرق من 3 إلى 6 أشهر أو أكثر.",
   },
   Features: [
     { en: "Subscriptions and billing built in", ar: "اشتراكات وفوترة مدمجة" },
@@ -92,8 +92,8 @@ export const SAAS_SERVICE: TService = {
     {
       Question: { en: "How long does it take to launch the first version of a SaaS platform?", ar: "كم يستغرق إطلاق النسخة الأولى من منصة SaaS؟" },
       Answer: {
-        en: "Usually 4 to 8 weeks depending on scope, with a working link you can test every week.",
-        ar: "عادةً خلال 4 إلى 8 أسابيع حسب النطاق، مع رابط يعمل تختبره كل أسبوع.",
+        en: "A small first version (MVP) built around one core workflow usually ships in 4 to 8 weeks, with a working link you can test every week. The full platform, with every module and integration, takes 3 to 6 months or more.",
+        ar: "تُسلَّم نسخة أولى صغيرة تركز على سير عمل أساسي واحد عادةً خلال 4 إلى 8 أسابيع، مع رابط يعمل تختبره كل أسبوع. أما المنصة الكاملة بكل وحداتها وتكاملاتها فتستغرق من 3 إلى 6 أشهر أو أكثر.",
       },
     },
     {
@@ -143,8 +143,8 @@ export const SAAS_SERVICE: TService = {
     {
       Title: { en: "A working link every week", ar: "رابط يعمل كل أسبوع" },
       Text: {
-        en: "You test a working link every week. A typical first version ships in 4 to 8 weeks.",
-        ar: "تختبر رابطًا يعمل كل أسبوع، وتُسلَّم النسخة الأولى عادةً خلال 4 إلى 8 أسابيع.",
+        en: "You test a working link every week. A small first version (MVP) typically ships in 4 to 8 weeks, and the full platform takes 3 to 6 months or more.",
+        ar: "تختبر رابطًا يعمل كل أسبوع. وتُسلَّم نسخة أولى صغيرة عادةً خلال 4 إلى 8 أسابيع، أما المنصة الكاملة فتستغرق من 3 إلى 6 أشهر أو أكثر.",
       },
     },
     {
