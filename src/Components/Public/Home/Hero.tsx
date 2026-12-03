@@ -5,6 +5,7 @@ import { ForwardArrow } from "@/Components/Common/Icon";
 import { SectionLabel } from "@/Components/Common/SectionLabel";
 import { MetricRail } from "./MetricRail";
 import { HOME_METRICS } from "@/Data/Company";
+import { PHONE_LIGHT_SIZES } from "@/Lib/ImageLoader";
 import { PathFor, type Lang } from "@/Lib/Seo";
 import type { TDictionary } from "@/I18n/Index";
 
@@ -38,7 +39,7 @@ export function Hero({ Language, Copy, ShotSrc }: THeroProps) {
         </div>
         {ShotSrc && (
           <figure className="relative overflow-hidden rounded-lg border border-line-strong shadow-shot animate-rise [animation-delay:120ms]" data-entrance>
-            <Image src={ShotSrc} alt={Hero.ShotCaption} width={1400} height={750} priority sizes="(min-width: 768px) 50vw, 100vw" className="h-auto w-full" />
+            <Image src={ShotSrc} alt={Hero.ShotCaption} width={1400} height={750} loading="eager" fetchPriority="high" sizes={PHONE_LIGHT_SIZES} className="h-auto w-full" />
             <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-brand-950/90 to-transparent px-4 pt-8 pb-3 text-[13px] text-white">
               <span>{Hero.ShotCaption}</span>
               <span className="font-mono text-brand-200">{Hero.Live}</span>

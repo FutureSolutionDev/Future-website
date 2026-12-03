@@ -70,7 +70,7 @@ export default async function ServicePage({ params }: TParams) {
           { Name: Service.Title[Language], Path: PathFor(Language, `/services/${Service.Id}`) },
         ]}
         Label={Common.Nav.Services}
-        Title={Service.Title[Language]}
+        Title={Service.MetaTitle[Language]}
         Lead={Service.Intro[Language]}
       />
 

@@ -9,10 +9,9 @@ import { GitDate } from "@/Lib/GitDate";
 export const dynamic = "force-static";
 
 const APP = "src/app/[lang]";
-const COPY = "src/I18n/Pages";
 
 const STATIC_PATHS: { Path: string; Priority: number; Sources: string[] }[] = [
-  { Path: "", Priority: 1, Sources: [`${APP}/page.tsx`, "src/Components/Public/Home", "src/Data/Projects.ts"] },
+  { Path: "", Priority: 1, Sources: [`${APP}/page.tsx`, "src/Components/Public/Home", "src/I18n/Home", "src/Data/Projects.ts"] },
   { Path: "/services", Priority: 0.9, Sources: [`${APP}/services/page.tsx`, "src/Data/Services"] },
   { Path: "/portfolio", Priority: 0.9, Sources: [`${APP}/portfolio/page.tsx`, "src/Data/Projects.ts", "src/Data/Products.ts"] },
   { Path: "/solutions", Priority: 0.8, Sources: [`${APP}/solutions`, "src/Data/Industries.ts"] },
@@ -43,18 +42,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   return [
-    ...STATIC_PATHS.flatMap((Item) => Entry(Item.Path, Item.Priority, GitDate(...Item.Sources, COPY))),
+    ...STATIC_PATHS.flatMap((Item) => Entry(Item.Path, Item.Priority, GitDate(...Item.Sources))),
     ...SERVICES.flatMap((Service) =>
-      Entry(`/services/${Service.Id}`, 0.85, GitDate(`${APP}/services/[id]`, ServiceFile(Service.Id))),
+      Entry(`/services/${Service.Id}`, 0.85, GitDate(ServiceFile(Service.Id))),
     ),
     ...PROJECTS.flatMap((Project) =>
-      Entry(`/portfolio/${Project.Slug}`, 0.8, GitDate(`${APP}/portfolio/[slug]`, "src/Data/Projects.ts", `public${Project.ImagesFolder}`)),
+      Entry(`/portfolio/${Project.Slug}`, 0.8, GitDate("src/Data/Projects.ts", `public${Project.ImagesFolder}`)),
     ),
     ...PRODUCTS.flatMap((Product) =>
       Entry(
         `/products/${Product.Slug}`,
         0.7,
-        GitDate(`${APP}/products/[slug]`, "src/Data/Products.ts", ...(Product.ImagesFolder ? [`public${Product.ImagesFolder}`] : [])),
+        GitDate("src/Data/Products.ts", ...(Product.ImagesFolder ? [`public${Product.ImagesFolder}`] : [])),
       ),
     ),
     ...GetAllArticleMetas("en").flatMap((Meta) =>

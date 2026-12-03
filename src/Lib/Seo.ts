@@ -45,6 +45,7 @@ type TBuildMetadataOptions = {
   OgType?: "website" | "article";
   Images?: { url: string; width?: number; height?: number; alt?: string }[];
   PublishedTime?: string;
+  ModifiedTime?: string;
   Authors?: string[];
   Keywords?: string[];
 };
@@ -75,6 +76,7 @@ export function BuildMetadata({
   OgType = "website",
   Images,
   PublishedTime,
+  ModifiedTime,
   Authors,
   Keywords = [],
 }: TBuildMetadataOptions): Metadata {
@@ -106,6 +108,7 @@ export function BuildMetadata({
       alternateLocale: Language === "ar" ? "en_US" : "ar_EG",
       images: OgImages,
       ...(PublishedTime ? { publishedTime: PublishedTime } : {}),
+      ...(ModifiedTime ? { modifiedTime: ModifiedTime } : {}),
       ...(Authors ? { authors: Authors } : {}),
     },
     twitter: {

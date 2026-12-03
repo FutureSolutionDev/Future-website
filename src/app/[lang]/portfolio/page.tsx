@@ -9,6 +9,7 @@ import { SectionLabel } from "@/Components/Common/SectionLabel";
 import { ProjectCard } from "@/Components/Public/Work/ProjectCard";
 import { PROJECTS } from "@/Data/Projects";
 import { PRODUCTS, ProductName, StatusLabel } from "@/Data/Products";
+import { PHONE_LIGHT_SIZES } from "@/Lib/ImageLoader";
 import { GetProjectImages } from "@/Lib/Images";
 import { PageMetadata, PathFor, ToLang } from "@/Lib/Seo";
 import { GetDictionary } from "@/I18n/Index";
@@ -50,7 +51,9 @@ export default async function PortfolioPage({ params }: { params: Promise<{ lang
                           alt={`${Project.Title}: ${Project.Category[Language]}`}
                           width={1200}
                           height={750}
-                          sizes="(min-width: 768px) 50vw, 100vw"
+                          loading={Index === 0 ? "eager" : "lazy"}
+                          fetchPriority={Index === 0 ? "high" : "auto"}
+                          sizes={PHONE_LIGHT_SIZES}
                           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                           data-morph=""
                         />

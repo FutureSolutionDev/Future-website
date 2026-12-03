@@ -23,6 +23,7 @@ export type TProduct = {
   Captions?: TScreenCaptions;
   License?: { Name: string; Url: string };
   MetaTitle?: TBilingual;
+  Heading?: TBilingual;
   MetaDescription?: TBilingual;
   Problem?: TBilingual;
   Steps?: { Title: TBilingual; Text: TBilingual }[];
@@ -85,6 +86,7 @@ export const PRODUCTS: TProduct[] = [
     ],
     ImagesFolder: "/Products/nova-crm",
     MetaTitle: { en: "CRM for Service Companies, White-Label | Nova CRM", ar: "نظام CRM لشركات الخدمات بهوية شركتك | Nova CRM" },
+    Heading: { en: "White-Label CRM for Service Companies", ar: "نظام CRM لشركات الخدمات بهوية شركتك" },
     MetaDescription: {
       en: "Arabic and English CRM for service companies in Egypt and Saudi Arabia: sales, contracts, accounts, delivery and a branded client portal. Request a demo.",
       ar: "نظام CRM بالعربية والإنجليزية لشركات الخدمات في مصر والسعودية: مبيعات وعقود وحسابات وتسليم، وبوابة عملاء بهوية شركتك. اطلب عرضًا تجريبيًا.",
@@ -365,6 +367,7 @@ export const PRODUCTS: TProduct[] = [
       "09-white-label-login.webp": { en: "Login under the brokerage's own brand", ar: "تسجيل الدخول بهوية شركة الوساطة" },
     },
     MetaTitle: { en: "Real Estate CRM for Brokerages | Est8Core", ar: "برنامج CRM عقاري لشركات الوساطة | Est8Core" },
+    Heading: { en: "Real Estate CRM for Brokerages", ar: "برنامج CRM عقاري لشركات الوساطة" },
     MetaDescription: {
       en: "Real estate CRM in Arabic and English for brokerages: lead assignment, commission splits, installment schedules and manager approvals. Free 7-day trial.",
       ar: "برنامج CRM عقاري بالعربية والإنجليزية لشركات الوساطة: توزيع العملاء المحتملين وتقسيم العمولات وجداول الأقساط وموافقات المدير. جرّبه مجانًا 7 أيام.",

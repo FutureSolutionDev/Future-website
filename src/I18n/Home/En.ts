@@ -1,10 +1,10 @@
 export const HOME_EN = {
   Hero: {
-    Eyebrow: "A software company serving the Arab world and beyond",
-    TitleStart: "Software platforms that",
+    Eyebrow: "Serving the Arab world and beyond from Cairo",
+    TitleStart: "A software company in Egypt building platforms that",
     TitleAccent: "win you customers",
-    TitleEnd: "and grow with your business",
-    Lead: "We design and build custom websites, mobile apps and SaaS platforms that automate your operations and turn visitors into customers, from the idea to launch and beyond.",
+    TitleEnd: "",
+    Lead: "Future Solutions Dev is a software company in Cairo, Egypt, founded in 2022. We build websites, mobile apps and SaaS platforms for businesses across the Arab world and worldwide, from the idea to launch and beyond.",
     ShotCaption: "Master V · real estate data platform",
     Live: "LIVE",
   },

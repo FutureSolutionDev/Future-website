@@ -28,7 +28,7 @@ export function Steps({ items }: { items: { title: string; description: string }
           <span className="absolute -start-12 top-0 grid size-9 place-items-center rounded-full border-[1.5px] border-accent bg-page font-mono text-[13px] font-semibold text-accent-ink">
             <bdi dir="ltr">{Index + 1}</bdi>
           </span>
-          <h4 className="text-lg font-bold">{Step.title}</h4>
+          <h3 className="text-lg font-bold">{Step.title}</h3>
           <p className="mt-1 text-ink-muted">{Step.description}</p>
         </li>
       ))}
@@ -41,10 +41,10 @@ export function Features({ items }: { items: { name: string; description: string
     <div className="not-prose my-8 grid gap-4 md:grid-cols-2">
       {items.map((Feature) => (
         <div key={Feature.name} className="rounded-lg border border-line bg-surface p-5 shadow-card">
-          <h4 className="flex items-center gap-2.5 font-bold">
+          <h3 className="flex items-center gap-2.5 font-bold">
             <Icon Name="Zap" Size={18} ClassName="text-accent" />
             {Feature.name}
-          </h4>
+          </h3>
           <p className="mt-2 text-[15px] text-ink-muted">{Feature.description}</p>
         </div>
       ))}

@@ -20,12 +20,12 @@ export const FEATURED_INDUSTRY: TIndustry = {
   Title: { en: "Real Estate", ar: "العقارات" },
   Content: {
     en: "Our deepest sector. We built the platforms brokers use every day: live developer prices and payment plans, brokerage CRMs with commissions and approvals, and buyer portals with mobile apps.",
-    ar: "أعمق قطاع لدينا. بنينا المنصات التي يستخدمها الوسطاء يوميًا: أسعار المطورين وأنظمة السداد المحدّثة، وأنظمة CRM لشركات الوساطة بالعمولات والموافقات، وبوابات للمشترين مع تطبيقات جوال.",
+    ar: "أعمق قطاع لدينا. بنينا المنصات التي يستخدمها الوسطاء يوميًا: أسعار المطورين وأنظمة السداد المحدّثة، وأنظمة CRM لشركات الوساطة بالعمولات والموافقات، وبوابات للمشترين مع تطبيقات موبايل.",
   },
   Points: [
     { en: "Live prices, payment plans and ROI calculators", ar: "أسعار محدّثة وأنظمة سداد وحاسبات عائد" },
     { en: "Brokerage CRM with commissions and approvals", ar: "CRM للوساطة بالعمولات والموافقات" },
-    { en: "Buyer portals, listings and mobile apps", ar: "بوابات للمشترين وصفحات عرض وتطبيقات جوال" },
+    { en: "Buyer portals, listings and mobile apps", ar: "بوابات للمشترين وصفحات عرض وتطبيقات موبايل" },
     { en: "AI assistants that qualify property inquiries", ar: "مساعدات ذكية تؤهل الاستفسارات العقارية" },
   ],
   Proofs: [
