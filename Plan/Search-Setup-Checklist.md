@@ -26,7 +26,7 @@
 | 2 | nginx من aaPanel | 15 دقيقة | بيقفل المحتوى المكرر قبل ما Google يزحف، وبيرجّع تجديد الشهادة |
 | 3 | Search Console | 15 دقيقة | sitemap، وطلب أرشفة المقالات الجديدة |
 | 4 | Bing | 5 دقايق | استيراد من Search Console |
-| 5 | GA4 | 10 دقايق | محتاج rebuild |
+| 5 | GA4 عن طريق GTM | 10 دقايق | الـ container في الكود، والـ tag بيتعمل من GTM |
 | 6 | Google Business Profile | 20 دقيقة، والتحقق بياخد أيام | أطول خطوة، فابدأها بدري |
 | 7 | كلمات السر | — | — |
 
@@ -130,19 +130,21 @@ curl -sI https://futuresolutionsdev.com/en.txt | grep -i x-robots
 2. لو الاستيراد مانفعش: ضيف الموقع يدوي. الـ meta `msvalidate.01` موجودة على الموقع بالفعل.
 3. **IndexNow:** بيشتغل لوحده مع كل build. اتأكد في تقرير IndexNow في Bing إن الطلبات واصلة.
 
-## 6. GA4
+## 6. GA4 عن طريق Google Tag Manager
 
-1. analytics.google.com → اعمل Property جديدة → Web data stream لـ `https://futuresolutionsdev.com` → انسخ الـ **Measurement ID** (`G-XXXXXXXXXX`).
-2. GitHub → الـ repo → **Settings → Secrets and variables → Actions → Variables** → ضيف `NEXT_PUBLIC_GA_ID` بالقيمة دي. ده Variable، مش Secret، لأن الـ workflow بيقرا `vars.NEXT_PUBLIC_GA_ID`.
-3. **Actions → Build → Run workflow** على master. ده بيعمل rebuild.
-4. اتأكد إن الـ tag ظهر:
+الموقع بقى بيحمّل الـ container `GTM-KPT547SV` في كل الصفحات. القيمة الافتراضية موجودة في `src/Lib/Site.ts`، فمش محتاج تضيف GitHub Variable.
+
+1. analytics.google.com: اعمل Property، وبعدها Web data stream لـ `https://futuresolutionsdev.com`، وانسخ الـ **Measurement ID** (`G-XXXXXXXXXX`).
+2. tagmanager.google.com: افتح الـ container `GTM-KPT547SV`، وبعدها **Tags → New → Google Tag**. حط الـ Measurement ID، والـ Trigger يبقى **Initialization - All Pages**. اعمل **Submit** وبعدها **Publish**.
+3. ⚠️ **ماتضيفش `NEXT_PUBLIC_GA_ID`** في GitHub. لو اتضاف، GA4 هيتحمّل مرتين وكل زيارة هتتحسب مرتين.
+4. اتأكد إن الـ container ظاهر في الموقع بعد ما الـ PR يتدمج والـ build يخلص:
 
 ```bash
-curl -s https://futuresolutionsdev.com/en | grep -c googletagmanager
+curl -s https://futuresolutionsdev.com/en | grep -c GTM-KPT547SV
 ```
 
-   المفروض الرقم يبقى أكبر من 0. بعد كده افتح **Realtime** في GA4 وادخل على الموقع.
-5. اربط GA4 بـ Search Console: في GA4 من **Admin → Product links → Search Console links**.
+   المفروض يطلع رقم أكبر من 0. وبعدها افتح **Realtime** في GA4، وادخل على الموقع من الموبايل، واتأكد إن الزيارة ظهرت.
+5. اربط GA4 بـ Search Console من GA4: **Admin → Product links → Search Console links**.
 
 ## 7. Google Business Profile
 
