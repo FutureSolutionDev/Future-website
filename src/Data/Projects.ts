@@ -24,6 +24,7 @@ export type TProject = {
   Links: TLinkItem[];
   Captions?: TScreenCaptions;
   App?: TProjectApp;
+  Upcoming?: TBilingual[];
 };
 
 export const PROJECTS: TProject[] = [
@@ -84,6 +85,10 @@ export const PROJECTS: TProject[] = [
       "04-roi-calculator.webp": { en: "Investment calculator: NPV and ROI", ar: "حاسبة العائد الاستثماري وصافي القيمة الحالية" },
       "05-whatsapp-connection.webp": { en: "One-tap sending on WhatsApp", ar: "الإرسال عبر واتساب بضغطة واحدة" },
     },
+    Upcoming: [
+      { en: "Mobile app", ar: "تطبيق الموبايل" },
+      { en: "Desktop app", ar: "تطبيق سطح المكتب" },
+    ],
   },
   {
     Slug: "adham-fathallah",
@@ -126,8 +131,8 @@ export const PROJECTS: TProject[] = [
       Name: "Adham Fathallah",
       Folder: "/Projects/adham-fathallah/App",
       Summary: {
-        en: "The same platform in your buyers' pockets: projects, live prices, payment plans and direct contact with developers, on Android today and iPhone soon.",
-        ar: "المنصة نفسها في جيب المشتري: المشروعات والأسعار المحدّثة وأنظمة السداد والتواصل المباشر مع المطورين، على Android الآن وiPhone قريبًا.",
+        en: "The same platform in your buyers' pockets: projects, live prices, payment plans and direct contact with developers, on Android and iPhone.",
+        ar: "المنصة نفسها في جيب المشتري: المشروعات والأسعار المحدّثة وأنظمة السداد والتواصل المباشر مع المطورين، على Android وiPhone.",
       },
       Stores: [
         { Store: "googleplay", Url: "https://play.google.com/store/apps/details?id=com.adhamfathallah.app" },
