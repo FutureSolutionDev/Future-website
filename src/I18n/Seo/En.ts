@@ -1,10 +1,10 @@
 export const SEO_EN = {
   SiteDescription:
-    "Future Solutions builds custom web, mobile, SaaS and AI software for businesses in Egypt, the Gulf and worldwide, from real estate platforms to online stores.",
+    "Future Solutions Dev builds custom web, mobile, SaaS and AI software for businesses in Egypt and the Gulf, from real estate platforms to online stores.",
   SiteKeywords: ["Future Solutions Dev", "software company", "custom software"],
   Pages: {
     home: {
-      title: "Custom Software Development Company | Future Solutions",
+      title: "Custom Software Development Company | Future Solutions Dev",
       description:
         "We design, build and run web, mobile, SaaS and AI software for businesses in Egypt, the Gulf and worldwide. You own the code. Book a free consultation.",
       keywords: ["software development company", "custom software development", "web development company Egypt", "mobile app development", "SaaS development", "AI solutions"],
@@ -28,10 +28,10 @@ export const SEO_EN = {
       keywords: ["software portfolio", "case studies", "real estate platform", "SaaS products", "web app projects"],
     },
     about: {
-      title: "About Future Solutions",
+      title: "About Us: Meet Our Team",
       description:
         "Future Solutions Dev is a software agency founded in 2022, serving clients across the Arab world and worldwide with engineers, designers and strategists.",
-      keywords: ["about Future Solutions", "software agency Egypt", "software team", "company values"],
+      keywords: ["about Future Solutions Dev", "software agency Egypt", "software team", "company values"],
     },
     contact: {
       title: "Contact Us: Free Consultation",
@@ -42,7 +42,7 @@ export const SEO_EN = {
     blog: {
       title: "Software and Business Blog",
       description:
-        "Practical guides on website costs, e-commerce, real estate software, fintech, ERP and healthcare technology, written by the Future Solutions engineering team.",
+        "Practical guides on website costs, e-commerce, real estate software, fintech, ERP and healthcare technology, written by the Future Solutions Dev engineering team.",
       keywords: ["software blog", "website development cost", "real estate software", "e-commerce guides", "fintech development"],
     },
     faq: {

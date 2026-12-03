@@ -67,7 +67,7 @@ Keep images ≤1200px wide WebP (~30-60KB). `node scripts/optimize-assets.mjs` h
 ## 🚀 Deployment
 
 - **CI:** [.github/workflows/deploy.yml](.github/workflows/deploy.yml) — on push to `master`: build + rsync `out/` to the VPS. Requires secrets `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY`, `VPS_PATH`.
-- **nginx:** [deploy/nginx.conf](deploy/nginx.conf): caching, www to non-www, `/` serves `/en`, 301s for legacy URLs and for the merged pages (`/technologies` to `/services#technologies`, `/products` to `/portfolio#products`), real 404s. Apply on the server after every change (`nginx -t && systemctl reload nginx`).
+- **nginx:** [deploy/nginx.conf](deploy/nginx.conf): caching, www to non-www, `/` to `/en` (301), 301s for legacy URLs and for the merged pages (`/technologies` to `/services#technologies`, `/products` to `/portfolio#products`), real 404s. Apply on the server after every change (`nginx -t && systemctl reload nginx`).
 
 ## 🔍 SEO notes
 
