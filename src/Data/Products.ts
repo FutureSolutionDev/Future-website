@@ -216,6 +216,164 @@ export const PRODUCTS: TProduct[] = [
     },
   },
   {
+    Slug: "wa-gateway",
+    Name: "WA Gateway",
+    Status: "live",
+    Category: { en: "WhatsApp Business Gateway", ar: "بوابة واتساب للأعمال" },
+    Tagline: {
+      en: "Your company's own WhatsApp gateway: OTP codes, notifications and template messages sent through Meta directly, from your server, with no middleman and no monthly fee per message.",
+      ar: "بوابة واتساب خاصة بشركتك ترسل أكواد التحقق والإشعارات ورسائل القوالب عبر Meta مباشرة ومن سيرفرك، بلا وسيط ولا اشتراك شهري لكل رسالة.",
+    },
+    Problem: {
+      en: "WA Gateway connects your company's systems to the official WhatsApp from Meta. Your website, app or CRM sends one API request, and the gateway sends the message and tracks it until it is read: OTP codes, order confirmations, appointment reminders and any template Meta has approved.",
+      ar: "يربط WA Gateway أنظمة شركتك بواتساب الرسمي من Meta. يرسل موقعك أو تطبيقك أو نظام الـ CRM طلب API واحدًا، وترسل البوابة الرسالة وتتابعها حتى تُقرأ: أكواد OTP، وتأكيد الطلبات، وتذكير المواعيد، وأي قالب وافقت عليه Meta.",
+    },
+    Description: {
+      en: "The gateway runs on your own server, cPanel or VPS. Your data, numbers and tokens stay with you, encrypted, and you pay Meta directly with no middleman.",
+      ar: "تعمل البوابة على سيرفرك أنت، سواء cPanel أو VPS. تبقى البيانات والأرقام والـ tokens عندك ومشفّرة، وتدفع لـ Meta مباشرة بلا وسيط.",
+    },
+    Audience: {
+      en: "Companies and development teams with more than one system that needs to send on WhatsApp, who want full control over their data and cost instead of subscribing to a SaaS service.",
+      ar: "الشركات وفرق التطوير التي لديها أكثر من نظام يحتاج إلى الإرسال على واتساب، وتريد تحكمًا كاملًا في البيانات والتكلفة بدل الاشتراك في خدمة SaaS.",
+    },
+    Features: [
+      { en: "One API for OTP codes and template messages", ar: "API موحّد لأكواد OTP ورسائل القوالب" },
+      { en: "Several WhatsApp accounts and numbers from one dashboard", ar: "عدة حسابات وأرقام واتساب من لوحة واحدة" },
+      { en: "Template management, with copying between accounts", ar: "إدارة القوالب، مع إمكانية نسخها بين الحسابات" },
+      { en: "Status tracking for every message, with signed callbacks to your systems", ar: "تتبّع حالة كل رسالة، مع callbacks موقّعة لأنظمتك" },
+      { en: "Sending limits and a daily budget per message type, with abuse protection", ar: "حدود إرسال وميزانية يومية لكل نوع، مع حماية من إساءة الاستخدام" },
+      { en: "Two-step verification, permissions and a full audit log", ar: "تحقق بخطوتين وصلاحيات وسجل تدقيق كامل" },
+      { en: "Runs on cPanel or a VPS (PM2), with no Docker and no Redis", ar: "يعمل على cPanel أو VPS (PM2)، بلا Docker ولا Redis" },
+    ],
+    Stats: [
+      { Value: "Graph v27", Label: { en: "Meta Cloud API, directly", ar: "Meta Cloud API مباشرة" } },
+      { Value: "2", Label: { en: "Languages: Arabic and English", ar: "لغتان: العربية والإنجليزية" } },
+      { Value: "45", Label: { en: "Automated tests", ar: "اختبارًا آليًا" } },
+    ],
+    ImagesFolder: "/Products/wa-gateway",
+    Links: [{ key: "website", url: "https://wa.futuresolutionsdev.com" }],
+    MetaTitle: { en: "Self-Hosted WhatsApp Business Gateway | WA Gateway", ar: "بوابة واتساب للأعمال على سيرفرك | WA Gateway" },
+    Heading: { en: "A WhatsApp Business Gateway on Your Server", ar: "بوابة واتساب للأعمال على سيرفرك" },
+    MetaDescription: {
+      en: "Send OTP codes, notifications and template messages on WhatsApp through the Meta Cloud API directly, from your own server, with no middleman. Request a demo.",
+      ar: "أرسل أكواد التحقق والإشعارات ورسائل القوالب على واتساب عبر Meta Cloud API مباشرة ومن سيرفرك، بلا وسيط ولا اشتراك شهري. اطلب عرضًا تجريبيًا.",
+    },
+    Steps: [
+      {
+        Title: { en: "Connect your number", ar: "اربط رقمك" },
+        Text: {
+          en: "Add a WhatsApp account from Meta in the dashboard. The illustrated guide walks you through every step.",
+          ar: "أضف حساب واتساب من Meta في اللوحة، ويشرح الدليل المصوّر كل خطوة.",
+        },
+      },
+      {
+        Title: { en: "Create your templates", ar: "أنشئ قوالبك" },
+        Text: {
+          en: "OTP, notification and marketing templates, from the dashboard and without opening Meta.",
+          ar: "قوالب OTP والإشعارات والتسويق، من اللوحة ودون أن تفتح Meta.",
+        },
+      },
+      {
+        Title: { en: "Send from any system", ar: "أرسل من أي نظام" },
+        Text: {
+          en: "Every app gets its own API key, permissions and limits.",
+          ar: "لكل تطبيق مفتاح API وصلاحيات وحدود خاصة به.",
+        },
+      },
+      {
+        Title: { en: "Track every message", ar: "تابع كل رسالة" },
+        Text: {
+          en: "Live status, callbacks to your system and alerts when something goes wrong.",
+          ar: "حالة لحظية، وcallbacks لنظامك، وتنبيهات عند حدوث مشكلة.",
+        },
+      },
+    ],
+    Faqs: [
+      {
+        Question: { en: "Do I need a monthly subscription?", ar: "هل أحتاج إلى اشتراك شهري؟" },
+        Answer: {
+          en: "No. The gateway is installed on your server, and only Meta charges you for messages, on your own card.",
+          ar: "لا. تُثبَّت البوابة على سيرفرك، وMeta وحدها هي التي تحاسبك على الرسائل عبر بطاقتك.",
+        },
+      },
+      {
+        Question: { en: "Can I send more than OTP codes?", ar: "هل يمكنني إرسال رسائل غير OTP؟" },
+        Answer: {
+          en: "Yes. Any template Meta has approved: order notifications, appointments, invoices and offers.",
+          ar: "نعم. أي قالب وافقت عليه Meta: إشعارات الطلبات والمواعيد والفواتير والعروض.",
+        },
+      },
+      {
+        Question: { en: "Where is my data?", ar: "أين تُحفظ بياناتي؟" },
+        Answer: {
+          en: "On your server. Tokens and codes are encrypted, and OTP codes are never stored.",
+          ar: "على سيرفرك. الـ tokens والأكواد مشفّرة، وأكواد OTP لا تُخزَّن إطلاقًا.",
+        },
+      },
+      {
+        Question: { en: "Can more than one system send?", ar: "هل يمكن أن يرسل أكثر من نظام؟" },
+        Answer: {
+          en: "Yes. Every app has its own key, limits and allowed message types.",
+          ar: "نعم. لكل تطبيق مفتاحه وحدوده وأنواع الرسائل المسموح له بها.",
+        },
+      },
+      {
+        Question: { en: "Do I need a Meta Business account?", ar: "هل أحتاج إلى حساب Meta Business؟" },
+        Answer: {
+          en: "Yes, and a number that is not registered on the WhatsApp app. The illustrated guide explains the steps.",
+          ar: "نعم، ورقم غير مسجّل على تطبيق واتساب. ويشرح الدليل المصوّر الخطوات.",
+        },
+      },
+      {
+        Question: { en: "Does it run on shared hosting?", ar: "هل يعمل على استضافة مشتركة؟" },
+        Answer: {
+          en: "Yes. cPanel with Node.js and PostgreSQL, or any VPS running PM2.",
+          ar: "نعم. على cPanel مع Node.js وPostgreSQL، أو على أي VPS يعمل عليه PM2.",
+        },
+      },
+    ],
+    DemoOnRequest: true,
+    Captions: {
+      "01-dashboard.webp": { en: "Overview: today's sends, delivery rate, the queue and account health", ar: "نظرة عامة: إرسال اليوم ونسبة الوصول والطابور وحالة الحسابات" },
+      "02-messages.webp": { en: "Every message and its status, with search by number and filters by app and status", ar: "كل رسالة وحالتها، مع البحث بالرقم والتصفية بالتطبيق والحالة" },
+      "03-message-details.webp": { en: "A message's path from request to read, and the callbacks to the app", ar: "مسار الرسالة من الطلب حتى القراءة، والـ callbacks إلى التطبيق" },
+      "04-test-send.webp": { en: "Test send from the dashboard", ar: "إرسال تجريبي من اللوحة" },
+      "05-accounts.webp": { en: "WhatsApp accounts: quality, sending limit, health check and number registration", ar: "حسابات واتساب: الجودة وحد الإرسال والفحص وتسجيل الرقم" },
+      "06-account-add.webp": { en: "Connecting a new account, with a link to the illustrated guide", ar: "ربط حساب جديد، مع رابط لدليل الربط المصوّر" },
+      "07-templates.webp": { en: "All templates from every account and their status at Meta", ar: "كل القوالب من كل الحسابات وحالتها لدى Meta" },
+      "08-template-preview.webp": { en: "Template preview as it will appear on WhatsApp", ar: "معاينة القالب كما سيظهر على واتساب" },
+      "09-template-editor.webp": { en: "Creating a template with a live preview", ar: "إنشاء قالب بمعاينة مباشرة" },
+      "10-apps.webp": { en: "The apps that send through the gateway, and their API keys", ar: "التطبيقات التي ترسل عبر البوابة، ومفاتيح الـ API" },
+      "11-app-details.webp": { en: "Each app's permissions: account, default template, callback and sending limit", ar: "صلاحيات كل تطبيق: الحساب والقالب الافتراضي والـ callback وحد الإرسال" },
+      "12-webhook-log.webp": { en: "Raw webhook log from Meta and its processing status", ar: "سجل الـ webhooks الخام من Meta وحالة معالجتها" },
+      "13-inbound.webp": { en: "Incoming messages from customers", ar: "الرسائل الواردة من العملاء" },
+      "14-audit.webp": { en: "Audit log: who did what and when", ar: "سجل التدقيق: من فعل ماذا ومتى" },
+      "15-settings.webp": { en: "Operating settings, limits and alerts from the dashboard", ar: "إعدادات التشغيل والحدود والتنبيهات من اللوحة" },
+      "16-users.webp": { en: "Users and permissions (owner, admin and viewer)", ar: "المستخدمون والصلاحيات (owner وadmin وviewer)" },
+      "17-profile.webp": { en: "Profile and two-step verification", ar: "الملف الشخصي والتحقق بخطوتين" },
+      "18-login.webp": { en: "Sign-in", ar: "تسجيل الدخول" },
+      "19-guide.webp": { en: "The illustrated connection guide for the client", ar: "دليل الربط المصوّر للعميل" },
+      "20-dashboard-light.webp": { en: "Overview in light mode", ar: "النظرة العامة في الوضع الفاتح" },
+      "21-messages-light.webp": { en: "Messages in light mode", ar: "الرسائل في الوضع الفاتح" },
+      "22-accounts-light.webp": { en: "WhatsApp accounts in light mode", ar: "حسابات واتساب في الوضع الفاتح" },
+      "23-templates-light.webp": { en: "Templates in light mode", ar: "القوالب في الوضع الفاتح" },
+      "24-template-editor-light.webp": { en: "Template editor in light mode", ar: "محرر القوالب في الوضع الفاتح" },
+      "25-login-light.webp": { en: "Sign-in in light mode", ar: "تسجيل الدخول في الوضع الفاتح" },
+      "26-dashboard-en.webp": { en: "Overview in English", ar: "النظرة العامة بالإنجليزية" },
+      "27-messages-en.webp": { en: "Messages in English", ar: "الرسائل بالإنجليزية" },
+      "28-message-details-en.webp": { en: "Message details in English", ar: "تفاصيل الرسالة بالإنجليزية" },
+      "29-templates-en.webp": { en: "Templates in English", ar: "القوالب بالإنجليزية" },
+      "30-template-preview-en.webp": { en: "Template preview in English", ar: "معاينة القالب بالإنجليزية" },
+      "31-apps-en.webp": { en: "Apps in English", ar: "التطبيقات بالإنجليزية" },
+      "32-guide-en.webp": { en: "Connection guide in English", ar: "دليل الربط بالإنجليزية" },
+      "33-login-en.webp": { en: "Sign-in in English", ar: "تسجيل الدخول بالإنجليزية" },
+      "34-dashboard-mobile.webp": { en: "Overview on mobile", ar: "النظرة العامة على الموبايل" },
+      "35-messages-mobile.webp": { en: "Messages on mobile", ar: "الرسائل على الموبايل" },
+      "36-login-mobile.webp": { en: "Sign-in on mobile", ar: "تسجيل الدخول على الموبايل" },
+      "37-guide-mobile.webp": { en: "Connection guide on mobile", ar: "دليل الربط على الموبايل" },
+    },
+  },
+  {
     Slug: "bunxray",
     Name: "BunXRay",
     NameAr: "ثاقب",
